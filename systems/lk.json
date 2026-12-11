@@ -1,0 +1,45 @@
+{
+  "id": "lk",
+  "name": "Sequent calculus",
+  "kind": "sequent",
+  "description": "Gentzen's LK (classical) and LJ (intuitionistic: at most one formula right of ⊢). Write every sequent Γ ⊢ Δ yourself; the order of formulas does not matter.",
+  "maxSuccedentIntuitionistic": 1,
+  "rules": [
+    { "name": "id", "ascii": ["ax", "Ax"], "group": "Axioms", "premises": [], "conclusion": "Γ, A ⊢ Δ, A" },
+    { "name": "⊥l", "ascii": ["_|_l", "botl"], "group": "Axioms", "premises": [], "conclusion": "Γ, ⊥ ⊢ Δ" },
+    { "name": "⊤r", "ascii": ["topr"], "group": "Axioms", "premises": [], "conclusion": "Γ ⊢ Δ, ⊤" },
+    { "name": "cut", "group": "Axioms", "only": "classical", "premises": ["Γ ⊢ Δ, A", "Γ, A ⊢ Δ"], "conclusion": "Γ ⊢ Δ" },
+    { "name": "cut", "group": "Axioms", "only": "intuitionistic", "premises": ["Γ ⊢ A", "Γ, A ⊢ Δ"], "conclusion": "Γ ⊢ Δ" },
+
+    { "name": "¬l", "ascii": ["~l", "!l"], "group": "Negation", "only": "classical", "premises": ["Γ ⊢ Δ, A"], "conclusion": "Γ, ¬A ⊢ Δ" },
+    { "name": "¬l", "ascii": ["~l", "!l"], "group": "Negation", "only": "intuitionistic", "premises": ["Γ ⊢ A"], "conclusion": "Γ, ¬A ⊢ Δ" },
+    { "name": "¬r", "ascii": ["~r", "!r"], "group": "Negation", "premises": ["Γ, A ⊢ Δ"], "conclusion": "Γ ⊢ Δ, ¬A" },
+
+    { "name": "∧l1", "ascii": ["/\\l1", "&l1"], "group": "Conjunction", "premises": ["Γ, A ⊢ Δ"], "conclusion": "Γ, A ∧ B ⊢ Δ" },
+    { "name": "∧l2", "ascii": ["/\\l2", "&l2"], "group": "Conjunction", "premises": ["Γ, B ⊢ Δ"], "conclusion": "Γ, A ∧ B ⊢ Δ" },
+    { "name": "∧r", "ascii": ["/\\r", "&r"], "group": "Conjunction", "premises": ["Γ ⊢ Δ, A", "Γ ⊢ Δ, B"], "conclusion": "Γ ⊢ Δ, A ∧ B" },
+
+    { "name": "∨l", "ascii": ["\\/l", "|l"], "group": "Disjunction", "premises": ["Γ, A ⊢ Δ", "Γ, B ⊢ Δ"], "conclusion": "Γ, A ∨ B ⊢ Δ" },
+    { "name": "∨r1", "ascii": ["\\/r1", "|r1"], "group": "Disjunction", "premises": ["Γ ⊢ Δ, A"], "conclusion": "Γ ⊢ Δ, A ∨ B" },
+    { "name": "∨r2", "ascii": ["\\/r2", "|r2"], "group": "Disjunction", "premises": ["Γ ⊢ Δ, B"], "conclusion": "Γ ⊢ Δ, A ∨ B" },
+
+    { "name": "⇒l", "ascii": ["->l", "=>l"], "group": "Implication", "only": "classical", "premises": ["Γ ⊢ Δ, A", "Γ, B ⊢ Δ"], "conclusion": "Γ, A ⇒ B ⊢ Δ" },
+    { "name": "⇒l", "ascii": ["->l", "=>l"], "group": "Implication", "only": "intuitionistic", "premises": ["Γ ⊢ A", "Γ, B ⊢ Δ"], "conclusion": "Γ, A ⇒ B ⊢ Δ" },
+    { "name": "⇒r", "ascii": ["->r", "=>r"], "group": "Implication", "premises": ["Γ, A ⊢ Δ, B"], "conclusion": "Γ ⊢ Δ, A ⇒ B" },
+
+    { "name": "⊤l", "ascii": ["topl"], "group": "True and false", "premises": ["Γ ⊢ Δ"], "conclusion": "Γ, ⊤ ⊢ Δ" },
+    { "name": "⊥r", "ascii": ["_|_r", "botr"], "group": "True and false", "premises": ["Γ ⊢ Δ"], "conclusion": "Γ ⊢ Δ, ⊥" },
+
+    { "name": "wl", "group": "Structural rules", "premises": ["Γ ⊢ Δ"], "conclusion": "Γ, A ⊢ Δ" },
+    { "name": "wr", "group": "Structural rules", "premises": ["Γ ⊢ Δ"], "conclusion": "Γ ⊢ Δ, A" },
+    { "name": "cl", "group": "Structural rules", "premises": ["Γ, A, A ⊢ Δ"], "conclusion": "Γ, A ⊢ Δ" },
+    { "name": "cr", "group": "Structural rules", "premises": ["Γ ⊢ Δ, A, A"], "conclusion": "Γ ⊢ Δ, A" },
+    { "name": "exl", "group": "Structural rules", "premises": ["Γ, B, A ⊢ Δ"], "conclusion": "Γ, A, B ⊢ Δ", "note": "The order of formulas does not matter here, so exchange never changes a sequent" },
+    { "name": "exr", "group": "Structural rules", "premises": ["Γ ⊢ Δ, B, A"], "conclusion": "Γ ⊢ Δ, A, B" },
+
+    { "name": "∀l", "ascii": ["foralll", "Alll"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ, A[t/x] ⊢ Δ"], "conclusion": "Γ, ∀x A ⊢ Δ" },
+    { "name": "∀r", "ascii": ["forallr", "Allr"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ Δ, A[a/x]"], "conclusion": "Γ ⊢ Δ, ∀x A", "conditions": ["fresh(a)"] },
+    { "name": "∃l", "ascii": ["existsl", "Exl"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ, A[a/x] ⊢ Δ"], "conclusion": "Γ, ∃x A ⊢ Δ", "conditions": ["fresh(a)"] },
+    { "name": "∃r", "ascii": ["existsr", "Exr"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ Δ, A[t/x]"], "conclusion": "Γ ⊢ Δ, ∃x A" }
+  ]
+}

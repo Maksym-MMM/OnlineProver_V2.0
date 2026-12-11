@@ -1,0 +1,31 @@
+{
+  "id": "ndg",
+  "name": "Natural deduction with contexts",
+  "kind": "sequent",
+  "description": "Natural deduction written as Γ ⊢ φ, as in LogicProof's Gentzen mode: every line carries its hypotheses Γ.",
+  "maxSuccedentIntuitionistic": 1,
+  "rules": [
+    { "name": "Ax", "ascii": ["hyp"], "group": "Hypotheses", "premises": [], "conclusion": "Γ, A ⊢ A" },
+    { "name": "⊥E1", "ascii": ["⊥E", "_|_E1", "_|_E"], "group": "True and false", "premises": ["Γ ⊢ ⊥"], "conclusion": "Γ ⊢ C" },
+    { "name": "⊥E2", "ascii": ["RAA", "_|_E2"], "group": "True and false", "classical": true, "premises": ["Γ, ¬C ⊢ ⊥"], "conclusion": "Γ ⊢ C" },
+    { "name": "⊤I", "group": "True and false", "premises": [], "conclusion": "Γ ⊢ ⊤" },
+    { "name": "¬I", "ascii": ["~I", "!I"], "group": "Negation", "premises": ["Γ, A ⊢ ⊥"], "conclusion": "Γ ⊢ ¬A" },
+    { "name": "¬E", "ascii": ["~E", "!E"], "group": "Negation", "premises": ["Γ ⊢ A", "Γ ⊢ ¬A"], "conclusion": "Γ ⊢ ⊥" },
+    { "name": "∧I", "ascii": ["/\\I", "&I"], "group": "Conjunction", "premises": ["Γ ⊢ A", "Γ ⊢ B"], "conclusion": "Γ ⊢ A ∧ B" },
+    { "name": "∧E1", "ascii": ["/\\E1", "&E1"], "group": "Conjunction", "premises": ["Γ ⊢ A ∧ B"], "conclusion": "Γ ⊢ A" },
+    { "name": "∧E2", "ascii": ["/\\E2", "&E2"], "group": "Conjunction", "premises": ["Γ ⊢ A ∧ B"], "conclusion": "Γ ⊢ B" },
+    { "name": "∨I1", "ascii": ["\\/I1"], "group": "Disjunction", "premises": ["Γ ⊢ A"], "conclusion": "Γ ⊢ A ∨ B" },
+    { "name": "∨I2", "ascii": ["\\/I2"], "group": "Disjunction", "premises": ["Γ ⊢ B"], "conclusion": "Γ ⊢ A ∨ B" },
+    { "name": "∨E", "ascii": ["\\/E"], "group": "Disjunction", "premises": ["Γ ⊢ A ∨ B", "Γ, A ⊢ C", "Γ, B ⊢ C"], "conclusion": "Γ ⊢ C" },
+    { "name": "⇒I", "ascii": ["->I", "=>I"], "group": "Implication", "premises": ["Γ, A ⊢ B"], "conclusion": "Γ ⊢ A ⇒ B" },
+    { "name": "⇒E", "ascii": ["->E", "=>E"], "group": "Implication", "premises": ["Γ ⊢ A", "Γ ⊢ A ⇒ B"], "conclusion": "Γ ⊢ B" },
+    { "name": "∃I", "ascii": ["existsI"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ A[t/x]"], "conclusion": "Γ ⊢ ∃x A" },
+    { "name": "∀I", "ascii": ["forallI"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ A[a/x]"], "conclusion": "Γ ⊢ ∀x A", "conditions": ["fresh(a)"] },
+    { "name": "∀E", "ascii": ["forallE"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ ∀x A"], "conclusion": "Γ ⊢ A[t/x]" },
+    { "name": "∃E", "ascii": ["existsE"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ ∃x A", "Γ, A[a/x] ⊢ C"], "conclusion": "Γ ⊢ C", "conditions": ["fresh(a)"] },
+    { "name": "=E1", "group": "Equality", "logic": "PL", "premises": ["Γ ⊢ B", "Γ ⊢ t = u"], "conclusion": "Γ ⊢ C", "conditions": ["replaces(B, t, u, C)"] },
+    { "name": "=E2", "group": "Equality", "logic": "PL", "premises": ["Γ ⊢ B", "Γ ⊢ t = u"], "conclusion": "Γ ⊢ C", "conditions": ["replaces(B, u, t, C)"] },
+    { "name": "=I", "group": "Equality", "logic": "PL", "premises": ["Γ, P(u) ⊢ P(t)", "Γ, P(t) ⊢ P(u)"], "conclusion": "Γ ⊢ t = u", "conditions": ["freshPredicate(P)"], "note": "P is a predicate that does not occur in Γ" },
+    { "name": "Ind", "group": "Arithmetic", "logic": "PL", "theory": "robinson", "premises": ["Γ ⊢ A[0/x]", "Γ, A[a/x] ⊢ A[s(a)/x]"], "conclusion": "Γ ⊢ ∀x A", "conditions": ["fresh(a)"] }
+  ]
+}

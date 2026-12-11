@@ -1,0 +1,28 @@
+{
+  "id": "fitch",
+  "name": "Fitch-style natural deduction",
+  "kind": "fitch",
+  "description": "Write the proof line by line. An assumption opens a box; [c] opens a box with a fresh variable c (for ∀I), [c] P(c) one with an assumption about it (for ∃E). Justify each line with a rule and the lines it uses, e.g. ⇒E 1, 3 or ⇒I 3-5.",
+  "rules": [
+    { "name": "R", "ascii": ["Reit"], "group": "Structure", "refs": ["A"], "conclusion": "A", "note": "Repeat a line that is still in reach" },
+    { "name": "∧I", "ascii": ["/\\I", "&I"], "group": "Conjunction", "refs": ["A", "B"], "conclusion": "A ∧ B" },
+    { "name": "∧E1", "ascii": ["/\\E1", "∧E", "/\\E"], "group": "Conjunction", "refs": ["A ∧ B"], "conclusion": "A" },
+    { "name": "∧E2", "ascii": ["/\\E2", "∧E", "/\\E"], "group": "Conjunction", "refs": ["A ∧ B"], "conclusion": "B" },
+    { "name": "∨I1", "ascii": ["\\/I1", "∨I", "\\/I"], "group": "Disjunction", "refs": ["A"], "conclusion": "A ∨ B" },
+    { "name": "∨I2", "ascii": ["\\/I2", "∨I", "\\/I"], "group": "Disjunction", "refs": ["B"], "conclusion": "A ∨ B" },
+    { "name": "∨E", "ascii": ["\\/E"], "group": "Disjunction", "refs": ["A ∨ B", "[A … C]", "[B … C]"], "conclusion": "C" },
+    { "name": "⇒I", "ascii": ["->I", "=>I"], "group": "Implication", "refs": ["[A … B]"], "conclusion": "A ⇒ B" },
+    { "name": "⇒E", "ascii": ["->E", "=>E", "MP"], "group": "Implication", "refs": ["A ⇒ B", "A"], "conclusion": "B" },
+    { "name": "¬I", "ascii": ["~I", "!I"], "group": "Negation", "refs": ["[A … ⊥]"], "conclusion": "¬A" },
+    { "name": "¬E", "ascii": ["~E", "!E"], "group": "Negation", "refs": ["A", "¬A"], "conclusion": "⊥" },
+    { "name": "⊥E", "ascii": ["_|_E"], "group": "Negation", "refs": ["⊥"], "conclusion": "A" },
+    { "name": "C", "ascii": ["RAA", "PBC"], "group": "Classical rules", "classical": true, "refs": ["[¬A … ⊥]"], "conclusion": "A" },
+    { "name": "¬¬E", "ascii": ["~~E", "!!E", "DNE"], "group": "Classical rules", "classical": true, "refs": ["¬¬A"], "conclusion": "A" },
+    { "name": "∀E", "ascii": ["forallE"], "group": "Quantifiers", "logic": "PL", "refs": ["∀x A"], "conclusion": "A[t/x]" },
+    { "name": "∀I", "ascii": ["forallI"], "group": "Quantifiers", "logic": "PL", "refs": ["[a] … A[a/x]"], "conclusion": "∀x A", "conditions": ["fresh(a)"], "note": "Uses a box that starts with [a]" },
+    { "name": "∃I", "ascii": ["existsI"], "group": "Quantifiers", "logic": "PL", "refs": ["A[t/x]"], "conclusion": "∃x A" },
+    { "name": "∃E", "ascii": ["existsE"], "group": "Quantifiers", "logic": "PL", "refs": ["∃x A", "[a] A[a/x] … C"], "conclusion": "C", "conditions": ["fresh(a)"], "note": "Uses a box that starts with [a] A(a)" },
+    { "name": "=I", "ascii": ["EqI"], "group": "Equality", "logic": "PL", "refs": [], "conclusion": "t = t" },
+    { "name": "=E", "ascii": ["EqE"], "group": "Equality", "logic": "PL", "refs": ["t = u", "B"], "conclusion": "C", "conditions": ["replaces(B, t, u, C)"] }
+  ]
+}

@@ -1,0 +1,2017 @@
+{
+ "version": 3,
+ "worlds": [
+  {
+   "id": "gentzen-prop",
+   "system": "nd",
+   "category": "propositional",
+   "title": "Propositional Logic",
+   "icon": "∧",
+   "description": "Gentzen-style proof trees for ∧, ∨, ⇒, ¬, classical. Includes lab 3 of the course Logic for Computer Science (KPI FEI TUKE).",
+   "levels": [
+    {
+     "id": "pg-1",
+     "title": "Identity",
+     "goal": "A ⇒ A",
+     "difficulty": 1,
+     "description": "Write ⇒I [a] on the line above A ⇒ A, then A above it with the label a as its rule.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-2",
+     "title": "Keep an earlier assumption",
+     "goal": "A ⇒ (B ⇒ A)",
+     "difficulty": 1,
+     "description": "After assuming A and B, return A.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-3",
+     "title": "Conjunction of implications",
+     "goal": "(A ⇒ B) ∧ (A ⇒ C) ⇒ (A ⇒ B ∧ C)",
+     "difficulty": 2,
+     "description": "Split the conjunction and use modus ponens twice.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-4",
+     "title": "Commutativity of conjunction",
+     "goal": "A ∧ B ⇒ B ∧ A",
+     "difficulty": 2,
+     "description": "Take the conjunction apart and rebuild it.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-5",
+     "title": "Commutativity of disjunction",
+     "goal": "A ∨ B ⇒ B ∨ A",
+     "difficulty": 2,
+     "description": "Use case analysis (∨E).",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-6",
+     "title": "Contraposition",
+     "goal": "(A ⇒ B) ⇒ (¬B ⇒ ¬A)",
+     "difficulty": 3,
+     "description": "Assume A and derive a contradiction.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pg-7",
+     "title": "Double negation elimination",
+     "goal": "¬¬A ⇒ A",
+     "difficulty": 3,
+     "description": "This direction needs classical reasoning (⊥E₂).",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-2",
+     "title": "Double negation introduction",
+     "goal": "p ⇒ ¬¬p",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 1.2.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-3",
+     "title": "Currying",
+     "goal": "(p ⇒ (q ⇒ r)) ⇒ (p ∧ q ⇒ r)",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 1.5.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-4",
+     "title": "Bottom and top",
+     "goal": "p ∨ ⊥ ⇒ p ∧ ⊤",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 1.6. In the ⊥ case of ∨E use ⊥E.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-5",
+     "title": "Disjunction as implication",
+     "goal": "p ∨ q ⇒ (¬p ⇒ q)",
+     "difficulty": 3,
+     "description": "Lab 3, exercise 1.7.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-6",
+     "title": "Transitivity",
+     "goal": "(p ⇒ q) ∧ (q ⇒ r) ⇒ (p ⇒ r)",
+     "difficulty": 2,
+     "description": "Lab 3, worked example.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-7",
+     "title": "Modus ponens",
+     "goal": "m ⇒ a, m ⊢ a",
+     "difficulty": 1,
+     "description": "Lab 3, exercise 2.1: \"If it is Monday, I have an assignment. It is Monday.\"",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-8",
+     "title": "A chain of implications",
+     "goal": "w ⇒ i, z ⇒ w, ¬l ⇒ z ⊢ ¬l ⇒ i",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 2.4 (s renamed to w: s is the successor symbol).",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-9",
+     "title": "Another chain",
+     "goal": "c ⇒ n, n ⇒ d, d ⇒ f ⊢ c ⇒ f",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 2.5 (s renamed to d).",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnk-10",
+     "title": "Two dilemmas",
+     "goal": "a ⇒ b ∨ c, e ⇒ c ∨ p, ¬c ⊢ ¬b ∧ ¬p ⇒ ¬a ∧ ¬e",
+     "difficulty": 4,
+     "description": "Lab 3, exercise 2.6.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gentzen-int",
+   "system": "nd",
+   "category": "propositional",
+   "title": "Intuitionistic Logic",
+   "icon": "¬",
+   "description": "The same proof trees without ⊥E₂ (NJ). Includes lecture 9 of Logic for Computer Science and lecture 11 (Curry–Howard) of Type Theory.",
+   "levels": [
+    {
+     "id": "in-1",
+     "title": "Double negation introduction",
+     "goal": "A ⇒ ¬¬A",
+     "difficulty": 2,
+     "description": "Constructive: no ⊥E₂ needed.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "in-2",
+     "title": "De Morgan for disjunction",
+     "goal": "¬(A ∨ B) ⇒ ¬A ∧ ¬B",
+     "difficulty": 3,
+     "description": "Both conjuncts follow by ¬I.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "in-3",
+     "title": "Disjunctive syllogism",
+     "goal": "A ∨ B, ¬A ⊢ B",
+     "difficulty": 3,
+     "description": "In the A case use ⊥E.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-2",
+     "title": "Ex falso",
+     "goal": "p ⇒ (¬p ⇒ q)",
+     "difficulty": 2,
+     "description": "Exercise 3.2 in NJ.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-3",
+     "title": "Pairing",
+     "goal": "p ⇒ (q ⇒ p ∧ q)",
+     "difficulty": 1,
+     "description": "Exercise 3.3 in NJ.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-4",
+     "title": "Swapping arguments",
+     "goal": "(p ⇒ (q ⇒ r)) ⇒ (q ⇒ (p ⇒ r))",
+     "difficulty": 2,
+     "description": "Exercise 3.4 in NJ.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-5",
+     "title": "Left injection",
+     "goal": "p ⇒ p ∨ q",
+     "difficulty": 1,
+     "description": "Exercise 5.5: the λ-term λx. inl x is this proof.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-1",
+     "title": "Swap",
+     "goal": "B ∧ A ⇒ A ∧ B",
+     "difficulty": 1,
+     "description": "Lecture 11: the program λz. ⟨z.2, z.1⟩.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-2",
+     "title": "Composition",
+     "goal": "(A ⇒ B) ∧ (B ⇒ C) ⇒ (A ⇒ C)",
+     "difficulty": 2,
+     "description": "Lecture 11: function composition.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-3",
+     "title": "Case analysis",
+     "goal": "A ∨ B ⇒ ((A ⇒ C) ⇒ ((B ⇒ C) ⇒ C))",
+     "difficulty": 2,
+     "description": "Lecture 11: case x of inl a ⇒ f a | inr b ⇒ g b.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-4",
+     "title": "Excluded middle is irrefutable",
+     "goal": "¬¬(A ∨ ¬A)",
+     "difficulty": 4,
+     "description": "Lecture 11: A ∨ ¬A is not constructive, but its double negation is.",
+     "settings": {
+      "system": "nd",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gentzen-pred",
+   "system": "nd",
+   "category": "predicate",
+   "title": "Predicate Logic",
+   "icon": "∀",
+   "description": "Quantifiers and equality in proof trees: eigenvariable conditions, Leibniz equality. Includes lab 6 and 7 of Logic for Computer Science.",
+   "levels": [
+    {
+     "id": "pl-1",
+     "title": "From all to some",
+     "goal": "∀x P(x) ⇒ ∃x P(x)",
+     "difficulty": 2,
+     "description": "Pick any witness with ∃I, then ∀E.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pl-2",
+     "title": "Split a universal conjunction",
+     "goal": "∀x (P(x) ∧ Q(x)) ⇒ ∀x P(x)",
+     "difficulty": 2,
+     "description": "∀I needs a fresh variable.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pl-3",
+     "title": "Some is not none",
+     "goal": "∃x P(x) ⇒ ¬∀x ¬P(x)",
+     "difficulty": 3,
+     "description": "Use ∃E with a fresh eigenvariable.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "pl-4",
+     "title": "Substitute equals",
+     "goal": "P(a), a = b ⊢ P(b)",
+     "difficulty": 2,
+     "description": "Use =E₁.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-1",
+     "title": "Instantiation",
+     "goal": "∀x P(x) ⇒ P(t)",
+     "difficulty": 1,
+     "description": "Lab 6, exercise 1.1.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-2",
+     "title": "Generalisation to some",
+     "goal": "P(t) ⇒ ∃y P(y)",
+     "difficulty": 1,
+     "description": "Lab 6, exercise 1.2.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-3",
+     "title": "Quantifier De Morgan",
+     "goal": "¬∃x P(x) ⇒ ∀x ¬P(x)",
+     "difficulty": 3,
+     "description": "Lab 6, exercise 1.5.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-4",
+     "title": "Not all means some not",
+     "goal": "¬∀x P(x) ⇒ ∃x ¬P(x)",
+     "difficulty": 4,
+     "description": "Lab 6, exercise 1.4. Classical: start with ⊥E₂.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-5",
+     "title": "Universal conjunction",
+     "goal": "∀x R(x) ⇒ (∀x P(x) ⇒ ∀y (R(y) ∧ P(y)))",
+     "difficulty": 2,
+     "description": "Lab 6, exercise 1.6.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-6",
+     "title": "Swapping quantifiers",
+     "goal": "∃x ∀y R(x, y) ⇒ ∀y ∃x R(x, y)",
+     "difficulty": 3,
+     "description": "Lab 6, exercise 1.7.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-7",
+     "title": "Distributing ∀ over ⇒",
+     "goal": "∀x (P(x) ⇒ Q(x)) ⇒ (∀x P(x) ⇒ ∀x Q(x))",
+     "difficulty": 3,
+     "description": "Lab 6, exercise 1.8.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-8",
+     "title": "Syllogism",
+     "goal": "∀x (H(x) ⇒ S(x)), ¬S(l) ⊢ ¬H(l)",
+     "difficulty": 2,
+     "description": "Lab 7, exercise 6: whoever plays hockey is an athlete; Levoslav is not an athlete.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-12",
+     "title": "Symmetry of equality",
+     "goal": "a = b ⇒ b = a",
+     "difficulty": 3,
+     "description": "Lab 6, equality example.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-13",
+     "title": "Transitivity of equality",
+     "goal": "a = b ∧ b = c ⇒ a = c",
+     "difficulty": 3,
+     "description": "Lab 6, equality example.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-14",
+     "title": "Different properties",
+     "goal": "P(a) ∧ ¬P(b) ⇒ a ≠ b",
+     "difficulty": 3,
+     "description": "Lab 6, equality example.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gentzen-pred-int",
+   "system": "nd",
+   "category": "predicate",
+   "title": "Constructive Predicate Logic",
+   "icon": "∃",
+   "description": "Intuitionistic predicate logic from Rocq lecture 5 of the course Type Theory.",
+   "levels": [
+    {
+     "id": "tt-8",
+     "title": "exists_example",
+     "goal": "P(0) ⇒ ∃n P(n)",
+     "difficulty": 1,
+     "description": "Rocq lecture 5: exists 0.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-9",
+     "title": "exists_simple_example",
+     "goal": "∃n (P(n) ∧ n = c) ⇒ P(c)",
+     "difficulty": 3,
+     "description": "Rocq lecture 5 (with c for 3): destruct the witness and rewrite.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-10",
+     "title": "neq_unfold_example",
+     "goal": "a ≠ b ⇒ (a = b ⇒ ⊥)",
+     "difficulty": 1,
+     "description": "Rocq lecture 5: a ≠ b is ¬(a = b).",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-11",
+     "title": "neq_contradiction_example",
+     "goal": "a ≠ b ⇒ (a = b ⇒ s(s(0)) + s(s(0)) = s(s(s(s(s(0))))))",
+     "difficulty": 2,
+     "description": "Rocq lecture 5: from contradictory hypotheses anything follows, even 2 + 2 = 5.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gentzen-theories",
+   "system": "nd",
+   "category": "theories",
+   "title": "Robinson Arithmetic",
+   "icon": "s",
+   "description": "Predicate logic with the axioms of Robinson arithmetic Q (0, s, +, *). Axiom instances close with Ax.",
+   "levels": [
+    {
+     "id": "rq-1",
+     "title": "Adding zero",
+     "goal": "s(0) + 0 = s(0)",
+     "difficulty": 1,
+     "description": "An instance of axiom Q4: write Q4 as the rule.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "rq-2",
+     "title": "Zero is not one",
+     "goal": "0 ≠ s(0)",
+     "difficulty": 1,
+     "description": "An instance of axiom Q2: write Q2 as the rule.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-15",
+     "title": "One plus two",
+     "goal": "s(0) + s(s(0)) = s(s(s(0)))",
+     "difficulty": 5,
+     "description": "Lab 6: Q ⊢ 1 + 2 = 3. Use Q5 twice, then Q4, and rewrite with =E.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-16",
+     "title": "One is not two",
+     "goal": "s(0) ≠ s(s(0))",
+     "difficulty": 4,
+     "description": "Lab 6: Q ⊢ 1 ≠ 2. Use Q1 and Q2.",
+     "settings": {
+      "system": "nd",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ndg-prop",
+   "system": "ndg",
+   "category": "propositional",
+   "title": "Propositional Logic",
+   "icon": "Γ",
+   "description": "Natural deduction where every line carries its hypotheses Γ ⊢ φ, as in LogicProof's Gentzen mode. Examples from LogicProof.",
+   "levels": [
+    {
+     "id": "ng-1",
+     "title": "Identity",
+     "goal": "A ⇒ A",
+     "difficulty": 1,
+     "description": "Write ⊢ A ⇒ A at the bottom; ⇒I gives A ⊢ A, which is closed by Ax.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-2",
+     "title": "Modus ponens",
+     "goal": "A, A ⇒ B ⊢ B",
+     "difficulty": 1,
+     "description": "⇒E needs A and A ⇒ B, both with the same hypotheses.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-3",
+     "title": "Double negation introduction",
+     "goal": "A ⇒ ¬¬A",
+     "difficulty": 2,
+     "description": "¬I adds ¬A to the hypotheses.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-4",
+     "title": "Transitivity",
+     "goal": "(A ⇒ B) ∧ (B ⇒ C) ⇒ (A ⇒ C)",
+     "difficulty": 2,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-5",
+     "title": "Contraposition",
+     "goal": "(A ⇒ B) ⇒ (¬B ⇒ ¬A)",
+     "difficulty": 3,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-6",
+     "title": "De Morgan",
+     "goal": "¬(A ∨ B) ⇒ ¬A ∧ ¬B",
+     "difficulty": 3,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-7",
+     "title": "Distributivity",
+     "goal": "A ∧ (B ∨ C) ⇒ (A ∧ B) ∨ (A ∧ C)",
+     "difficulty": 3,
+     "description": "LogicProof example. ∨E adds each case to the hypotheses.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-8",
+     "title": "Explosion",
+     "goal": "A ∧ ¬A ⇒ B",
+     "difficulty": 2,
+     "description": "LogicProof example: ¬E gives ⊥, then ⊥E1.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-9",
+     "title": "Excluded middle",
+     "goal": "A ∨ ¬A",
+     "difficulty": 4,
+     "description": "LogicProof example. Classical: start with ⊥E2.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ng-10",
+     "title": "Peirce's law",
+     "goal": "((A ⇒ B) ⇒ A) ⇒ A",
+     "difficulty": 5,
+     "description": "LogicProof example. Classical.",
+     "settings": {
+      "system": "ndg",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ndg-pred",
+   "system": "ndg",
+   "category": "predicate",
+   "title": "Predicate Logic",
+   "icon": "∀",
+   "description": "Quantifiers with hypotheses Γ ⊢ φ. Examples from LogicProof.",
+   "levels": [
+    {
+     "id": "ngp-1",
+     "title": "Universal elimination",
+     "goal": "∀x P(x) ⊢ P(a)",
+     "difficulty": 1,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngp-2",
+     "title": "Existential introduction",
+     "goal": "P(a) ⊢ ∃x P(x)",
+     "difficulty": 1,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngp-3",
+     "title": "From all to some",
+     "goal": "∀x P(x) ⊢ ∃x P(x)",
+     "difficulty": 2,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngp-4",
+     "title": "Distributing ∀ over ∧",
+     "goal": "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)",
+     "difficulty": 3,
+     "description": "LogicProof example. ∀I needs a fresh variable.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngp-5",
+     "title": "Syllogism Barbara",
+     "goal": "∀x (P(x) ⇒ Q(x)), ∀x (Q(x) ⇒ R(x)) ⊢ ∀x (P(x) ⇒ R(x))",
+     "difficulty": 3,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngp-6",
+     "title": "Not all means some not",
+     "goal": "¬∀x P(x) ⊢ ∃x ¬P(x)",
+     "difficulty": 5,
+     "description": "LogicProof example. Classical.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ndg-theories",
+   "system": "ndg",
+   "category": "theories",
+   "title": "Robinson Arithmetic",
+   "icon": "s",
+   "description": "Hypotheses Γ ⊢ φ with the axioms of Q; an axiom instance closes with its name (Q4).",
+   "levels": [
+    {
+     "id": "ngt-1",
+     "title": "Adding zero",
+     "goal": "x + 0 = x",
+     "difficulty": 1,
+     "description": "LogicProof example: an instance of Q4.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngt-2",
+     "title": "Successor is injective",
+     "goal": "s(x) = s(y) ⇒ x = y",
+     "difficulty": 1,
+     "description": "LogicProof example: an instance of Q1.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ngt-3",
+     "title": "Zero is neutral, by induction",
+     "goal": "∀x (x + 0 = x)",
+     "difficulty": 2,
+     "description": "Ind: the base case and the step are instances of Q4.",
+     "settings": {
+      "system": "ndg",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitch-prop",
+   "system": "fitch",
+   "category": "propositional",
+   "title": "Propositional Logic",
+   "icon": "⊢",
+   "description": "Linear natural deduction: lines, boxes for assumptions, citations of earlier lines.",
+   "levels": [
+    {
+     "id": "fi-1",
+     "title": "Swap a conjunction",
+     "goal": "A ∧ B ⊢ B ∧ A",
+     "difficulty": 1,
+     "description": "Two lines with ∧E (∧E1 1, ∧E2 1), then ∧I.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fi-2",
+     "title": "Hypothetical syllogism",
+     "goal": "A ⇒ B, B ⇒ C ⊢ A ⇒ C",
+     "difficulty": 2,
+     "description": "Open a box with the assumption A, use ⇒E twice, and finish the box with ⇒I.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fi-3",
+     "title": "Disjunctive syllogism",
+     "goal": "A ∨ B, ¬A ⊢ B",
+     "difficulty": 3,
+     "description": "Two boxes, one per case, then ∨E.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-5",
+     "title": "S combinator",
+     "goal": "(A ⇒ (B ⇒ C)) ⇒ ((A ⇒ B) ⇒ (A ⇒ C))",
+     "difficulty": 2,
+     "description": "Rocq lecture 5, example6.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-6",
+     "title": "not_example2",
+     "goal": "¬(P ∧ Q) ⇒ (P ⇒ (Q ⇒ ⊥))",
+     "difficulty": 2,
+     "description": "Rocq lecture 5.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "tt-7",
+     "title": "exfalso_example",
+     "goal": "P ⇒ (¬P ⇒ Q)",
+     "difficulty": 2,
+     "description": "Rocq lecture 5.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-1",
+     "title": "Conjunction",
+     "goal": "A, B ⊢ A ∧ B",
+     "difficulty": 1,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-2",
+     "title": "Disjunction",
+     "goal": "A ⊢ A ∨ B",
+     "difficulty": 1,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-3",
+     "title": "Double negation elimination",
+     "goal": "¬¬A ⊢ A",
+     "difficulty": 2,
+     "description": "LogicProof example. Classical: ¬¬E.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-4",
+     "title": "Contraposition",
+     "goal": "A ⇒ B ⊢ ¬B ⇒ ¬A",
+     "difficulty": 3,
+     "description": "A box with ¬B and a box with A inside it.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitch-int",
+   "system": "fitch",
+   "category": "propositional",
+   "title": "Intuitionistic Logic",
+   "icon": "¬",
+   "description": "Fitch proofs without C and ¬¬E.",
+   "levels": [
+    {
+     "id": "fn-1",
+     "title": "Double negation introduction",
+     "goal": "A ⊢ ¬¬A",
+     "difficulty": 2,
+     "description": "LogicProof example. Assume ¬A and use ¬E.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fn-2",
+     "title": "Modus tollens",
+     "goal": "A ⇒ B, ¬B ⊢ ¬A",
+     "difficulty": 2,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fn-3",
+     "title": "De Morgan",
+     "goal": "¬(A ∨ B) ⊢ ¬A ∧ ¬B",
+     "difficulty": 3,
+     "description": "Two boxes, one for each conjunct.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fn-4",
+     "title": "Explosion",
+     "goal": "A, ¬A ⊢ B",
+     "difficulty": 1,
+     "description": "LogicProof example: ¬E, then ⊥E.",
+     "settings": {
+      "system": "fitch",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitch-pred",
+   "system": "fitch",
+   "category": "predicate",
+   "title": "Predicate Logic",
+   "icon": "∀",
+   "description": "Fitch boxes with a fresh variable [c] for ∀I and [c] A(c) for ∃E.",
+   "levels": [
+    {
+     "id": "pl-5",
+     "title": "Rename a bound variable",
+     "goal": "∀x P(x) ⊢ ∀y P(y)",
+     "difficulty": 2,
+     "description": "In Fitch: open a box with a fresh variable.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fp-1",
+     "title": "Universal elimination",
+     "goal": "∀x P(x) ⊢ P(a)",
+     "difficulty": 1,
+     "description": "LogicProof example. One line: P(a) by ∀E 1.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fp-2",
+     "title": "Existential introduction",
+     "goal": "P(a) ⊢ ∃x P(x)",
+     "difficulty": 1,
+     "description": "LogicProof example. One line: ∃x P(x) by ∃I 1.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fp-3",
+     "title": "Swapping quantifiers",
+     "goal": "∃x ∀y R(x, y) ⊢ ∀y ∃x R(x, y)",
+     "difficulty": 4,
+     "description": "Open a box with a fresh variable for ∀I and, inside it, a box [c] ∀y R(c, y) for ∃E.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-5",
+     "title": "Distributing ∀ over ⇒",
+     "goal": "∀x (P(x) ⇒ Q(x)), ∀x P(x) ⊢ ∀x Q(x)",
+     "difficulty": 3,
+     "description": "A box with a fresh variable [c].",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "fx-6",
+     "title": "Not all means some not",
+     "goal": "¬∀x P(x) ⊢ ∃x ¬P(x)",
+     "difficulty": 5,
+     "description": "LogicProof example. Classical: C with a box ¬∃x ¬P(x).",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitch-theories",
+   "system": "fitch",
+   "category": "theories",
+   "title": "Robinson Arithmetic",
+   "icon": "s",
+   "description": "The axioms of Q are premises of the proof; instantiate them with ∀E.",
+   "levels": [
+    {
+     "id": "ft-1",
+     "title": "Adding zero",
+     "goal": "s(0) + 0 = s(0)",
+     "difficulty": 1,
+     "description": "LogicProof example. The formula is an instance of axiom Q4: justify it with Q4.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "ft-2",
+     "title": "Successor is injective",
+     "goal": "s(a) = s(b) ⇒ a = b",
+     "difficulty": 2,
+     "description": "LogicProof example. An instance of axiom Q1: justify it with Q1.",
+     "settings": {
+      "system": "fitch",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": true,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sequent-prop",
+   "system": "lk",
+   "category": "propositional",
+   "title": "Propositional Logic",
+   "icon": "⊣",
+   "description": "Gentzen's LK with structural rules, and LJ (at most one formula on the right). Includes labs 3 and 4 and lecture 9 of Logic for Computer Science.",
+   "levels": [
+    {
+     "id": "sq-1",
+     "title": "Identity",
+     "goal": "A ⇒ A",
+     "difficulty": 1,
+     "description": "Use ⇒r to get A ⊢ A, and close it with id.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sq-2",
+     "title": "Swap a conjunction",
+     "goal": "A ∧ B ⊢ B ∧ A",
+     "difficulty": 2,
+     "description": "Split the right side with ∧r.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sq-3",
+     "title": "Excluded middle",
+     "goal": "A ∨ ¬A",
+     "difficulty": 3,
+     "description": "Contract on the right first (cr). Classical only.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-1",
+     "title": "Double negation introduction",
+     "goal": "p ⇒ ¬¬p",
+     "difficulty": 1,
+     "description": "Lab 3, exercise 1.2.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-2",
+     "title": "Currying",
+     "goal": "(p ⇒ (q ⇒ r)) ⇒ (p ∧ q ⇒ r)",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 1.5.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-3",
+     "title": "Disjunction as implication",
+     "goal": "p ∨ q ⇒ (¬p ⇒ q)",
+     "difficulty": 2,
+     "description": "Lab 3, exercise 1.7.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-4",
+     "title": "Material implication",
+     "goal": "(p ⇒ q) ⇒ ¬p ∨ q",
+     "difficulty": 3,
+     "description": "Lab 4, exercise 1.7. Classical: needs two formulas on the right.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-5",
+     "title": "Resolution rule",
+     "goal": "(p ∨ q) ∧ (¬p ∨ r) ⇒ q ∨ r",
+     "difficulty": 3,
+     "description": "Lab 4, exercise 1.8.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-6",
+     "title": "Implication into a conjunction",
+     "goal": "(p ⇒ q) ∧ (p ⇒ r) ⇒ (p ⇒ q ∧ r)",
+     "difficulty": 2,
+     "description": "Lab 4, exercise 1.10.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-7",
+     "title": "Peirce's law",
+     "goal": "((p ⇒ q) ⇒ p) ⇒ p",
+     "difficulty": 4,
+     "description": "Classical tautology that is not provable intuitionistically.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "llk-8",
+     "title": "Two dilemmas",
+     "goal": "a ⇒ b ∨ c, e ⇒ c ∨ p, ¬c ⊢ ¬b ∧ ¬p ⇒ ¬a ∧ ¬e",
+     "difficulty": 4,
+     "description": "Lab 3, exercise 2.6.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-6",
+     "title": "LJ: double negation introduction",
+     "goal": "p ⇒ ¬¬p",
+     "difficulty": 2,
+     "description": "Exercise 4.1 in LJ: at most one formula on the right, so ¬l keeps only φ on the right.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-7",
+     "title": "LJ: swapping arguments",
+     "goal": "(p ⇒ (q ⇒ r)) ⇒ (q ⇒ (p ⇒ r))",
+     "difficulty": 2,
+     "description": "Exercise 4.4 in LJ.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lnj-8",
+     "title": "LJ: composition",
+     "goal": "(p ⇒ q) ∧ (q ⇒ r) ⇒ (p ⇒ r)",
+     "difficulty": 2,
+     "description": "Exercise 5.2 (a λ-term exercise) as an LJ proof: ⇒l keeps only φ on the right.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "intuitionistic",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-1",
+     "title": "Identity",
+     "goal": "A ⊢ A",
+     "difficulty": 1,
+     "description": "LogicProof example: id.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-2",
+     "title": "Modus ponens",
+     "goal": "A, A ⇒ B ⊢ B",
+     "difficulty": 1,
+     "description": "LogicProof example: ⇒l, then id twice.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-3",
+     "title": "De Morgan",
+     "goal": "¬(A ∧ B) ⊢ ¬A ∨ ¬B",
+     "difficulty": 3,
+     "description": "LogicProof example (as one formula). Classical.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-4",
+     "title": "Distributivity",
+     "goal": "A ∧ (B ∨ C) ⊢ (A ∧ B) ∨ (A ∧ C)",
+     "difficulty": 3,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-5",
+     "title": "Chain",
+     "goal": "A ⇒ B, B ⇒ C ⊢ A ⇒ C",
+     "difficulty": 2,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "lk",
+      "logic": "VL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sequent-pred",
+   "system": "lk",
+   "category": "predicate",
+   "title": "Predicate Logic",
+   "icon": "∀",
+   "description": "LK with ∀l, ∀r, ∃l, ∃r. Includes lab 6 of Logic for Computer Science.",
+   "levels": [
+    {
+     "id": "sp-1",
+     "title": "Universal left",
+     "goal": "∀x P(x) ⊢ P(a)",
+     "difficulty": 1,
+     "description": "LogicProof example. ∀l with the term a gives P(a) ⊢ P(a); close it with id.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sp-2",
+     "title": "Existential right",
+     "goal": "P(a) ⊢ ∃x P(x)",
+     "difficulty": 1,
+     "description": "LogicProof example. ∃r with the term a gives P(a) ⊢ P(a); close it with id.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-9",
+     "title": "LK: renaming",
+     "goal": "∀x P(x) ⇒ ∀y P(y)",
+     "difficulty": 2,
+     "description": "Lab 6, exercise 2.1, in the sequent calculus.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-10",
+     "title": "LK: not all means some not",
+     "goal": "¬∀x P(x) ⇒ ∃x ¬P(x)",
+     "difficulty": 3,
+     "description": "Lab 6, exercise 2.3, in the sequent calculus.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "lpl-11",
+     "title": "LK: two variables",
+     "goal": "∀x ∀y (P(x) ∧ Q(y)) ⇒ P(y)",
+     "difficulty": 2,
+     "description": "Lab 6, exercise 2.6, in the sequent calculus.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-6",
+     "title": "Distributing ∀ over ∧",
+     "goal": "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)",
+     "difficulty": 3,
+     "description": "LogicProof example.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    },
+    {
+     "id": "sx-7",
+     "title": "Swapping quantifiers",
+     "goal": "∃x ∀y R(x, y) ⊢ ∀y ∃x R(x, y)",
+     "difficulty": 3,
+     "description": "Use ∀r and ∃l first: their variables must be fresh.",
+     "settings": {
+      "system": "lk",
+      "logic": "PL",
+      "paradigm": "classical",
+      "theories": {
+       "robinson": false,
+       "order": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

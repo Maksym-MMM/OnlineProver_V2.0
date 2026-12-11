@@ -1,0 +1,25 @@
+{
+ "robinson": {
+  "name": "Robinson arithmetic",
+  "prefix": "Q",
+  "axioms": [
+   "∀x ∀y (s(x) = s(y) ⇒ x = y)",
+   "∀x (0 ≠ s(x))",
+   "∀x (x ≠ 0 ⇒ ∃y (x = s(y)))",
+   "∀x (x + 0 = x)",
+   "∀x ∀y (x + s(y) = s(x + y))",
+   "∀x (x * 0 = 0)",
+   "∀x ∀y (x * s(y) = (x * y) + x)"
+  ]
+ },
+ "order": {
+  "name": "Order axioms",
+  "prefix": "O",
+  "axioms": [
+   "∀x ¬(x < x)",
+   "∀x ∀y ∀z ((x < y ∧ y < z) ⇒ x < z)",
+   "∀x ∀y (x < y ∨ x = y ∨ y < x)",
+   "∀x ∀y ∀z (x < y ⇒ x + z < y + z)"
+  ]
+ }
+}

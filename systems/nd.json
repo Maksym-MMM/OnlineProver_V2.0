@@ -1,0 +1,42 @@
+{
+  "id": "nd",
+  "name": "Natural deduction",
+  "kind": "tree",
+  "description": "Proof trees as on paper and in OnlineProver: write each formula, the rule on its line, and close branches with assumption labels. Rules that discharge an assumption get a label, e.g. ⇒I [a]; write the label a above the assumption to use it.",
+  "hypothesis": ["Premise", "Hyp"],
+  "rules": [
+    { "name": "∧I", "ascii": ["/\\I", "&I"], "group": "Conjunction", "premises": ["A", "B"], "conclusion": "A ∧ B" },
+    { "name": "∧E1", "ascii": ["/\\E1", "&E1"], "group": "Conjunction", "premises": ["A ∧ B"], "conclusion": "A" },
+    { "name": "∧E2", "ascii": ["/\\E2", "&E2"], "group": "Conjunction", "premises": ["A ∧ B"], "conclusion": "B" },
+
+    { "name": "⇒I", "ascii": ["->I", "=>I"], "group": "Implication", "premises": [{ "formula": "B", "assume": "A" }], "conclusion": "A ⇒ B", "note": "Label the assumption: ⇒I [a]" },
+    { "name": "⇒E", "ascii": ["->E", "=>E", "MP"], "group": "Implication", "premises": ["A ⇒ B", "A"], "conclusion": "B" },
+    { "name": "⇒E", "group": "Implication", "premises": ["A", "A ⇒ B"], "conclusion": "B", "table": false },
+
+    { "name": "∨I1", "ascii": ["\\/I1", "|I1"], "group": "Disjunction", "premises": ["A"], "conclusion": "A ∨ B" },
+    { "name": "∨I2", "ascii": ["\\/I2", "|I2"], "group": "Disjunction", "premises": ["B"], "conclusion": "A ∨ B" },
+    { "name": "∨E", "ascii": ["\\/E", "|E"], "group": "Disjunction", "premises": ["A ∨ B", { "formula": "C", "assume": "A" }, { "formula": "C", "assume": "B" }], "conclusion": "C", "note": "Two labels: ∨E [a] [b]" },
+
+    { "name": "⊤I", "ascii": ["TrueI", "trivial"], "group": "True and false", "premises": [], "conclusion": "⊤" },
+    { "name": "⊥E", "ascii": ["_|_E", "FalseE", "absurd", "⊥E1"], "group": "True and false", "premises": ["⊥"], "conclusion": "C" },
+
+    { "name": "¬I", "ascii": ["~I", "!I"], "group": "Negation", "premises": [{ "formula": "⊥", "assume": "A" }], "conclusion": "¬A", "note": "Label the assumption: ¬I [a]" },
+    { "name": "¬E", "ascii": ["~E", "!E"], "group": "Negation", "premises": ["¬A", "A"], "conclusion": "⊥" },
+    { "name": "¬E", "group": "Negation", "premises": ["A", "¬A"], "conclusion": "⊥", "table": false },
+
+    { "name": "⊥E2", "ascii": ["RAA", "PBC", "_|_E2"], "group": "Classical rules", "classical": true, "premises": [{ "formula": "⊥", "assume": "¬A" }], "conclusion": "A", "note": "Proof by contradiction: ⊥E2 [a]" },
+    { "name": "LEM", "ascii": ["TND"], "group": "Classical rules", "classical": true, "premises": [], "conclusion": "A ∨ ¬A" },
+    { "name": "DNE", "ascii": ["¬¬E", "~~E", "!!E"], "group": "Classical rules", "classical": true, "premises": ["¬¬A"], "conclusion": "A" },
+
+    { "name": "∀I", "ascii": ["forallI", "AllI"], "group": "Quantifiers", "logic": "PL", "premises": ["A[a/x]"], "conclusion": "∀x A", "conditions": ["fresh(a)"], "note": "a must be a fresh variable" },
+    { "name": "∀E", "ascii": ["forallE", "AllE"], "group": "Quantifiers", "logic": "PL", "premises": ["∀x A"], "conclusion": "A[t/x]" },
+    { "name": "∃I", "ascii": ["existsI", "ExI"], "group": "Quantifiers", "logic": "PL", "premises": ["A[t/x]"], "conclusion": "∃x A" },
+    { "name": "∃E", "ascii": ["existsE", "ExE"], "group": "Quantifiers", "logic": "PL", "premises": ["∃x A", { "formula": "C", "assume": "A[a/x]" }], "conclusion": "C", "conditions": ["fresh(a)"], "note": "∃E [u]: the assumption A[a/x] with a fresh variable a" },
+
+    { "name": "=I", "ascii": ["EqI", "refl"], "group": "Equality", "logic": "PL", "premises": [], "conclusion": "t = t" },
+    { "name": "=E", "ascii": ["EqE"], "group": "Equality", "logic": "PL", "premises": ["t = u", "B"], "conclusion": "C", "conditions": ["replaces(B, t, u, C)"], "note": "C is B with some t replaced by u" },
+    { "name": "=E", "group": "Equality", "logic": "PL", "premises": ["B", "t = u"], "conclusion": "C", "conditions": ["replaces(B, t, u, C)"], "table": false },
+
+    { "name": "Ind", "ascii": ["induction"], "group": "Arithmetic", "logic": "PL", "theory": "robinson", "premises": ["A[0/x]", { "formula": "A[s(a)/x]", "assume": "A[a/x]" }], "conclusion": "∀x A", "conditions": ["fresh(a)"], "note": "Ind [h]: base case and step with the hypothesis A(a)" }
+  ]
+}
