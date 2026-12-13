@@ -1,0 +1,18 @@
+{
+ "source": "Captured from https://6ximik9.github.io/naturalDeduction/ (LogicProof, sequent style). Each chain applies the rules to the top-left open sequent; sequents are listed in the page order (children before their parent).",
+ "chains": [
+  {"name": "SQ1 propositional and structural rules", "logic": "VL",
+   "goal": "P, ¬A, A∧B, E∧F, A∨B, A⇒B, ⊥, Q ⊢ R, ¬C, C∧D, C∨D, G∨H, C⇒D, ⊤, S",
+   "steps": [["negL","left","¬A"],["negR","right","¬C"],["andL1","left","A∧B"],["andL2","left","E∧F"],["andR","right","C∧D"],["orR1","right","C∨D"],["orR2","right","G∨H"],["impR","right","C⇒D"],["wL","left","P"],["wR","right","R"],["cL","left","Q"],["cR","right","S"],["orL","left","A∨B"],["impL","left","A⇒B"]],
+   "lp": ["A | F | ⊥ | Q | Q | C | C | A | ⊢ | C | H | ⊤ | S | S | A | C | D | A","A | F | ⊥ | Q | Q | C | C | A | B | ⊢ | C | H | ⊤ | S | S | A | C | D","A | F | A⇒B | ⊥ | Q | Q | C | C | A | ⊢ | C | H | ⊤ | S | S | A | C | D","A | F | A⇒B | ⊥ | Q | Q | C | C | B | ⊢ | C | H | ⊤ | S | S | A | C | D","A | F | A∨B | A⇒B | ⊥ | Q | Q | C | C | ⊢ | C | H | ⊤ | S | S | A | C | D","A | F | A∨B | A⇒B | ⊥ | Q | Q | C | C | ⊢ | C | H | ⊤ | S | A | C | D","A | F | A∨B | A⇒B | ⊥ | Q | C | C | ⊢ | C | H | ⊤ | S | A | C | D","A | F | A∨B | A⇒B | ⊥ | Q | C | C | ⊢ | R | C | H | ⊤ | S | A | C | D","P | A | F | A∨B | A⇒B | ⊥ | Q | C | C | ⊢ | R | C | H | ⊤ | S | A | C | D","P | A | F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C | H | C⇒D | ⊤ | S | A | C","P | A | F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C | G∨H | C⇒D | ⊤ | S | A | C","P | A | F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C∨D | G∨H | C⇒D | ⊤ | S | A | C","P | A | F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C∨D | G∨H | C⇒D | ⊤ | S | A | D","P | A | F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C∧D | C∨D | G∨H | C⇒D | ⊤ | S | A","P | A | E∧F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C∧D | C∨D | G∨H | C⇒D | ⊤ | S | A","P | A∧B | E∧F | A∨B | A⇒B | ⊥ | Q | C | ⊢ | R | C∧D | C∨D | G∨H | C⇒D | ⊤ | S | A","P | A∧B | E∧F | A∨B | A⇒B | ⊥ | Q | ⊢ | R | ¬C | C∧D | C∨D | G∨H | C⇒D | ⊤ | S | A","P | ¬A | A∧B | E∧F | A∨B | A⇒B | ⊥ | Q | ⊢ | R | ¬C | C∧D | C∨D | G∨H | C⇒D | ⊤ | S"]},
+  {"name": "SQ2 quantifier rules and cut", "logic": "PL",
+   "goal": "∀x P(x), ∃x Q(x), ⊥ ⊢ ∃x P(x), ∀x R(x), ⊤",
+   "steps": [["allL","left","∀x P(x)",{"t":"a"}],["exL","left","∃x Q(x)",{"y":"c"}],["exR","right","∃x P(x)",{"t":"a"}],["allR","right","∀x R(x)",{"y":"d"}],["cut",null,null,{"f":"X"}]],
+   "lp": ["P(a) | Q(c) | ⊥ | ⊢ | P(a) | R(d) | ⊤ | X","X | P(a) | Q(c) | ⊥ | ⊢ | P(a) | R(d) | ⊤","P(a) | Q(c) | ⊥ | ⊢ | P(a) | R(d) | ⊤","P(a) | Q(c) | ⊥ | ⊢ | P(a) | (∀x)R(x) | ⊤","P(a) | Q(c) | ⊥ | ⊢ | (∃x)P(x) | (∀x)R(x) | ⊤","P(a) | (∃x)Q(x) | ⊥ | ⊢ | (∃x)P(x) | (∀x)R(x) | ⊤","(∀x)P(x) | (∃x)Q(x) | ⊥ | ⊢ | (∃x)P(x) | (∀x)R(x) | ⊤"]}
+ ],
+ "lpBugs": [
+  {"rule": "¬l / ⇒l / cut in intuitionistic mode", "goal": "¬¬A ⊢ A", "what": "Only ⇒r, the quantifier rules and the in-place right rules check the one-formula limit, so ¬l gives ⊢ A, ¬A and LogicProof proves ¬¬A ⊢ A intuitionistically (¬l, ¬r, id)."},
+  {"rule": "⊤l, ⊥r", "what": "topLeft and botRight are empty functions: the buttons do nothing."},
+  {"rule": "exl, exr", "what": "Not a bug: LogicProof opens a dialog to reorder the whole side; OnlineProver swaps the selected formula with its neighbour."}
+ ]
+}

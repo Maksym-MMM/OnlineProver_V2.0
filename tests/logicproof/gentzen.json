@@ -1,0 +1,748 @@
+{
+ "source": "Captured from https://6ximik9.github.io/naturalDeduction/ (LogicProof, deployed build of commit e1c2683) by applying the rules in the browser.",
+ "proofs": [
+  {
+   "name": "G1 ⇒I ∧I ⇒E ∧E1 ∧E2 Ax",
+   "settings": {
+    "logic": "VL",
+    "paradigm": "classical"
+   },
+   "goal": "(A⇒B)∧(A⇒C)⇒(A⇒B∧C)",
+   "lp": {
+    "f": "(A⇒B)∧(A⇒C)⇒(A⇒B∧C)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "A⇒B∧C",
+      "ctx": [
+       "(A⇒B)∧(A⇒C)"
+      ],
+      "rule": "⇒I",
+      "premises": [
+       {
+        "f": "B∧C",
+        "ctx": [
+         "(A⇒B)∧(A⇒C)",
+         "A"
+        ],
+        "rule": "∧I",
+        "premises": [
+         {
+          "f": "B",
+          "ctx": [
+           "(A⇒B)∧(A⇒C)",
+           "A"
+          ],
+          "rule": "⇒E",
+          "premises": [
+           {
+            "f": "A",
+            "ctx": [
+             "(A⇒B)∧(A⇒C)",
+             "A"
+            ],
+            "rule": "Ax",
+            "premises": []
+           },
+           {
+            "f": "A⇒B",
+            "ctx": [
+             "(A⇒B)∧(A⇒C)",
+             "A"
+            ],
+            "rule": "∧E1",
+            "premises": [
+             {
+              "f": "(A⇒B)∧(A⇒C)",
+              "ctx": [
+               "(A⇒B)∧(A⇒C)",
+               "A"
+              ],
+              "rule": "Ax",
+              "premises": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "f": "C",
+          "ctx": [
+           "(A⇒B)∧(A⇒C)",
+           "A"
+          ],
+          "rule": "⇒E",
+          "premises": [
+           {
+            "f": "A",
+            "ctx": [
+             "(A⇒B)∧(A⇒C)",
+             "A"
+            ],
+            "rule": "Ax",
+            "premises": []
+           },
+           {
+            "f": "A⇒C",
+            "ctx": [
+             "(A⇒B)∧(A⇒C)",
+             "A"
+            ],
+            "rule": "∧E2",
+            "premises": [
+             {
+              "f": "(A⇒B)∧(A⇒C)",
+              "ctx": [
+               "(A⇒B)∧(A⇒C)",
+               "A"
+              ],
+              "rule": "Ax",
+              "premises": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "G2 ⊥E2 ¬E",
+   "settings": {
+    "logic": "VL",
+    "paradigm": "classical"
+   },
+   "goal": "¬¬A⇒A",
+   "lp": {
+    "f": "¬¬A⇒A",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "A",
+      "ctx": [
+       "¬¬A"
+      ],
+      "rule": "⊥E2",
+      "premises": [
+       {
+        "f": "⊥",
+        "ctx": [
+         "¬¬A",
+         "¬A"
+        ],
+        "rule": "¬E",
+        "premises": [
+         {
+          "f": "¬A",
+          "ctx": [
+           "¬¬A",
+           "¬A"
+          ],
+          "rule": "Ax",
+          "premises": []
+         },
+         {
+          "f": "¬¬A",
+          "ctx": [
+           "¬¬A",
+           "¬A"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "G3 ∨E ∨I1 ∨I2",
+   "settings": {
+    "logic": "VL",
+    "paradigm": "classical"
+   },
+   "goal": "A∨B⇒B∨A",
+   "lp": {
+    "f": "A∨B⇒B∨A",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "B∨A",
+      "ctx": [
+       "A∨B"
+      ],
+      "rule": "∨E",
+      "premises": [
+       {
+        "f": "A∨B",
+        "ctx": [
+         "A∨B"
+        ],
+        "rule": "Ax",
+        "premises": []
+       },
+       {
+        "f": "B∨A",
+        "ctx": [
+         "A∨B",
+         "A"
+        ],
+        "rule": "∨I2",
+        "premises": [
+         {
+          "f": "A",
+          "ctx": [
+           "A∨B",
+           "A"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       },
+       {
+        "f": "B∨A",
+        "ctx": [
+         "A∨B",
+         "B"
+        ],
+        "rule": "∨I1",
+        "premises": [
+         {
+          "f": "B",
+          "ctx": [
+           "A∨B",
+           "B"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "G4 ¬I",
+   "settings": {
+    "logic": "VL",
+    "paradigm": "classical"
+   },
+   "goal": "(A⇒B)⇒(¬B⇒¬A)",
+   "lp": {
+    "f": "(A⇒B)⇒(¬B⇒¬A)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "¬B⇒¬A",
+      "ctx": [
+       "A⇒B"
+      ],
+      "rule": "⇒I",
+      "premises": [
+       {
+        "f": "¬A",
+        "ctx": [
+         "A⇒B",
+         "¬B"
+        ],
+        "rule": "¬I",
+        "premises": [
+         {
+          "f": "⊥",
+          "ctx": [
+           "A⇒B",
+           "¬B",
+           "A"
+          ],
+          "rule": "¬E",
+          "premises": [
+           {
+            "f": "B",
+            "ctx": [
+             "A⇒B",
+             "¬B",
+             "A"
+            ],
+            "rule": "⇒E",
+            "premises": [
+             {
+              "f": "A",
+              "ctx": [
+               "A⇒B",
+               "¬B",
+               "A"
+              ],
+              "rule": "Ax",
+              "premises": []
+             },
+             {
+              "f": "A⇒B",
+              "ctx": [
+               "A⇒B",
+               "¬B",
+               "A"
+              ],
+              "rule": "Ax",
+              "premises": []
+             }
+            ]
+           },
+           {
+            "f": "¬B",
+            "ctx": [
+             "A⇒B",
+             "¬B",
+             "A"
+            ],
+            "rule": "Ax",
+            "premises": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "G5 ⊤I ⊥E1",
+   "settings": {
+    "logic": "VL",
+    "paradigm": "classical"
+   },
+   "goal": "⊥⇒⊤∧A",
+   "lp": {
+    "f": "⊥⇒⊤∧A",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "⊤∧A",
+      "ctx": [
+       "⊥"
+      ],
+      "rule": "∧I",
+      "premises": [
+       {
+        "f": "[⊤]",
+        "ctx": [
+         "⊥"
+        ],
+        "rule": "⊤I",
+        "premises": []
+       },
+       {
+        "f": "A",
+        "ctx": [
+         "⊥"
+        ],
+        "rule": "⊥E1",
+        "premises": [
+         {
+          "f": "⊥",
+          "ctx": [
+           "⊥"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "P1 ∃I ∀E",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical"
+   },
+   "goal": "(∀x)P(x)⇒(∃x)P(x)",
+   "lp": {
+    "f": "(∀x)P(x)⇒(∃x)P(x)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "(∃x)P(x)",
+      "ctx": [
+       "(∀x)P(x)"
+      ],
+      "rule": "∃I",
+      "premises": [
+       {
+        "f": "P(a)",
+        "ctx": [
+         "(∀x)P(x)"
+        ],
+        "rule": "∀E",
+        "premises": [
+         {
+          "f": "(∀x)P(x)",
+          "ctx": [
+           "(∀x)P(x)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "P2 ∀I ∀E",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical"
+   },
+   "goal": "(∀x)(P(x)∧Q(x))⇒(∀x)P(x)",
+   "lp": {
+    "f": "(∀x)(P(x)∧Q(x))⇒(∀x)P(x)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "(∀x)P(x)",
+      "ctx": [
+       "(∀x)(P(x)∧Q(x))"
+      ],
+      "rule": "∀I",
+      "premises": [
+       {
+        "f": "P(y)",
+        "ctx": [
+         "(∀x)(P(x)∧Q(x))"
+        ],
+        "rule": "∧E1",
+        "premises": [
+         {
+          "f": "P(y)∧Q(y)",
+          "ctx": [
+           "(∀x)(P(x)∧Q(x))"
+          ],
+          "rule": "∀E",
+          "premises": [
+           {
+            "f": "(∀x)(P(x)∧Q(x))",
+            "ctx": [
+             "(∀x)(P(x)∧Q(x))"
+            ],
+            "rule": "Ax",
+            "premises": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "P3 ∃E",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical"
+   },
+   "goal": "(∃x)P(x)⇒¬(∀x)¬P(x)",
+   "lp": {
+    "f": "(∃x)P(x)⇒¬(∀x)¬P(x)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "¬(∀x)¬P(x)",
+      "ctx": [
+       "(∃x)P(x)"
+      ],
+      "rule": "¬I",
+      "premises": [
+       {
+        "f": "⊥",
+        "ctx": [
+         "(∃x)P(x)",
+         "(∀x)¬P(x)"
+        ],
+        "rule": "∃E",
+        "premises": [
+         {
+          "f": "(∃x)P(x)",
+          "ctx": [
+           "(∃x)P(x)",
+           "(∀x)¬P(x)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         },
+         {
+          "f": "⊥",
+          "ctx": [
+           "(∃x)P(x)",
+           "(∀x)¬P(x)",
+           "P(c)"
+          ],
+          "rule": "¬E",
+          "premises": [
+           {
+            "f": "P(c)",
+            "ctx": [
+             "(∃x)P(x)",
+             "(∀x)¬P(x)",
+             "P(c)"
+            ],
+            "rule": "Ax",
+            "premises": []
+           },
+           {
+            "f": "¬P(c)",
+            "ctx": [
+             "(∃x)P(x)",
+             "(∀x)¬P(x)",
+             "P(c)"
+            ],
+            "rule": "∀E",
+            "premises": [
+             {
+              "f": "(∀x)¬P(x)",
+              "ctx": [
+               "(∃x)P(x)",
+               "(∀x)¬P(x)",
+               "P(c)"
+              ],
+              "rule": "Ax",
+              "premises": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "P4 =E1",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical"
+   },
+   "goal": "P(a)∧a=b⇒P(b)",
+   "lp": {
+    "f": "P(a)∧a=b⇒P(b)",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "P(b)",
+      "ctx": [
+       "P(a)∧a=b"
+      ],
+      "rule": "=E1",
+      "premises": [
+       {
+        "f": "P(a)",
+        "ctx": [
+         "P(a)∧a=b"
+        ],
+        "rule": "∧E1",
+        "premises": [
+         {
+          "f": "P(a)∧a=b",
+          "ctx": [
+           "P(a)∧a=b"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       },
+       {
+        "f": "a=b",
+        "ctx": [
+         "P(a)∧a=b"
+        ],
+        "rule": "∧E2",
+        "premises": [
+         {
+          "f": "P(a)∧a=b",
+          "ctx": [
+           "P(a)∧a=b"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "P5 =I =E2",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical"
+   },
+   "goal": "a=b⇒b=a",
+   "lp": {
+    "f": "a=b⇒b=a",
+    "ctx": [],
+    "rule": "⇒I",
+    "premises": [
+     {
+      "f": "b=a",
+      "ctx": [
+       "a=b"
+      ],
+      "rule": "=I",
+      "premises": [
+       {
+        "f": "P(b)",
+        "ctx": [
+         "a=b",
+         "P(a)"
+        ],
+        "rule": "=E1",
+        "premises": [
+         {
+          "f": "P(a)",
+          "ctx": [
+           "a=b",
+           "P(a)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         },
+         {
+          "f": "a=b",
+          "ctx": [
+           "a=b",
+           "P(a)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       },
+       {
+        "f": "P(a)",
+        "ctx": [
+         "a=b",
+         "P(b)"
+        ],
+        "rule": "=E2",
+        "premises": [
+         {
+          "f": "P(b)",
+          "ctx": [
+           "a=b",
+           "P(b)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         },
+         {
+          "f": "a=b",
+          "ctx": [
+           "a=b",
+           "P(b)"
+          ],
+          "rule": "Ax",
+          "premises": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "R1 Ind, Ax with Robinson axiom Q4",
+   "settings": {
+    "logic": "PL",
+    "paradigm": "classical",
+    "theories": {
+     "robinson": true
+    }
+   },
+   "goal": "(∀x)(x+0=x)",
+   "lp": {
+    "f": "(∀x)(x+0=x)",
+    "ctx": [],
+    "rule": "Ind",
+    "premises": [
+     {
+      "f": "0+0=0",
+      "ctx": [],
+      "rule": "Ax4",
+      "premises": [
+       {
+        "f": "[(∀x)x+0=x]",
+        "ctx": [],
+        "rule": null,
+        "premises": []
+       }
+      ]
+     },
+     {
+      "f": "s(x)+0=s(x)",
+      "ctx": [],
+      "rule": "Ax4",
+      "premises": [
+       {
+        "f": "[(∀x)x+0=x]",
+        "ctx": [],
+        "rule": null,
+        "premises": []
+       }
+      ]
+     }
+    ]
+   },
+   "note": "LogicProof closes axiom instances with a separate button (Ax4) and does not show the induction hypothesis x+0=x in Γ; OnlineProver uses Ax and adds the hypothesis to Γ."
+  }
+ ],
+ "lpBugs": [
+  {
+   "rule": "∧E1",
+   "what": "Goal C, premise entered as B∧A: LogicProof accepts it (no check that the left side is the goal).",
+   "goal": "A∧B ⊢ C"
+  },
+  {
+   "rule": "⇒E",
+   "what": "Goal B∧A, implication entered as X⇒Y: LogicProof accepts it (no check that the right side is the goal).",
+   "goal": "A∧B ⊢ B∧A"
+  },
+  {
+   "rule": "=I",
+   "what": "The premises always use the predicate P, even when P occurs in Γ, so P(a), P(b) ⊢ a=b is proved with Ax, Ax.",
+   "goal": "P(a), P(b) ⊢ a=b"
+  }
+ ]
+}

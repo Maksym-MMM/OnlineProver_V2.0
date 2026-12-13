@@ -13,3 +13,11 @@ describe('live symbol conversion', () => {
     expect(toLogicSymbols('_|')).toBe('_|');
   });
 });
+
+describe('LaTeX names', () => {
+  it('are replaced once another character follows', () => {
+    expect(toLogicSymbols('A \\to B \\land \\neg C')).toBe('A ⇒B ∧¬C');
+    expect(toLogicSymbols('A \\to')).toBe('A \\to');
+    expect(toLogicSymbols('A \\/ B /\\ C')).toBe('A ∨ B ∧ C');
+  });
+});

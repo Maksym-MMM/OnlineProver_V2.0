@@ -1,0 +1,103 @@
+{
+ "source": "Captured from https://6ximik9.github.io/naturalDeduction/ (build of 12 Sep 2026, commit e1c2683) on 13 Dec 2026: one step of each rule, applied in the browser. Steps are [rule, conclusion, premises].",
+ "gentzen": [
+  ["Ax", "A, B ⊢ A", []],
+  ["⊥E1", "C ⊢ A", ["C ⊢ ⊥"]],
+  ["⊥E2", "C ⊢ A∧B", ["C, ¬(A∧B) ⊢ ⊥"]],
+  ["⊤I", "C ⊢ ⊤", []],
+  ["¬I", "C ⊢ ¬(A∧B)", ["C, A∧B ⊢ ⊥"]],
+  ["¬E", "C ⊢ ⊥", ["C ⊢ A∨B", "C ⊢ ¬(A∨B)"]],
+  ["∧I", "C ⊢ A∧B", ["C ⊢ A", "C ⊢ B"]],
+  ["∧E1", "C ⊢ A", ["C ⊢ A∧B"]],
+  ["∧E2", "C ⊢ B", ["C ⊢ A∧B"]],
+  ["∨I1", "C ⊢ A∨B", ["C ⊢ A"]],
+  ["∨I2", "C ⊢ A∨B", ["C ⊢ B"]],
+  ["∨E", "C ⊢ D", ["C ⊢ A∨B", "C, A ⊢ D", "C, B ⊢ D"]],
+  ["⇒I", "C ⊢ A⇒B", ["C, A ⊢ B"]],
+  ["⇒I", "A ⊢ A⇒B", ["A ⊢ B"]],
+  ["⇒E", "C ⊢ B", ["C ⊢ A", "C ⊢ A⇒B"]],
+  ["=I", "C ⊢ a=b", ["C, P(b) ⊢ P(a)", "C, P(a) ⊢ P(b)"]],
+  ["Ind", "C ⊢ (∀x)(x+0=x)", ["C ⊢ 0+0=0", "C ⊢ s(x)+0=s(x)"]]
+ ],
+ "sequent": [
+  ["id", "C, A ⊢ B, A", []],
+  ["cut", "A ⊢ B", ["A ⊢ B, C", "C, A ⊢ B"]],
+  ["¬l", "C, ¬A ⊢ B", ["C ⊢ B, A"]],
+  ["¬l", "¬¬A ⊢ B", ["⊢ B, ¬A"]],
+  ["¬r", "C ⊢ B, ¬A", ["C, A ⊢ B"]],
+  ["∧l1", "C, A∧B ⊢ D", ["C, A ⊢ D"]],
+  ["∧l2", "C, A∧B ⊢ D", ["C, B ⊢ D"]],
+  ["∧r", "C ⊢ D, A∧B", ["C ⊢ D, A", "C ⊢ D, B"]],
+  ["∨r1", "C ⊢ D, A∨B", ["C ⊢ D, A"]],
+  ["∨r2", "C ⊢ D, A∨B", ["C ⊢ D, B"]],
+  ["∨l", "C, A∨B ⊢ D", ["C, A ⊢ D", "C, B ⊢ D"]],
+  ["⇒r", "C ⊢ D, A⇒B", ["C, A ⊢ D, B"]],
+  ["⇒l", "C, A⇒B ⊢ D", ["C ⊢ D, A", "C, B ⊢ D"]],
+  ["⊤r", "C ⊢ D, ⊤", []],
+  ["⊥l", "C, ⊥ ⊢ D", []],
+  ["wl", "A ⊢ D", ["⊢ D"]],
+  ["wr", "A ⊢ D", ["A ⊢"]],
+  ["cl", "A ⊢ D", ["A, A ⊢ D"]],
+  ["cr", "A ⊢ D", ["A ⊢ D, D"]],
+  ["∀l", "(∀x)P(x) ⊢ D", ["P(s(a)) ⊢ D"]],
+  ["∀r", "C ⊢ (∀x)P(x)", ["C ⊢ P(c)"]],
+  ["∃l", "(∃x)P(x) ⊢ D", ["P(c) ⊢ D"]]
+ ],
+ "sequentRefused": [
+  ["∀r", "P(c) ⊢ (∀x)P(x)", ["P(c) ⊢ P(c)"], "not fresh"],
+  ["∀l", "(∀x)(∃y)R(x,y) ⊢ D", ["(∃y)R(y,y) ⊢ D"], "y would be captured"],
+  ["id", "A∧B ⊢ B∧A", [], "no common formula"]
+ ],
+ "intuitionistic": [
+  ["⇒r", "C ⊢ A⇒B", ["C, A ⊢ B"]],
+  ["wr", "A ⊢ D", ["A ⊢"]],
+  ["¬r", "C ⊢ ¬A", ["C, A ⊢"]],
+  ["∧r", "⊢ A∧B", ["⊢ A", "⊢ B"]]
+ ],
+ "shownOnTheCards": [
+  ["cut", "A, B ⊢ C, D", ["A ⊢ C, E", "E, B ⊢ D"]],
+  ["⊤l", "C, ⊤ ⊢ D", ["C ⊢ D"]],
+  ["⊥r", "C ⊢ D, ⊥", ["C ⊢ D"]],
+  ["exl", "C, A, B ⊢ D", ["C, B, A ⊢ D"]],
+  ["exr", "C ⊢ D, A, B", ["C ⊢ D, B, A"]],
+  ["∃r", "C ⊢ D, (∃x)P(x)", ["C ⊢ D, P(a)"]]
+ ],
+ "fitch": [
+  {"goal": "A∧B ⊢ B", "lp": [[0, "A∧B", "Premise"], [0, "B", "∧E, 1"]]},
+  {"goal": "B ⊢ A∨B", "lp": [[0, "B", "Premise"], [0, "A∨B", "∨I, 1"]]},
+  {"goal": "A, A⇒B ⊢ B", "lp": [[0, "A", "Premise"], [0, "A⇒B", "Premise"], [0, "B", "⇒E 1,2"]]},
+  {"goal": "⊥ ⊢ C", "lp": [[0, "⊥", "Premise"], [0, "C", "⊥E, 1"]]},
+  {"goal": "A ⊢ B⇒A", "lp": [[0, "A", "Premise"], [1, "B", "Assumption"], [1, "A", "R 1"], [0, "B⇒A", "⇒I 2-3"]]},
+  {"goal": "⊥ ⊢ ¬B", "lp": [[0, "⊥", "Premise"], [1, "B", "Assumption"], [1, "⊥", "R 1"], [0, "¬B", "¬I 2-3"]]},
+  {"goal": "C ⊢ a=a", "lp": [[0, "C", "Premise"], [0, "a=a", "= I"]]},
+  {"goal": "∀x P(x) ⊢ ∀y P(y)", "lp": [[0, "(∀x)P(x)", "Premise"], [1, "c", "Assumption"], [1, "P(c)", "∀E 1"], [0, "(∀y)P(y)", "∀I 2-3"]]},
+  {"goal": "s(0)+0=s(0)", "theories": {"robinson": true, "order": true}, "lp": [[0, "(∀x)x+0=x", "Axiom 4"], [0, "s0+0=s0", "∀E 1"]]}
+ ],
+ "fitchOnTheCards": [
+  {"goal": "A, ¬A ⊢ ⊥", "lp": [[0, "A", "Premise"], [0, "¬A", "Premise"], [0, "⊥", "¬E 1,2"]]},
+  {"goal": "¬¬A ⊢ A", "lp": [[0, "¬¬A", "Premise"], [0, "A", "¬ ¬E 1"]]},
+  {"goal": "⊥ ⊢ B", "lp": [[0, "⊥", "Premise"], [1, "¬B", "Assumption"], [1, "⊥", "R 1"], [0, "B", "C 2-3"]]},
+  {"goal": "A∨A ⊢ A", "lp": [[0, "A∨A", "Premise"], [1, "A", "Assumption"], [1, "A", "R 2"], [1, "A", "Assumption"], [1, "A", "R 4"], [0, "A", "∨E 1, 2-3, 4-5"]]},
+  {"goal": "∃x P(x) ⊢ ∃y P(y)", "lp": [[0, "(∃x)P(x)", "Premise"], [1, "P(c)", "Assumption"], [1, "(∃y)P(y)", "∃I 2"], [0, "(∃y)P(y)", "∃E 1, 2-3"]]},
+  {"goal": "a=b, P(b) ⊢ P(a)", "lp": [[0, "a=b", "Premise"], [0, "P(b)", "Premise"], [0, "P(a)", "= E 1, 2"]]}
+ ],
+ "axioms": [
+  ["s(a)=s(b)⇒a=b", 1], ["3=2⇒2=1", 1], ["0≠s(a)", 2], ["¬(s(x)=0)", 2], ["0≠1", 2], ["a≠0⇒∃y(a=s(y))", 3], ["0≠a⇒∃y(s(y)=a)", 3],
+  ["a+0=a", 4], ["a+s(b)=s(a+b)", 5], ["1+2=s(1+1)", 5], ["a+1=s(a+0)", 5], ["a*0=0", 6], ["a*s(b)=(a*b)+a", 7], ["a*1=(a*0)+a", 7],
+  ["¬(a<a)", 8], ["a<b∧b<c⇒a<c", 9], ["b<c∧a<b⇒a<c", 9], ["a<b∨a=b∨b<a", 10], ["a=b∨(b<a∨a<b)", 10], ["a<b∨b=a∨b<a", 10], ["a<b⇒a+c<b+c", 11], ["a<b⇒c+a<b+c", 11]
+ ],
+ "axiomByAx": ["∀x (x+0=x)", "∀x ¬(x<x)"],
+ "ruleNames": {
+  "gentzen": ["Ax", "⊥E1", "⊥E2", "⊤I", "¬I", "¬E", "∧I", "∧E1", "∧E2", "∨I1", "∨I2", "∨E", "⇒I", "⇒E", "∃I", "∀I", "∀E", "∃E", "=E1", "=E2", "=I", "Ind"],
+  "fitch": ["∧I", "∧E", "∨I", "∨E", "⇒I", "⇒E", "¬I", "¬E", "⊥E", "C", "¬¬E", "R", "∀E", "∀I", "∃I", "∃E", "=I", "=E"],
+  "sequent": ["id", "cut", "¬l", "¬r", "∧l1", "∧l2", "∧r", "∨r1", "∨r2", "∨l", "⇒r", "⇒l", "⊤l", "⊤r", "⊥r", "⊥l", "wl", "wr", "cl", "cr", "exl", "exr", "∀l", "∀r", "∃l", "∃r"]
+ },
+ "classicalOnly": { "gentzen": ["⊥E2"], "fitch": ["C", "¬¬E"], "sequent": [] },
+ "hiddenInPropositional": { "gentzen": ["∃I", "∀I", "∀E", "∃E", "=E1", "=E2", "=I", "Ind"], "fitch": ["∀E", "∀I", "∃I", "∃E", "=I", "=E"], "sequent": ["∀l", "∀r", "∃l", "∃r"] },
+ "examples": {
+  "gentzen": ["φ⇒φ", "φ⇒¬¬φ", "(φ⇒ψ)∧(ψ⇒θ)⇒(φ⇒θ)", "φ∨¬φ", "((φ⇒ψ)⇒φ)⇒φ", "¬(φ∨ψ)⇒¬φ∧¬ψ", "φ∧(ψ∨θ)⇒(φ∧ψ)∨(φ∧θ)", "(φ⇒ψ)⇒(¬ψ⇒¬φ)", "φ∧¬φ⇒ψ", "∀x P(x) ⊢ P(a)", "P(a) ⊢ ∃x P(x)", "¬∀x P(x) ⊢ ∃x ¬P(x)", "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)", "∀x (P(x) ⇒ Q(x)), ∀x (Q(x) ⇒ R(x)) ⊢ ∀x (P(x) ⇒ R(x))", "x + 0 = x", "x + s(y) = s(x + y)", "x * 0 = 0", "x < y ∧ y < z ⇒ x < z", "x < y ∨ x = y ∨ y < x", "¬(s(x) = 0)"],
+  "fitch": ["φ⇒ψ, ¬ψ ⊢ ¬φ", "φ ⊢ ¬¬φ", "¬¬φ ⊢ φ", "φ, ψ ⊢ φ∧ψ", "φ∧ψ ⊢ φ", "φ ⊢ φ∨ψ", "φ⇒ψ, ψ⇒θ ⊢ φ⇒θ", "φ, ¬φ ⊢ ψ", "P(a) ⊢ ∀x P(x)", "s(x) = s(y) ⇒ x = y", "¬(x < x)", "x < y ⇒ x + z < y + z"],
+  "sequent": ["φ ⊢ φ", "⊢ φ⇒¬¬φ", "φ, φ⇒ψ ⊢ ψ", "¬(φ∧ψ) ⊢ ¬φ, ¬ψ", "⊢ φ∨¬φ", "φ∧(ψ∨θ) ⊢ (φ∧ψ)∨(φ∧θ)", "φ, ¬φ ⊢ ", "φ⇒ψ, ψ⇒θ ⊢ φ⇒θ", "ψ,φ ⊢ (φ⇒ψ)∧(ψ⇒θ)", "∀x P(x) ⊢ P(a)", "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x), ∀x Q(x)", " ⊢ x + 0 = x", "x < y, y < z ⊢ x < z"]
+ },
+ "refusedGoals": { "gentzen": ["A ⊢ B, C", "A, B ⊢ ", "A <-> B"], "fitch": ["A ⊢ B, C", "A, B ⊢ "] }
+}

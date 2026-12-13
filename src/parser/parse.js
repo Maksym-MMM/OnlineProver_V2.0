@@ -4,7 +4,7 @@ import { CharStreams, CommonTokenStream, ParseTreeWalker } from 'antlr4';
 import GrammarLexer from './generated/GrammarLexer.js';
 import GrammarParser from './generated/GrammarParser.js';
 import MyGrammarListener from './generated/MyGrammarListener.js';
-import { F } from '../core/formula.js';
+import { F, T, numeral } from '../core/formula.js';
 
 export class ParseError extends Error {}
 
@@ -16,6 +16,7 @@ export function normalizeInput(text) {
     .replace(/\/\\/g, '∧')
     .replace(/\\\//g, '∨')
     .replace(/<=>|<->/g, '⇔')
+    .replace(/\bs0\b/g, 's(0)') // LogicProof writes s(0) as s0
     .trim();
 }
 
@@ -35,7 +36,10 @@ function runParser(text) {
   parser.addErrorListener(listener);
   const tree = parser.formula();
   if (errors.length) {
-    throw new ParseError(`Syntax error at position ${errors[0].col + 1}`);
+    const { col } = errors[0];
+    const rest = text.slice(col).trim();
+    const why = !rest ? 'the formula ends too early (something is missing)' : `unexpected "${[...rest][0]}"`;
+    throw new ParseError(`Syntax error at position ${col + 1}: ${why}`);
   }
   const ast = new MyGrammarListener();
   ParseTreeWalker.DEFAULT.walk(ast, tree);
@@ -50,13 +54,21 @@ function fromLogicProof(n) {
     case 'atom':
       if (n.value === '⊥') return F.bot();
       if (n.value === '⊤') return F.top();
+      if (n.value && typeof n.value === 'object') return fromLogicProof(n.value);
       return F.atom(String(n.value));
     case 'relation':
     case 'constant':
     case 'variable':
-      return F.atom(n.name ?? n.value);
     case 'number':
-      return F.atom(String(n.value ?? n.name));
+      return F.atom(String(n.name ?? n.value));
+    case 'predicate':
+      return F.atom(n.symbol?.name ?? n.symbol?.value ?? n.name, (n.terms || []).map(termOf));
+    case 'equality': {
+      const a = termOf(n.left), b = termOf(n.right);
+      const op = n.operator || '=';
+      if (op === '≠' || op === '!=' || op === '<>' || op === '/=') return F.not(F.eq(a, b));
+      return F.atom(op === '=' ? '=' : op, [a, b]);
+    }
     case 'negation': {
       let r = fromLogicProof(n.operand);
       for (let i = 0; i < (n.count || 1); i++) r = F.not(r);
@@ -68,8 +80,29 @@ function fromLogicProof(n) {
       return F.or(fromLogicProof(n.left), fromLogicProof(n.right));
     case 'implication':
       return F.imp(fromLogicProof(n.left), fromLogicProof(n.right));
+    case 'forall':
+      return F.all(String(n.variable), fromLogicProof(n.operand));
+    case 'exists':
+      return F.ex(String(n.variable), fromLogicProof(n.operand));
     default:
-      throw new ParseError('Only propositional logic is supported for now');
+      throw new ParseError(`Unsupported construct: ${n.type}`);
+  }
+}
+
+function termOf(n) {
+  switch (n.type) {
+    case 'parenthesis': return termOf(n.value);
+    case 'variable': return /^[a-zα-ω]/.test(n.name ?? n.value) ? T.v(n.name ?? n.value) : T.f(n.name ?? n.value);
+    case 'constant': case 'relation': case 'number': {
+      const name = String(n.value ?? n.name);
+      return /^\d{1,3}$/.test(name) ? numeral(+name) : T.f(name);
+    }
+    case 'atom': return n.value && typeof n.value === 'object' ? termOf(n.value) : T.f(String(n.value));
+    case 'successor': return T.f('s', [termOf(n.term)]);
+    case 'addition': return T.f('+', [termOf(n.left), termOf(n.right)]);
+    case 'multiplication': return T.f('*', [termOf(n.left), termOf(n.right)]);
+    case 'function': return T.f(n.name, (n.terms || n.value || []).map(termOf));
+    default: throw new ParseError(`Unsupported term: ${n.type}`);
   }
 }
 
@@ -88,6 +121,27 @@ export function parseFormula(text) {
   const f = fromLogicProof(ast);
   cache.set(src, f);
   return f;
+}
+
+/** Parses a single term such as x, 0, s(s(0)), x + y, f(a). Throws ParseError. */
+export function parseTerm(text) {
+  const src = normalizeInput(text ?? '');
+  if (!src) throw new ParseError('Empty term');
+  let f;
+  try {
+    f = parseFormula(`XTERM(${src})`);
+  } catch {
+    throw new ParseError('Not a valid term');
+  }
+  if (f.t !== 'atom' || f.args.length !== 1) throw new ParseError('Enter exactly one term');
+  return f.args[0];
+}
+
+/** Parses an eigenvariable name: a lowercase identifier. */
+export function parseName(text) {
+  const name = (text ?? '').trim();
+  if (!/^[a-z][a-z0-9]*$/.test(name)) throw new ParseError('Use a lowercase name such as c, y or y1');
+  return name;
 }
 
 /** Parses a sequent "Γ ⊢ φ" or just "φ". */

@@ -1,0 +1,24 @@
+{
+ "source": "Captured from https://6ximik9.github.io/naturalDeduction/ (LogicProof, Fitch style) by applying the rules in the browser. Rows are [depth, formula, justification].",
+ "proofs": [
+  {"name": "F1 ∧E ∧I", "logic": "VL", "goal": "A∧B ⊢ B∧A",
+   "lp": [[0,"A∧B","Premise"],[0,"B","∧E, 1"],[0,"A","∧E, 1"],[0,"B∧A","∧I 2,3"]]},
+  {"name": "F2 ⇒E ⇒I", "logic": "VL", "goal": "A⇒B, B⇒C ⊢ A⇒C",
+   "lp": [[0,"A⇒B","Premise"],[0,"B⇒C","Premise"],[1,"A","Assumption"],[1,"B","⇒E 1,3"],[1,"C","⇒E 2,4"],[0,"A⇒C","⇒I 3-5"]]},
+  {"name": "F5 ¬I ⊥E", "logic": "VL", "goal": "A⇒⊥ ⊢ ¬A∧(A⇒C)",
+   "lp": [[0,"A⇒⊥","Premise"],[1,"A","Assumption"],[1,"⊥","⇒E 1,2"],[0,"¬A","¬I 2-3"],[1,"A","Assumption"],[1,"⊥","⇒E 1,5"],[1,"C","⊥E, 6"],[0,"A⇒C","⇒I 5-7"],[0,"¬A∧(A⇒C)","∧I 4,8"]]},
+  {"name": "F6 ∀E ∃I ∃E", "logic": "PL", "goal": "∀x P(x), ∃x Q(x) ⊢ ∃y (P(y)∧Q(y))",
+   "lp": [[0,"(∀x)P(x)","Premise"],[0,"(∃x)Q(x)","Premise"],[1,"Q(c)","Assumption"],[1,"P(c)","∀E 1"],[1,"P(c)∧Q(c)","∧I 4,3"],[1,"(∃y)(P(y)∧Q(y))","∃I 5"],[0,"(∃y)(P(y)∧Q(y))","∃E 2, 3-6"]]},
+  {"name": "F7 ∀I =E =I", "logic": "PL", "goal": "∀x P(x), a=b ⊢ ∀y P(y)∧P(b)",
+   "lp": [[0,"(∀x)P(x)","Premise"],[0,"a=b","Premise"],[1,"c","Assumption"],[1,"P(c)","∀E 1"],[0,"(∀y)P(y)","∀I 3-4"],[0,"P(a)","∀E 1"],[0,"P(b)","= E 2, 6"],[0,"a=a","= I"],[0,"(∀y)P(y)∧P(b)","∧I 5,7"]]}
+ ],
+ "lpBugs": [
+  {"rule": "∨E", "goal": "A∨B ⊢ A", "what": "∨E only accepts open boxes, so the B box is nested in the A box and may reiterate A; LogicProof marks A∨B ⊢ A as proved.",
+   "lp": [[0,"A∨B","Premise"],[1,"A","Assumption"],[2,"B","Assumption"],[2,"A","R 2"],[0,"A","∨E 1, 2-4, 3-4"]]},
+  {"rule": "∃E", "goal": "∃x P(x) ⊢ Q", "what": "∃E does not check the assumption of the box or the eigenvariable; LogicProof marks ∃x P(x) ⊢ Q as proved.",
+   "lp": [[0,"(∃x)P(x)","Premise"],[1,"Q","Assumption"],[0,"Q","∃E 1, 2-2"]]},
+  {"rule": "∀I", "goal": "P(c) ⊢ ∀x P(x)", "what": "∀I does not check that the constant c is fresh; LogicProof marks P(c) ⊢ ∀x P(x) as proved.",
+   "lp": [[0,"P(c)","Premise"],[1,"c","Assumption"],[1,"P(c)","R 1"],[0,"(∀x)P(x)","∀I 2-3"]]},
+  {"rule": "¬E, ¬¬E, C", "goal": "A, ¬A ⊢ ⊥", "what": "These rules read negation.value, but the parser stores the negated formula in operand: ¬E always answers 'formula and its negation required', ¬¬E 'double negation required', and C throws a TypeError."}
+ ]
+}
