@@ -10,6 +10,7 @@ import { download, readJsonFile } from '../platform/store.js';
 import { guard, publishHelp } from './lecturer.js';
 import { cleanupProof, notFound } from './pages.js';
 import { ruleTable } from './write/table.js';
+import { systemGuide, STARTERS } from './system-guide.js';
 
 const ALL_ON = { logic: 'PL', paradigm: 'classical', theories: { robinson: true, order: true } };
 const KIND_NAMES = { tree: 'Proof tree', sequent: 'Tree of sequents', fitch: 'Fitch lines' };
@@ -68,7 +69,7 @@ export function renderSystemEditor(app, id) {
   if (!guard(app)) return;
   cleanupProof();
   const isNew = id === 'new';
-  const source = isNew ? starter() : getSystemSource(id);
+  const source = isNew ? STARTERS.tree : getSystemSource(id);
   if (!source) return notFound(app);
 
   const area = el('textarea', { class: 'code', spellcheck: 'false', rows: '28', 'aria-label': 'System as JSON' }, JSON.stringify(source, null, 2));
@@ -98,6 +99,15 @@ export function renderSystemEditor(app, id) {
   let timer = null;
   area.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(validate, 250); });
 
+  const guide = systemGuide({
+    onStart: isNew ? async json => {
+      const untouched = Object.values(STARTERS).some(x => JSON.stringify(x, null, 2) === area.value);
+      if (!untouched && !await confirmDialog('Replace the text?', 'The example replaces what you have written in the editor.', 'Replace', true)) return;
+      area.value = JSON.stringify(json, null, 2);
+      validate();
+    } : null,
+  });
+
   const save = () => {
     validate();
     if (!current) { toast('Fix the errors first'); return; }
@@ -125,43 +135,7 @@ export function renderSystemEditor(app, id) {
       }, isSystemBuiltIn(id) ? 'Back to the site version' : 'Remove') : null),
     report,
     el('div', { class: 'system-edit' },
-      el('div', {}, area, schemaHelp()),
-      preview)));
+      el('div', {}, area, preview),
+      guide)));
   validate();
-}
-
-function starter() {
-  return {
-    id: 'my-system',
-    name: 'My system',
-    kind: 'tree',
-    description: 'A new proof system.',
-    hypothesis: ['Premise'],
-    rules: [
-      { name: '∧I', ascii: ['/\\I'], group: 'Conjunction', premises: ['A', 'B'], conclusion: 'A ∧ B' },
-      { name: '⇒I', ascii: ['->I'], group: 'Implication', premises: [{ formula: 'B', assume: 'A' }], conclusion: 'A ⇒ B' },
-      { name: '⇒E', ascii: ['->E'], group: 'Implication', premises: ['A ⇒ B', 'A'], conclusion: 'B' },
-    ],
-  };
-}
-
-function schemaHelp() {
-  const row = (a, b) => el('tr', {}, el('td', {}, el('code', {}, a)), el('td', {}, b));
-  return el('details', { class: 'schema-help', open: true },
-    el('summary', {}, 'How to write rules'),
-    el('table', {},
-      row('"kind"', 'tree (natural deduction with labels), sequent (every line is Γ ⊢ Δ) or fitch (lines and boxes)'),
-      row('A B C D E G H', 'any formula'),
-      row('Γ Δ Σ Π Λ', 'any list of formulas (sequents)'),
-      row('∀x A, ∃x A', 'a quantifier; x is its variable'),
-      row('A[t/x]', 'A with the term t in place of x; t, u, r are any terms'),
-      row('A[a/x] + "fresh(a)"', 'a must be a new variable (eigenvariable)'),
-      row('{ "formula": "B", "assume": "A" }', 'a premise B proved from the assumption A, which the rule discharges (tree: write it with a label, ⇒I [a])'),
-      row('"[A … B]"', 'a box from assumption A to B (fitch); "[a] … A[a/x]" a box with a fresh variable; "[a] A[a/x] … C" both'),
-      row('"replaces(B, t, u, C)"', 'C is B with some t replaced by u (equality)'),
-      row('"freshPredicate(P)"', 'the predicate P does not occur in the sequent'),
-      row('"classical": true', 'only in classical tasks; "only": "intuitionistic" only in intuitionistic ones'),
-      row('"logic": "PL"', 'only in predicate-logic tasks; "theory": "robinson" only with that theory'),
-      row('"ascii": [...]', 'other names students may type, e.g. "->I"'),
-      row('"table": false', 'a variant the table does not show, e.g. premises in the other order')));
 }
