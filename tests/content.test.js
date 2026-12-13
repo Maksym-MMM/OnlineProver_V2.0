@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { parseSequent, parseFormula as rawParse } from '../src/parser/parse.js';
+import { parseFormula as rawParse } from '../src/parser/parse.js';
 import { toLogicSymbols } from '../src/core/symbols.js';
 const parseFormula = t => rawParse(toLogicSymbols(t));
 import { counterexample, isPropositional, show, equal } from '../src/core/formula.js';
 import { compileSystem } from '../src/core/systems.js';
+import { parseGoal, asFormula } from '../src/core/goal.js';
 import { checkTree } from '../src/core/check-tree.js';
 import { useData, activeAxioms, getSystem } from '../src/platform/registry.js';
 
@@ -14,6 +15,15 @@ const systems = ids.map(id => read(`systems/${id}.json`));
 const worlds = read('worlds.json');
 useData({ systems, theories: read('theories.json'), worlds });
 const levels = worlds.worlds.flatMap(w => w.levels.map(l => ({ world: w.id, ...l })));
+
+/** A level can be published: its system exists, its goal can be read there and is not refutable. */
+function checkLevel(l) {
+  const system = getSystem(l.settings.system);
+  expect(system).toBeTruthy();
+  const { ant, suc } = parseGoal(l.goal, system, l.settings);
+  if (l.settings.logic === 'VL') expect([...ant, ...suc].every(isPropositional)).toBe(true);
+  expect(counterexample(ant, asFormula(suc))).toBeNull();
+}
 
 describe('data files', () => {
   it.each(ids)('system %s compiles', id => {
@@ -26,12 +36,17 @@ describe('data files', () => {
   });
 
   it.each(levels.map(l => [l.id, l]))('%s: goal parses, fits its mode and its system exists', (_id, l) => {
-    expect(getSystem(l.settings.system)).toBeTruthy();
-    const seq = parseSequent(l.goal);
-    const all = [...seq.assumptions, seq.goal];
-    if (l.settings.logic === 'VL') expect(all.every(isPropositional)).toBe(true);
-    expect(counterexample(seq.assumptions, seq.goal)).toBeNull();
-    expect(show(seq.goal).length).toBeGreaterThan(0);
+    checkLevel(l);
+  });
+
+  it('a sequent may have any number of formulas on the right, if it is valid', () => {
+    const level = (goal, system = 'lk', paradigm = 'classical') => () => checkLevel({ goal, settings: { system, logic: 'VL', paradigm } });
+    expect(level('¬(A ∧ B) ⊢ ¬A, ¬B')).not.toThrow();
+    expect(level('A, ¬A ⊢ ')).not.toThrow();
+    expect(level('A ⊢ B, C')).toThrow();
+    expect(level('A ⊢ ')).toThrow();
+    expect(level('A ⊢ A, B', 'lk', 'intuitionistic')).toThrow();
+    expect(level('A ⊢ A, B', 'nd')).toThrow();
   });
 });
 
