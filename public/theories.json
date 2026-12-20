@@ -22,7 +22,12 @@
    "∀x ∀y (x + s(y) = s(x + y))",
    "∀x (x * 0 = 0)",
    "∀x ∀y (x * s(y) = (x * y) + x)"
-  ]
+  ],
+  "i18n": {
+   "sk": {
+    "name": "Robinsonova aritmetika"
+   }
+  }
  },
  "order": {
   "name": "Order axioms",
@@ -72,6 +77,11 @@
     ]
    }
   ],
-  "first": 8
+  "first": 8,
+  "i18n": {
+   "sk": {
+    "name": "Axiómy usporiadania"
+   }
+  }
  }
 }

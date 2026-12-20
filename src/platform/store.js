@@ -2,6 +2,7 @@
 // progress (solved levels with their solutions) and the lecturer's edited worlds.
 import { DEFAULT_SETTINGS } from './content.js';
 import { defaultWorlds } from './registry.js';
+import { t, loc } from './i18n.js';
 
 const KEYS = { progress: 'op2.progress', content: 'op2.content', showAll: 'op2.showAll' };
 export const APP = 'OnlineProver 2.0';
@@ -48,6 +49,38 @@ export function addMissingBuiltIns() {
   content.worlds.push(...clone(missing));
   saveContent(content);
   return missing.length;
+}
+
+/**
+ * Texts in other languages (i18n) that the built-in worlds and levels have and the saved
+ * ones lack: content edited before the Slovak texts were added. Only missing texts count.
+ */
+function builtInTranslations(content) {
+  const builtIn = new Map();
+  defaultWorlds().worlds.forEach(w => {
+    builtIn.set(`w:${w.id}`, w.i18n);
+    w.levels.forEach(l => builtIn.set(`l:${l.id}`, l.i18n));
+  });
+  const todo = [];
+  const want = (obj, key) => {
+    for (const [code, fields] of Object.entries(builtIn.get(key) || {})) {
+      for (const [field, text] of Object.entries(fields)) if (!obj.i18n?.[code]?.[field]) todo.push({ obj, code, field, text });
+    }
+  };
+  content.worlds.forEach(w => { want(w, `w:${w.id}`); w.levels.forEach(l => want(l, `l:${l.id}`)); });
+  return todo;
+}
+export const missingBuiltInTranslations = (content = getContent()) => builtInTranslations(content).length;
+export function addBuiltInTranslations() {
+  const content = getContent();
+  const todo = builtInTranslations(content);
+  todo.forEach(({ obj, code, field, text }) => {
+    obj.i18n = obj.i18n || {};
+    obj.i18n[code] = obj.i18n[code] || {};
+    obj.i18n[code][field] = text;
+  });
+  saveContent(content);
+  return todo.length;
 }
 
 /** The system and category of a world; older worlds without them get them from their levels. */
@@ -134,16 +167,16 @@ export function readJsonFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      try { resolve(JSON.parse(reader.result)); } catch { reject(new Error('The file is not valid JSON')); }
+      try { resolve(JSON.parse(reader.result)); } catch { reject(new Error(t('The file is not valid JSON'))); }
     };
-    reader.onerror = () => reject(new Error('The file could not be read'));
+    reader.onerror = () => reject(new Error(t('The file could not be read')));
     reader.readAsText(file);
   });
 }
 
 /** Merges imported progress; imported entries replace local ones. Returns how many were imported. */
 export function importProgress(data) {
-  if (data?.kind !== 'progress' || typeof data.progress !== 'object') throw new Error('This is not an OnlineProver progress file');
+  if (data?.kind !== 'progress' || typeof data.progress !== 'object') throw new Error(t('This is not an OnlineProver progress file'));
   const progress = getProgress();
   let n = 0;
   for (const [id, entry] of Object.entries(data.progress)) {
@@ -156,11 +189,11 @@ export function importProgress(data) {
 /** Replaces the worlds with an exported worlds file. */
 export function importContent(data) {
   const content = data?.kind === 'worlds' ? data.content : Array.isArray(data?.worlds) ? data : null;
-  if (!content || !Array.isArray(content.worlds)) throw new Error('This is not an OnlineProver worlds file');
+  if (!content || !Array.isArray(content.worlds)) throw new Error(t('This is not an OnlineProver worlds file'));
   content.worlds.forEach(w => {
-    if (!w.id || !w.title || !Array.isArray(w.levels)) throw new Error('A world is missing its id, title or levels');
+    if (!w.id || !loc(w, 'title') || !Array.isArray(w.levels)) throw new Error(t('A world is missing its id, title or levels'));
     w.levels.forEach(l => {
-      if (!l.id || !l.goal) throw new Error(`A level in "${w.title}" is missing its id or goal`);
+      if (!l.id || !l.goal) throw new Error(t('A level in "{world}" is missing its id or goal', { world: loc(w, 'title') }));
       l.settings = normalizeSettings(l.settings);
     });
   });

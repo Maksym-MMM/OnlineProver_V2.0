@@ -44,5 +44,24 @@
     { "name": "∀r", "ascii": ["forallr", "Allr"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ Δ, A[a/x]"], "conclusion": "Γ ⊢ Δ, ∀x A", "conditions": ["fresh(a)"] },
     { "name": "∃l", "ascii": ["existsl", "Exl"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ, A[a/x] ⊢ Δ"], "conclusion": "Γ, ∃x A ⊢ Δ", "conditions": ["fresh(a)"] },
     { "name": "∃r", "ascii": ["existsr", "Exr"], "group": "Quantifiers", "logic": "PL", "premises": ["Γ ⊢ Δ, A[t/x]"], "conclusion": "Γ ⊢ Δ, ∃x A" }
-  ]
+  ],
+  "i18n": {
+    "sk": {
+      "name": "Sekventový kalkul",
+      "description": "Gentzenov LK (klasický) a LJ (intuicionistický: napravo od ⊢ najviac jedna formula). Každý sekvent Γ ⊢ Δ napíšte sami; na poradí formúl nezáleží.",
+      "groups": {
+        "Axioms": "Axiómy",
+        "Negation": "Negácia",
+        "Conjunction": "Konjunkcia",
+        "Disjunction": "Disjunkcia",
+        "Implication": "Implikácia",
+        "True and false": "Pravda a spor",
+        "Structural rules": "Štrukturálne pravidlá",
+        "Quantifiers": "Kvantifikátory"
+      },
+      "notes": {
+        "exl": "Na poradí formúl tu nezáleží, preto výmena sekvent nikdy nezmení"
+      }
+    }
+  }
 }

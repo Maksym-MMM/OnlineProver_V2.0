@@ -40,5 +40,33 @@
     { "name": "=E2", "group": "Equality", "logic": "PL", "premises": ["B", "t = u"], "conclusion": "C", "conditions": ["replaces(B, u, t, C)"], "table": false },
 
     { "name": "Ind", "ascii": ["induction"], "group": "Arithmetic", "logic": "PL", "theory": "robinson", "premises": ["A[0/x]", { "formula": "A[s(a)/x]", "assume": "A[a/x]" }], "conclusion": "∀x A", "conditions": ["fresh(a)"], "note": "Ind [h]: base case and step with the hypothesis A(a)" }
-  ]
+  ],
+  "i18n": {
+    "sk": {
+      "name": "Prirodzená dedukcia",
+      "description": "Dôkazové stromy ako na papieri a v OnlineProver: napíšte každú formulu, pravidlo na jej čiaru a vetvy uzavrite značkami predpokladov. Pravidlá, ktoré uzatvárajú predpoklad, dostanú značku, napr. ⇒I [a]; predpoklad potom použijete tak, že nad neho napíšete značku a.",
+      "groups": {
+        "Conjunction": "Konjunkcia",
+        "Implication": "Implikácia",
+        "Disjunction": "Disjunkcia",
+        "True and false": "Pravda a spor",
+        "Negation": "Negácia",
+        "Classical rules": "Klasické pravidlá",
+        "Quantifiers": "Kvantifikátory",
+        "Equality": "Rovnosť",
+        "Arithmetic": "Aritmetika"
+      },
+      "notes": {
+        "⇒I": "Označte predpoklad: ⇒I [a]",
+        "∨E": "Dve značky: ∨E [a] [b]",
+        "¬I": "Označte predpoklad: ¬I [a]",
+        "⊥E2": "Dôkaz sporom: ⊥E2 [a]",
+        "∀I": "a musí byť nová premenná",
+        "∃E": "∃E [u]: predpoklad A[a/x] s novou premennou a",
+        "=E1": "C je B, v ktorom sú niektoré t nahradené u",
+        "=E2": "C je B, v ktorom sú niektoré u nahradené t",
+        "Ind": "Ind [h]: základný prípad a krok s indukčným predpokladom A(a)"
+      }
+    }
+  }
 }

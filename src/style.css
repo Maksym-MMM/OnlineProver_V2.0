@@ -425,6 +425,20 @@ textarea.code { width: 100%; font: 13px/1.45 ui-monospace, "Cascadia Code", Cons
 .task-hint p { margin: 8px 0 0; border-left: 2px solid var(--ink-faint); padding-left: 10px; }
 
 .theme-toggle { width: 32px; padding: 0 !important; font-size: 16px !important; }
+.lang-switch { display: inline-flex; }
+.lang-switch .btn { min-width: 34px; padding: 0 8px; font-size: 12px; letter-spacing: .04em; }
+.lang-switch .btn + .btn { margin-left: -1px; }
+.lang-switch .btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.lang-switch .btn:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.lang-switch .btn.on { background: var(--card); border-color: var(--line-strong); color: var(--text); font-weight: 600; }
+.lang-fields { display: grid; gap: 8px; }
+.lang-field { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; }
+.lang-badge { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--soft); border: 1px solid var(--line-strong); border-radius: 4px; text-align: center; padding: 6px 0; margin-top: 2px; }
+.note.warn { color: var(--open-ui); }
+.system-texts { margin: 14px 0; }
+.system-texts-lang .text-row { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 10px; align-items: start; margin: 0 0 8px; }
+.system-texts-lang .text-label { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; font-size: 13px; }
+.system-texts-lang .rule-group-title { margin: 14px 0 8px; }
 .sym.letter { border-style: dashed; }
 .leaf-tools .add-rule { padding: 3px 9px; font-size: 12px; white-space: nowrap; }
 .drawer-keys { font-size: 13px; color: var(--soft); margin: 0 0 10px; }

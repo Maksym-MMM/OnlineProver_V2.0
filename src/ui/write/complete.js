@@ -3,6 +3,7 @@
 // order of the rule table, so it says nothing about which one is right.
 import { el } from '../dom.js';
 import { ruleKey, ruleAllowed } from '../../core/systems.js';
+import { groupName } from '../../platform/i18n.js';
 
 let popup = null;
 export function closeCompletion() {
@@ -12,14 +13,14 @@ export function closeCompletion() {
 
 /** Rules of the system as items of the list. */
 export const ruleItems = (system, settings) => system.rules.filter(r => r.table && ruleAllowed(r, settings))
-  .map(r => ({ name: r.name, info: r.group, keys: r.keys, words: r.group.toLowerCase(), rule: r }));
+  .map(r => ({ name: r.name, info: groupName(system, r.group), keys: r.keys, words: [r.group.toLowerCase(), groupName(system, r.group).toLowerCase()], rule: r }));
 
-export const nameItem = (name, info = '') => ({ name, info, keys: [ruleKey(name)], words: '' });
+export const nameItem = (name, info = '') => ({ name, info, keys: [ruleKey(name)], words: [] });
 
 function fitting(items, text) {
   const key = ruleKey(text), word = text.trim().toLowerCase();
   if (!key) return items;
-  const starts = items.filter(i => i.keys.some(k => k.startsWith(key)) || (word.length > 1 && i.words.startsWith(word)));
+  const starts = items.filter(i => i.keys.some(k => k.startsWith(key)) || (word.length > 1 && i.words.some(w => w.startsWith(word))));
   return starts.length ? starts : items.filter(i => i.keys.some(k => k.includes(key)));
 }
 

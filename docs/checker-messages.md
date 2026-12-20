@@ -5,7 +5,9 @@ premise, label or line should stand there instead: with that, a student could pr
 copy the answer. For the same reason a wrong step gets one message, whether the rule is the
 wrong one or one of its premises is. The shape of every rule is in the rule table.
 
-All messages below are tested in `tests/errors.test.js`.
+All messages below are tested in `tests/errors.test.js`. In Slovak the same messages come from
+`src/platform/i18n-sk.js` (tested in `tests/i18n.test.js`), e.g. *Tento krok nie je správnym
+použitím ⇒E*.
 
 ## Every system
 

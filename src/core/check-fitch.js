@@ -9,6 +9,7 @@ import { rulesNamed, ruleKey } from './systems.js';
 import { readFormula } from './check-tree.js';
 import { axiomFor, axiomNamed } from './theories.js';
 import { toLogicSymbols } from './symbols.js';
+import { t } from '../platform/i18n.js';
 
 const ASSUMPTION = ['assumption', 'ass', 'assume', 'hyp', 'hypothesis', 'a'];
 const PREMISE = ['premise', 'prem', 'p'];
@@ -53,16 +54,16 @@ export function checkFitch(lines, system, task) {
   rows.forEach(r => {
     res(r.id);
     r.kind = ASSUMPTION.includes(ruleKey(r.just)) ? 'assume' : PREMISE.includes(ruleKey(r.just)) ? 'premise' : 'step';
-    if (r.kind !== 'assume' && r.eigen) fail(r.id, `[${r.eigen}] opens a box: write "Assumption" as its justification`);
+    if (r.kind !== 'assume' && r.eigen) fail(r.id, t('[{c}] opens a box: write "Assumption" as its justification', { c: r.eigen }));
     if (r.text.trim()) {
       const p = readFormula(r.text);
-      if (p.error) fail(r.id, /^Syntax/.test(p.error) ? p.error : `Syntax error: ${p.error}`);
+      if (p.error) fail(r.id, p.error.startsWith(t('Syntax error')) ? p.error : `${t('Syntax error')}: ${p.error}`);
       r.f = p.f ?? null;
     } else if (!(r.kind === 'assume' && r.eigen)) {
-      fail(r.id, 'Write a formula on this line');
+      fail(r.id, t('Write a formula on this line'));
       r.f = null;
     } else r.f = null;
-    if (!String(r.just || '').trim()) fail(r.id, 'Write a justification (a rule and the lines it uses)');
+    if (!String(r.just || '').trim()) fail(r.id, t('Write a justification (a rule and the lines it uses)'));
   });
 
   const boxes = [];
@@ -71,16 +72,16 @@ export function checkFitch(lines, system, task) {
   for (const r of rows) {
     const d = Math.max(0, r.depth | 0);
     if (r.kind === 'assume') {
-      if (d < 1) fail(r.id, 'An assumption opens a box: indent it');
+      if (d < 1) fail(r.id, t('An assumption opens a box: indent it'));
       while (stack.length > Math.max(0, d - 1)) stack.pop().end = r.n - 1;
-      if (d - 1 > stack.length) fail(r.id, 'Open the outer box first');
+      if (d - 1 > stack.length) fail(r.id, t('Open the outer box first'));
       const box = { id: boxes.length, start: r.n, end: null, depth: stack.length + 1, parent: stack[stack.length - 1] ?? null, eigen: r.eigen, assume: r.f };
       boxes.push(box);
       stack.push(box);
     } else {
-      if (d > stack.length) fail(r.id, 'Only an assumption may open a new box');
+      if (d > stack.length) fail(r.id, t('Only an assumption may open a new box'));
       while (stack.length > d) stack.pop().end = r.n - 1;
-      if (r.kind === 'premise' && (seenStep || d > 0)) fail(r.id, 'Premises come first, outside all boxes');
+      if (r.kind === 'premise' && (seenStep || d > 0)) fail(r.id, t('Premises come first, outside all boxes'));
       if (r.kind !== 'premise') seenStep = true;
     }
     r.path = [...stack];
@@ -96,26 +97,26 @@ export function checkFitch(lines, system, task) {
   for (const r of rows) {
     if (r.kind === 'assume' || !r.f || res(r.id).status === 'error') continue;
     if (r.kind === 'premise') {
-      if (!(task.premises || []).some(p => equal(p, r.f))) fail(r.id, 'This is not a premise of the task');
+      if (!(task.premises || []).some(p => equal(p, r.f))) fail(r.id, t('This is not a premise of the task'));
       continue;
     }
     const { name, refs, bad } = parseJustification(r.just);
     const head = name.split(/\s+/)[0];
     if (bad || (name.includes(' ') && rulesNamed(system, head, task.settings).allowed.length)) {
-      fail(r.id, 'Write the rule and then the line numbers, e.g. "⇒E 1, 3" or "⇒I 3-5"');
+      fail(r.id, t('Write the rule and then the line numbers, e.g. "⇒E 1, 3" or "⇒I 3-5"'));
       continue;
     }
     // "Axiom 4" is a name, not a rule with line 4.
     const whole = axiomNamed(r.just, task.axioms);
     const axiom = whole || axiomNamed(name, task.axioms);
     if (axiom) {
-      if (refs.length && !whole) fail(r.id, `Axiom ${axiom.label} uses no lines`);
-      else if (!axiomFor(r.f, [axiom])) fail(r.id, `This is not an instance of axiom ${axiom.label}`);
+      if (refs.length && !whole) fail(r.id, t('Axiom {label} uses no lines', { label: axiom.label }));
+      else if (!axiomFor(r.f, [axiom])) fail(r.id, t('This is not an instance of axiom {label}', { label: axiom.label }));
       continue;
     }
     const { allowed, blocked } = rulesNamed(system, name, task.settings);
     if (!allowed.length) {
-      fail(r.id, blocked.length ? `${blocked[0].name} is not allowed in this task` : `Unknown rule "${name}". See the rule table for the names`);
+      fail(r.id, blocked.length ? t('{name} is not allowed in this task', { name: blocked[0].name }) : t('Unknown rule "{name}". See the rule table for the names', { name }));
       continue;
     }
 
@@ -125,18 +126,18 @@ export function checkFitch(lines, system, task) {
       if (refError) break;
       if (ref.line != null) {
         const l = rows[ref.line - 1];
-        if (!l) refError = `There is no line ${ref.line}`;
-        else if (!accessibleLine(r, l)) refError = l.n >= r.n ? `Line ${ref.line} comes after this line` : `Line ${ref.line} is inside a closed box and cannot be used here`;
-        else if (!l.f) refError = `Line ${ref.line} has no formula`;
+        if (!l) refError = t('There is no line {n}', { n: ref.line });
+        else if (!accessibleLine(r, l)) refError = l.n >= r.n ? t('Line {n} comes after this line', { n: ref.line }) : t('Line {n} is inside a closed box and cannot be used here', { n: ref.line });
+        else if (!l.f) refError = t('Line {n} has no formula', { n: ref.line });
         else cited.push({ kind: 'line', f: l.f, n: l.n });
       } else {
         const box = boxFor(ref.from, ref.to);
-        if (!box) refError = `Lines ${ref.from}-${ref.to} are not a whole closed box`;
-        else if (!accessibleBox(r, box)) refError = box.end >= r.n ? `The box ${ref.from}-${ref.to} is not finished before this line` : `The box ${ref.from}-${ref.to} is inside a closed box and cannot be used here`;
+        if (!box) refError = t('Lines {from}-{to} are not a whole closed box', ref);
+        else if (!accessibleBox(r, box)) refError = box.end >= r.n ? t('The box {from}-{to} is not finished before this line', ref) : t('The box {from}-{to} is inside a closed box and cannot be used here', ref);
         else {
           const last = rows[box.end - 1];
-          if (last.path.length !== box.depth) refError = `The box ${ref.from}-${ref.to} must end with a line in that box`;
-          else if (!last.f) refError = `Line ${box.end} has no valid formula yet`;
+          if (last.path.length !== box.depth) refError = t('The box {from}-{to} must end with a line in that box', ref);
+          else if (!last.f) refError = t('Line {n} has no valid formula yet', { n: box.end });
           else cited.push({ kind: 'box', box, last: last.f, from: ref.from, to: ref.to });
         }
       }
@@ -153,8 +154,8 @@ export function checkFitch(lines, system, task) {
   }
 
   function tryRule(rule, r, cited) {
-    if (cited.length !== rule.refs.length) return { ok: false, score: 0, message: `${rule.name} uses a different number of lines or boxes` };
-    let best = { ok: false, score: 1, message: `This step is not a correct use of ${rule.name}` };
+    if (cited.length !== rule.refs.length) return { ok: false, score: 0, message: t('{name} uses a different number of lines or boxes', { name: rule.name }) };
+    let best = { ok: false, score: 1, message: t('This step is not a correct use of {name}', { name: rule.name }) };
     const start = matchFormula(rule.conclusion, r.f);
     if (!start) return best;
     for (const order of permutations(cited)) {
@@ -223,12 +224,12 @@ export function checkFitch(lines, system, task) {
     if (boxes.some(b => b.open)) {
       const r = res(last.id);
       if (r.status === 'ok') r.status = 'open';
-      r.messages.push('Not finished: a box is still open');
+      r.messages.push(t('Not finished: a box is still open'));
     } else if (!task.goal || (last.path.length === 0 && last.f && equal(last.f, task.goal))) solved = true;
     else {
       const r = res(last.id);
       if (r.status === 'ok') r.status = 'open';
-      r.messages.push('Not finished: the last line must be the goal, outside all boxes');
+      r.messages.push(t('Not finished: the last line must be the goal, outside all boxes'));
     }
   }
 

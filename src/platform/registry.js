@@ -5,6 +5,7 @@
 // Systems edited in lecturer mode are kept in localStorage and win over the files.
 import { compileSystem } from '../core/systems.js';
 import { parseFormula } from '../parser/parse.js';
+import { loc, t } from './i18n.js';
 
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
 const LOCAL_SYSTEMS = 'op2.systems';
@@ -89,7 +90,12 @@ export const getSystemSource = id => state.sources.get(id) || null;
 export const systemErrors = id => state.errors.get(id) || [];
 export const isSystemCustomized = id => id in readLocal();
 export const isSystemBuiltIn = id => !!state.fileSources?.has(id);
-export const systemName = id => state.systems.get(id)?.name || state.sources.get(id)?.name || id;
+/** The name of a system in the chosen language. */
+export const systemName = id => loc(state.sources.get(id), 'name') || state.systems.get(id)?.name || id;
+/** The description of a system in the chosen language. */
+export const systemDescription = id => loc(state.sources.get(id), 'description');
+/** The name of a theory (Robinson arithmetic, Order axioms) in the chosen language. */
+export const theoryName = key => loc(state.theories[key], 'name') || t({ robinson: 'Robinson arithmetic', order: 'Order axioms' }[key] || key);
 export const defaultWorlds = () => JSON.parse(JSON.stringify(state.worlds));
 
 /** Saves a lecturer's version of a system (validated first). Returns the compile errors. */

@@ -2,7 +2,7 @@
 // Routes (hash): #/ worlds · #/world/:w · #/level/:w/:l · #/playground · #/progress
 //                #/lecturer · #/lecturer/world/:w · #/lecturer/level/:w/:l
 //                #/lecturer/systems · #/lecturer/system/:id
-import { el, $ } from './ui/dom.js';
+import { el, $, toast } from './ui/dom.js';
 import { renderWorlds, renderWorld, renderLevel, renderPlayground, renderProgress, notFound, cleanupProof } from './ui/pages.js';
 import { renderLecturer, renderWorldEditor, renderLevelEditor, loginDialog, logoutLecturer } from './ui/lecturer.js';
 import { renderSystems, renderSystemEditor } from './ui/systems.js';
@@ -10,15 +10,32 @@ import { isLecturer } from './platform/auth.js';
 import { getContent, getProgress } from './platform/store.js';
 import { applyTheme, currentTheme, toggleTheme, watchTheme, THEME_KEY } from './platform/theme.js';
 import { loadRegistry, registryProblems } from './platform/registry.js';
+import { t, lang, setLang, applyLang, LANGS, LANG_KEY } from './platform/i18n.js';
 
 const app = $('#app');
+const proofMode = () => document.body.classList.contains('proof-mode');
 
 function themeButton() {
   const other = currentTheme() === 'dark' ? 'light' : 'dark';
+  const label = other === 'light' ? t('Switch to the light theme') : t('Switch to the dark theme');
   return el('button', {
-    class: 'btn small theme-toggle', type: 'button', title: `Switch to the ${other} theme`, 'aria-label': `Switch to the ${other} theme`,
+    class: 'btn small theme-toggle', type: 'button', title: label, 'aria-label': label,
     onclick: () => { toggleTheme(); header(); $('.theme-toggle')?.focus(); },
   }, other === 'light' ? '☀' : '☾');
+}
+
+function langSwitch() {
+  return el('span', { class: 'lang-switch', role: 'group', 'aria-label': t('Language') },
+    ...LANGS.map(([code, name, short]) => el('button', {
+      class: 'btn small' + (lang() === code ? ' on' : ''), type: 'button', lang: code, title: name, 'aria-pressed': String(lang() === code),
+      onclick: () => {
+        if (lang() === code) return;
+        setLang(code);
+        // Never throw away the proof that is being written: only the top bar changes now.
+        if (proofMode()) { header(); toast(t('The task page changes its language when you open it again')); } else route();
+        $(`.lang-switch [lang="${code}"]`)?.focus();
+      },
+    }, short)));
 }
 
 function header() {
@@ -30,14 +47,15 @@ function header() {
   $('#top').replaceChildren(
     el('a', { class: 'brand', href: '#/' }, el('span', { class: 'brand-mark' }, '⊢'), 'OnlineProver', el('span', { class: 'ver' }, '2.0')),
     el('nav', { class: 'nav' },
-      link('#/', 'Worlds'),
-      link('#/playground', 'Playground'),
-      link('#/progress', 'Progress', el('span', { class: 'count-badge' }, String(solved))),
+      link('#/', t('Worlds')),
+      link('#/playground', t('Playground')),
+      link('#/progress', t('Progress'), el('span', { class: 'count-badge' }, String(solved))),
       isLecturer()
         ? el('span', { class: 'lecturer' },
-          link('#/lecturer', 'Lecturer'),
-          el('button', { class: 'btn small', onclick: () => { logoutLecturer(); route(); } }, 'Log out'))
-        : el('button', { class: 'btn small', onclick: async () => { if (await loginDialog()) route(); } }, 'Lecturer mode'),
+          link('#/lecturer', t('Lecturer')),
+          el('button', { class: 'btn small', onclick: () => { logoutLecturer(); route(); } }, t('Log out')))
+        : el('button', { class: 'btn small', onclick: async () => { if (await loginDialog()) route(); } }, t('Lecturer mode')),
+      langSwitch(),
       themeButton()),
   );
 }
@@ -68,11 +86,13 @@ function route() {
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', e => {
   if (e.key === THEME_KEY) applyTheme();
+  if (e.key === LANG_KEY) applyLang();
   // Another tab changed something: never throw away the proof that is being written here.
-  if (e.key === THEME_KEY || document.body.classList.contains('proof-mode')) header();
+  if (e.key === THEME_KEY || proofMode()) header();
   else route();
 });
 watchTheme(() => header());
+applyLang();
 loadRegistry().then(() => {
   route();
   const problems = registryProblems();

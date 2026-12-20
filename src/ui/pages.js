@@ -8,9 +8,10 @@ import {
   exportProgress, importProgress, clearProgress, readJsonFile, normalizeSettings, worldGroup,
 } from '../platform/store.js';
 import { CATEGORIES } from '../platform/content.js';
-import { listSystems, getSystem, systemName } from '../platform/registry.js';
+import { listSystems, getSystem, systemName, theoryName } from '../platform/registry.js';
 import { buildTask, mountWriter } from './write/index.js';
 import { isLecturer } from '../platform/auth.js';
+import { t, loc, lang } from '../platform/i18n.js';
 import { el, stars, valuation, confirmDialog, toast, settingsChips } from './dom.js';
 
 function page(...children) {
@@ -25,10 +26,10 @@ function worldTile(w) {
   const done = solvedCount(w);
   const pct = w.levels.length ? Math.round((100 * done) / w.levels.length) : 0;
   return el('a', { class: 'tile', href: `#/world/${encodeURIComponent(w.id)}` },
-    el('div', { class: 'tile-head' }, el('span', { class: 'tile-icon' }, w.icon || '⊢'), el('h3', {}, w.title)),
-    el('p', { class: 'tile-text' }, w.description || ''),
+    el('div', { class: 'tile-head' }, el('span', { class: 'tile-icon' }, w.icon || '⊢'), el('h3', {}, loc(w, 'title'))),
+    el('p', { class: 'tile-text' }, loc(w, 'description')),
     el('div', { class: 'tile-foot' },
-      el('span', {}, `${done} / ${w.levels.length} levels`), el('span', {}, `${pct}%`)),
+      el('span', {}, t('{done} / {n} levels', { done, n: w.levels.length })), el('span', {}, `${pct}%`)),
     el('div', { class: 'bar' }, el('span', { style: `width:${pct}%` })));
 }
 
@@ -36,29 +37,29 @@ export function renderWorlds(app) {
   const content = getContent();
   const lecturer = isLecturer();
   app.replaceChildren(page(
-    el('p', { class: 'kicker' }, 'Worlds'),
+    el('p', { class: 'kicker' }, t('Worlds')),
     el('div', { class: 'page-head' },
-      el('h1', {}, 'Choose a World'),
-      lecturer ? el('a', { class: 'btn primary', href: '#/lecturer/world/new' }, '+ New world') : null),
-    el('p', { class: 'sub' }, 'Solve natural deduction and sequent calculus exercises. Your progress is saved in this browser.'),
-    ...listSystems().map(({ id: system, name: sysName }) => {
+      el('h1', {}, t('Choose a World')),
+      lecturer ? el('a', { class: 'btn primary', href: '#/lecturer/world/new' }, t('+ New world')) : null),
+    el('p', { class: 'sub' }, t('Solve natural deduction and sequent calculus exercises. Your progress is saved in this browser.')),
+    ...listSystems().map(({ id: system }) => {
       const worlds = content.worlds.filter(w => worldGroup(w).system === system);
       if (!worlds.length) return null;
       return el('section', { class: 'system-section' },
-        el('h2', { class: 'system-title' }, sysName),
+        el('h2', { class: 'system-title' }, systemName(system)),
         ...CATEGORIES.map(([category, categoryName]) => {
           const inCat = worlds.filter(w => worldGroup(w).category === category);
           return inCat.length ? el('div', { class: 'category' },
-            el('h3', { class: 'category-title' }, categoryName),
+            el('h3', { class: 'category-title' }, t(categoryName)),
             el('div', { class: 'grid' }, ...inCat.map(worldTile))) : null;
         }));
     }),
     el('section', { class: 'system-section' },
-      el('h2', { class: 'system-title' }, 'Your own formula'),
+      el('h2', { class: 'system-title' }, t('Your own formula')),
       el('div', { class: 'grid' },
         el('a', { class: 'tile ghost-tile', href: '#/playground' },
-          el('div', { class: 'tile-head' }, el('span', { class: 'tile-icon' }, '✎'), el('h3', {}, 'Playground')),
-          el('p', { class: 'tile-text' }, 'Prove your own formula in any mode: Gentzen, Fitch or sequent calculus. Nothing is saved.')))),
+          el('div', { class: 'tile-head' }, el('span', { class: 'tile-icon' }, '✎'), el('h3', {}, t('Playground'))),
+          el('p', { class: 'tile-text' }, t('Prove your own formula in any mode: Gentzen, Fitch or sequent calculus. Nothing is saved.'))))),
   ));
 }
 
@@ -71,29 +72,30 @@ export function renderWorld(app, worldId) {
   const lecturer = isLecturer();
   const all = lecturer || getShowAll();
   app.replaceChildren(page(
-    el('a', { class: 'back', href: '#/' }, '← Back to worlds'),
+    el('a', { class: 'back', href: '#/' }, t('← Back to worlds')),
     el('div', { class: 'page-head' },
-      el('div', { class: 'title-with-icon' }, el('span', { class: 'tile-icon big' }, world.icon || '⊢'), el('h1', {}, world.title)),
+      el('div', { class: 'title-with-icon' }, el('span', { class: 'tile-icon big' }, world.icon || '⊢'), el('h1', {}, loc(world, 'title'))),
       lecturer ? el('div', { class: 'btn-row' },
-        el('a', { class: 'btn', href: `#/lecturer/world/${encodeURIComponent(world.id)}` }, 'Edit world'),
-        el('a', { class: 'btn primary', href: `#/lecturer/level/${encodeURIComponent(world.id)}/new` }, '+ New level')) : null),
-    el('p', { class: 'sub' }, world.description || ''),
+        el('a', { class: 'btn', href: `#/lecturer/world/${encodeURIComponent(world.id)}` }, t('Edit world')),
+        el('a', { class: 'btn primary', href: `#/lecturer/level/${encodeURIComponent(world.id)}/new` }, t('+ New level'))) : null),
+    el('p', { class: 'sub' }, loc(world, 'description')),
     el('div', { class: 'grid levels' },
       ...world.levels.map((l, i) => {
         const open = isUnlocked(world, i, all);
         const solved = isSolved(l.id);
         const href = `#/level/${encodeURIComponent(world.id)}/${encodeURIComponent(l.id)}`;
+        const description = loc(l, 'description');
         return el(open ? 'a' : 'div', { class: 'tile level' + (open ? '' : ' locked') + (solved ? ' solved' : ''), href: open ? href : null },
           el('div', { class: 'tile-head' },
-            el('h3', {}, `${i + 1}. ${l.title}`),
+            el('h3', {}, `${i + 1}. ${loc(l, 'title')}`),
             el('span', { class: 'state' }, solved ? '✓' : open ? '▷' : '🔒')),
-          el('div', { class: 'stars', title: `Difficulty ${l.difficulty || 1} of 5` }, stars(l.difficulty || 1)),
+          el('div', { class: 'stars', title: t('Difficulty {n} of 5', { n: l.difficulty || 1 }) }, stars(l.difficulty || 1)),
           el('p', { class: 'tile-formula' }, toLogicSymbols(l.goal)),
-          l.description && lecturer ? el('p', { class: 'tile-text' }, l.description) : null,
+          description && lecturer ? el('p', { class: 'tile-text' }, description) : null,
           el('div', { class: 'chips-row' }, el('span', { class: 'chip' }, systemName(l.settings.system))),
-          lecturer ? el('a', { class: 'edit-link', href: `#/lecturer/level/${encodeURIComponent(world.id)}/${encodeURIComponent(l.id)}`, onclick: e => e.stopPropagation() }, 'Edit') : null);
+          lecturer ? el('a', { class: 'edit-link', href: `#/lecturer/level/${encodeURIComponent(world.id)}/${encodeURIComponent(l.id)}`, onclick: e => e.stopPropagation() }, t('Edit')) : null);
       })),
-    world.levels.length ? null : el('p', { class: 'empty' }, 'This world has no levels yet.'),
+    world.levels.length ? null : el('p', { class: 'empty' }, t('This world has no levels yet.')),
   ));
 }
 
@@ -111,14 +113,14 @@ export function renderLevel(app, worldId, levelId) {
   if (!found) return notFound(app);
   const { world, level, index } = found;
   if (!isUnlocked(world, index, isLecturer() || getShowAll())) {
-    toast('Solve the previous level first');
+    toast(t('Solve the previous level first'));
     location.hash = `#/world/${encodeURIComponent(world.id)}`;
     return;
   }
   const next = world.levels[index + 1];
   const settings = normalizeSettings(level.settings);
-  mountProof(app, { title: `${index + 1}. ${level.title}`, goal: level.goal, settings, description: level.description }, {
-    back: { href: `#/world/${encodeURIComponent(world.id)}`, label: world.title },
+  mountProof(app, { title: `${index + 1}. ${loc(level, 'title')}`, goal: level.goal, settings, description: loc(level, 'description') }, {
+    back: { href: `#/world/${encodeURIComponent(world.id)}`, label: loc(world, 'title') },
     saved: getProgress()[level.id]?.system === settings.system ? getProgress()[level.id]?.solution : null,
     onSolved: info => {
       const first = !isSolved(level.id);
@@ -133,10 +135,10 @@ function mountProof(app, spec, hooks) {
   const system = getSystem(spec.settings.system);
   let task;
   try {
-    if (!system) throw new Error(`The proof system "${spec.settings.system}" is not available`);
+    if (!system) throw new Error(t('The proof system "{id}" is not available', { id: spec.settings.system }));
     task = buildTask(spec.goal, spec.settings, system);
   } catch (e) {
-    app.replaceChildren(page(el('h1', {}, 'This task cannot be opened'), el('p', { class: 'note err' }, e.message)));
+    app.replaceChildren(page(el('h1', {}, t('This task cannot be opened')), el('p', { class: 'note err' }, e.message)));
     return;
   }
   const holder = el('div', { class: 'proof-holder' });
@@ -149,9 +151,9 @@ function mountProof(app, spec, hooks) {
 
 function celebrate(first, nextHref, hasNext) {
   const box = el('div', { class: 'celebrate', role: 'status' },
-    el('strong', {}, first ? 'Level solved!' : 'Solved again.'),
-    el('span', { class: 'note' }, 'Your solution is saved in this browser.'),
-    el('a', { class: 'btn primary', href: nextHref }, hasNext ? 'Next level →' : 'Back to the world'));
+    el('strong', {}, first ? t('Level solved!') : t('Solved again.')),
+    el('span', { class: 'note' }, t('Your solution is saved in this browser.')),
+    el('a', { class: 'btn primary', href: nextHref }, hasNext ? t('Next level →') : t('Back to the world')));
   document.querySelector('.findings')?.append(box);
 }
 
@@ -164,7 +166,7 @@ export function renderPlayground(app, query) {
       system: q.get('system') || 'nd', logic: q.get('logic') || 'VL', paradigm: q.get('paradigm') || 'classical',
       theories: { robinson: q.get('robinson') === '1', order: q.get('order') === '1' },
     });
-    return mountProof(app, { title: 'Playground', goal: q.get('f'), settings }, { back: { href: `#/playground?${draftQuery(q)}`, label: 'Playground' } });
+    return mountProof(app, { title: t('Playground'), goal: q.get('f'), settings }, { back: { href: `#/playground?${draftQuery(q)}`, label: t('Playground') } });
   }
   cleanupProof();
   const s = normalizeSettings({
@@ -172,9 +174,9 @@ export function renderPlayground(app, query) {
     theories: { robinson: q.get('robinson') === '1', order: q.get('order') === '1' },
   });
   const form = settingsForm(s);
-  const input = el('input', { class: 'formula-input', value: q.get('draft') || '', spellcheck: 'false', autocomplete: 'off', placeholder: '(A ⇒ B) ∧ (A ⇒ C) ⇒ (A ⇒ B ∧ C)', 'aria-label': 'Formula to prove' });
+  const input = el('input', { class: 'formula-input', value: q.get('draft') || '', spellcheck: 'false', autocomplete: 'off', placeholder: '(A ⇒ B) ∧ (A ⇒ C) ⇒ (A ⇒ B ∧ C)', 'aria-label': t('Formula to prove') });
   const feedback = el('div', { class: 'feedback' });
-  const prove = el('button', { class: 'btn primary', onclick: () => start() }, 'Prove');
+  const prove = el('button', { class: 'btn primary', onclick: () => start() }, t('Prove'));
   const update = () => {
     const err = goalProblem(input.value, form.value());
     feedback.replaceChildren(err ? el('span', { class: err.warn ? 'note' : 'note err' }, err.text) : '');
@@ -192,9 +194,9 @@ export function renderPlayground(app, query) {
   input.addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
   form.onChange = update;
   app.replaceChildren(page(
-    el('a', { class: 'back', href: '#/' }, '← Back to worlds'),
-    el('h1', {}, 'Playground'),
-    el('p', { class: 'sub' }, 'Choose the proof system and logic, then enter a formula or a sequent Γ ⊢ φ.'),
+    el('a', { class: 'back', href: '#/' }, t('← Back to worlds')),
+    el('h1', {}, t('Playground')),
+    el('p', { class: 'sub' }, t('Choose the proof system and logic, then enter a formula or a sequent Γ ⊢ φ.')),
     form.node,
     el('div', { class: 'input-row' }, input, prove),
     feedback,
@@ -218,15 +220,17 @@ export function goalProblem(text, settings) {
     const { ant, suc } = parseGoal(text, getSystem(settings.system), settings);
     const all = [...ant, ...suc];
     if (settings.logic === 'VL' && !all.every(isPropositional)) {
-      return { text: 'Quantifiers, terms and equality need predicate logic' };
+      return { text: t('Quantifiers, terms and equality need predicate logic') };
     }
     const cex = counterexample(ant, asFormula(suc));
-    if (cex) return { text: `Not provable — counterexample: ${valuation(cex)}`, warn: true };
+    if (cex) return { text: t('Not provable — counterexample: {v}', { v: valuation(cex) }), warn: true };
     return null;
   } catch (e) {
-    return { text: e instanceof ParseError ? e.message : 'Could not parse the formula' };
+    return { text: e instanceof ParseError ? e.message : t('Could not parse the formula') };
   }
 }
+
+const KIND_HINTS = { tree: 'Proof tree', sequent: 'Tree of sequents', fitch: 'Lines with boxes' };
 
 /** Mode selection as in the LogicProof start screen. */
 export function settingsForm(initial) {
@@ -242,15 +246,15 @@ export function settingsForm(initial) {
     const theoriesOn = v.logic === 'PL' && getSystem(v.system)?.theories !== false;
     if (!theoriesOn) v.theories = { robinson: false, order: false };
     node.replaceChildren(
-      group('Proof system', 'system', listSystems().map(sys => [sys.id, sys.name, { tree: 'Proof tree', sequent: 'Tree of sequents', fitch: 'Lines with boxes' }[sys.kind]]), () => v.system, x => { v.system = x; }),
-      group('Logic level', 'logic', [['VL', 'Propositional logic', '∧, ∨, ⇒, ¬'], ['PL', 'Predicate logic', '∀, ∃, terms, equality']], () => v.logic, x => { v.logic = x; }),
-      group('Logic paradigm', 'paradigm', [['classical', 'Classical'], ['intuitionistic', 'Intuitionistic']], () => v.paradigm, x => { v.paradigm = x; }),
+      group(t('Proof system'), 'system', listSystems().map(sys => [sys.id, systemName(sys.id), KIND_HINTS[sys.kind] ? t(KIND_HINTS[sys.kind]) : sys.kind]), () => v.system, x => { v.system = x; }),
+      group(t('Logic level'), 'logic', [['VL', t('Propositional logic'), '∧, ∨, ⇒, ¬'], ['PL', t('Predicate logic'), t('∀, ∃, terms, equality')]], () => v.logic, x => { v.logic = x; }),
+      group(t('Logic paradigm'), 'paradigm', [['classical', t('Classical')], ['intuitionistic', t('Intuitionistic')]], () => v.paradigm, x => { v.paradigm = x; }),
       el('fieldset', { class: 'opt-group' + (theoriesOn ? '' : ' disabled') },
-        el('legend', {}, 'Theories'),
-        ...[['robinson', 'Robinson arithmetic'], ['order', 'Order axioms']].map(([k, label]) => el('label', { class: 'opt' + (v.theories[k] ? ' on' : '') },
+        el('legend', {}, t('Theories')),
+        ...['robinson', 'order'].map(k => el('label', { class: 'opt' + (v.theories[k] ? ' on' : '') },
           el('input', { type: 'checkbox', checked: v.theories[k], disabled: !theoriesOn, onchange: e => { v.theories[k] = e.target.checked; refresh(); } }),
-          el('span', { class: 'opt-label' }, label))),
-        theoriesOn ? null : el('span', { class: 'opt-hint' }, v.logic === 'PL' ? 'Not in this proof system' : 'Predicate logic only')),
+          el('span', { class: 'opt-label' }, theoryName(k)))),
+        theoriesOn ? null : el('span', { class: 'opt-hint' }, v.logic === 'PL' ? t('Not in this proof system') : t('Predicate logic only'))),
     );
     form.onChange?.();
   };
@@ -263,10 +267,10 @@ export function syntaxHelp() {
   const items = [['⇒', 'implication', ['->', '=>']], ['∧', 'conjunction', ['&', '/\\']], ['∨', 'disjunction', ['|', '\\/']],
     ['¬', 'negation', ['~', '!']], ['⊥', 'falsum', ['_|_']], ['⊢', 'turnstile', ['|-']],
     ['∀', 'for all', ['forall']], ['∃', 'exists', ['exists']], ['≠', 'not equal', ['!=']]];
-  return el('section', { class: 'syntax', 'aria-label': 'Input syntax' },
-    el('h2', { class: 'side-title' }, 'How to type symbols'),
+  return el('section', { class: 'syntax', 'aria-label': t('Input syntax') },
+    el('h2', { class: 'side-title' }, t('How to type symbols')),
     el('div', { class: 'syntax-grid' }, ...items.map(([s, name, keys]) => el('div', { class: 'syntax-item' },
-      el('span', { class: 'syntax-sym' }, s), el('span', { class: 'syntax-name' }, name),
+      el('span', { class: 'syntax-sym' }, s), el('span', { class: 'syntax-name' }, t(name)),
       el('span', { class: 'syntax-keys' }, ...keys.map(k => el('kbd', {}, k)))))));
 }
 
@@ -284,7 +288,7 @@ export function renderProgress(app) {
     if (!file) return;
     try {
       const n = importProgress(await readJsonFile(file));
-      toast(`Imported ${n} solved level${n === 1 ? '' : 's'}`);
+      toast(t('Imported {n} solved levels', { n }));
       renderProgress(app);
     } catch (e) {
       toast(e.message);
@@ -292,43 +296,43 @@ export function renderProgress(app) {
     fileInput.value = '';
   });
   app.replaceChildren(page(
-    el('h1', {}, 'Your Progress'),
-    el('p', { class: 'sub' }, 'Review your progress and move your saved work between computers.'),
+    el('h1', {}, t('Your Progress')),
+    el('p', { class: 'sub' }, t('Review your progress and move your saved work between computers.')),
     el('div', { class: 'grid two' },
       el('div', { class: 'tile static' },
-        el('h3', {}, 'Save a copy'),
-        el('p', { class: 'tile-text' }, 'Download your solved levels with their proofs, for backup, submission or another computer.'),
-        el('button', { class: 'btn primary', onclick: exportProgress }, 'Export progress')),
+        el('h3', {}, t('Save a copy')),
+        el('p', { class: 'tile-text' }, t('Download your solved levels with their proofs, for backup, submission or another computer.')),
+        el('button', { class: 'btn primary', onclick: exportProgress }, t('Export progress'))),
       el('div', { class: 'tile static' },
-        el('h3', {}, 'Continue from a backup'),
-        el('p', { class: 'tile-text' }, 'Merge solved levels from an OnlineProver export. Imported levels replace local ones with the same id.'),
-        el('button', { class: 'btn', onclick: () => fileInput.click() }, 'Import progress'), fileInput)),
+        el('h3', {}, t('Continue from a backup')),
+        el('p', { class: 'tile-text' }, t('Merge solved levels from an OnlineProver export. Imported levels replace local ones with the same id.')),
+        el('button', { class: 'btn', onclick: () => fileInput.click() }, t('Import progress')), fileInput)),
     el('div', { class: 'tile static danger-zone' },
       el('div', {},
-        el('h3', {}, 'Leaving a shared computer?'),
-        el('p', { class: 'tile-text' }, 'Export your work first, then remove your saved progress from this browser.')),
+        el('h3', {}, t('Leaving a shared computer?')),
+        el('p', { class: 'tile-text' }, t('Export your work first, then remove your saved progress from this browser.'))),
       el('button', {
         class: 'btn danger', onclick: async () => {
-          if (await confirmDialog('Delete local data?', 'This removes all solved levels and solutions from this browser. It cannot be undone.', 'Delete', true)) {
+          if (await confirmDialog(t('Delete local data?'), t('This removes all solved levels and solutions from this browser. It cannot be undone.'), t('Delete'), true)) {
             clearProgress();
-            toast('Local progress deleted');
+            toast(t('Local progress deleted'));
             renderProgress(app);
           }
         },
-      }, 'Delete local data')),
-    el('h2', { class: 'section' }, 'Statistics'),
+      }, t('Delete local data'))),
+    el('h2', { class: 'section' }, t('Statistics')),
     el('div', { class: 'stats' },
-      stat('Solved', solved.length), stat('Levels', levels.length),
-      stat('Worlds finished', content.worlds.filter(w => w.levels.length && solvedCount(w) === w.levels.length).length)),
+      stat(t('Solved'), solved.length), stat(t('Levels'), levels.length),
+      stat(t('Worlds finished'), content.worlds.filter(w => w.levels.length && solvedCount(w) === w.levels.length).length)),
     el('label', { class: 'check' },
-      el('input', { type: 'checkbox', checked: getShowAll(), onchange: e => { setShowAll(e.target.checked); toast(e.target.checked ? 'All levels unlocked' : 'Levels unlock one by one'); } }),
-      ' Show all levels (unlock without solving the previous one)'),
-    el('h2', { class: 'section' }, 'Completed levels'),
+      el('input', { type: 'checkbox', checked: getShowAll(), onchange: e => { setShowAll(e.target.checked); toast(e.target.checked ? t('All levels unlocked') : t('Levels unlock one by one')); } }),
+      ' ', t('Show all levels (unlock without solving the previous one)')),
+    el('h2', { class: 'section' }, t('Completed levels')),
     solved.length
       ? el('ul', { class: 'done-list' }, ...solved.map(({ w, l }) => el('li', {},
-        el('a', { href: `#/level/${encodeURIComponent(w.id)}/${encodeURIComponent(l.id)}` }, `${w.title} · ${l.title}`),
-        el('span', { class: 'note small' }, new Date(progress[l.id].solvedAt).toLocaleString()))))
-      : el('p', { class: 'empty' }, 'No levels completed yet. Choose a world to get started.'),
+        el('a', { href: `#/level/${encodeURIComponent(w.id)}/${encodeURIComponent(l.id)}` }, `${loc(w, 'title')} · ${loc(l, 'title')}`),
+        el('span', { class: 'note small' }, new Date(progress[l.id].solvedAt).toLocaleString(lang() === 'sk' ? 'sk-SK' : undefined)))))
+      : el('p', { class: 'empty' }, t('No levels completed yet. Choose a world to get started.')),
   ));
 }
 
@@ -336,6 +340,5 @@ const stat = (label, value) => el('div', { class: 'stat' }, el('span', { class: 
 
 export function notFound(app) {
   cleanupProof();
-  app.replaceChildren(page(el('h1', {}, 'Not found'), el('p', { class: 'sub' }, 'This world or level does not exist.'), el('a', { class: 'btn', href: '#/' }, '← Back to worlds')));
+  app.replaceChildren(page(el('h1', {}, t('Not found')), el('p', { class: 'sub' }, t('This world or level does not exist.')), el('a', { class: 'btn', href: '#/' }, t('← Back to worlds'))));
 }
-

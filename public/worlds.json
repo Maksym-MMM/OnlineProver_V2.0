@@ -8,6 +8,12 @@
    "title": "Propositional Logic",
    "icon": "∧",
    "description": "Gentzen-style proof trees for ∧, ∨, ⇒, ¬, classical. Includes lab 3 of the course Logic for Computer Science (KPI FEI TUKE).",
+   "i18n": {
+    "sk": {
+     "title": "Výroková logika",
+     "description": "Dôkazové stromy v Gentzenovom štýle pre ∧, ∨, ⇒, ¬, klasicky. Obsahuje 3. cvičenie z predmetu Logika pre informatikov (KPI FEI TUKE)."
+    }
+   },
    "levels": [
     {
      "id": "pg-1",
@@ -15,6 +21,12 @@
      "goal": "A ⇒ A",
      "difficulty": 1,
      "description": "Write ⇒I [a] on the line above A ⇒ A, then A above it with the label a as its rule.",
+     "i18n": {
+      "sk": {
+       "title": "Identita",
+       "description": "Na čiaru nad A ⇒ A napíšte ⇒I [a], potom nad ňu A so značkou a ako pravidlom."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -31,6 +43,12 @@
      "goal": "A ⇒ (B ⇒ A)",
      "difficulty": 1,
      "description": "After assuming A and B, return A.",
+     "i18n": {
+      "sk": {
+       "title": "Ponechanie skoršieho predpokladu",
+       "description": "Po predpokladoch A a B vráťte A."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -47,6 +65,12 @@
      "goal": "(A ⇒ B) ∧ (A ⇒ C) ⇒ (A ⇒ B ∧ C)",
      "difficulty": 2,
      "description": "Split the conjunction and use modus ponens twice.",
+     "i18n": {
+      "sk": {
+       "title": "Konjunkcia implikácií",
+       "description": "Rozdeľte konjunkciu a dvakrát použite modus ponens."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -63,6 +87,12 @@
      "goal": "A ∧ B ⇒ B ∧ A",
      "difficulty": 2,
      "description": "Take the conjunction apart and rebuild it.",
+     "i18n": {
+      "sk": {
+       "title": "Komutatívnosť konjunkcie",
+       "description": "Rozložte konjunkciu a znova ju zložte."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -79,6 +109,12 @@
      "goal": "A ∨ B ⇒ B ∨ A",
      "difficulty": 2,
      "description": "Use case analysis (∨E).",
+     "i18n": {
+      "sk": {
+       "title": "Komutatívnosť disjunkcie",
+       "description": "Použite rozbor prípadov (∨E)."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -95,6 +131,12 @@
      "goal": "(A ⇒ B) ⇒ (¬B ⇒ ¬A)",
      "difficulty": 3,
      "description": "Assume A and derive a contradiction.",
+     "i18n": {
+      "sk": {
+       "title": "Kontrapozícia",
+       "description": "Predpokladajte A a odvoďte spor."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -111,6 +153,12 @@
      "goal": "¬¬A ⇒ A",
      "difficulty": 3,
      "description": "This direction needs classical reasoning (⊥E₂).",
+     "i18n": {
+      "sk": {
+       "title": "Eliminácia dvojitej negácie",
+       "description": "Tento smer vyžaduje klasické uvažovanie (⊥E₂)."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -127,6 +175,12 @@
      "goal": "p ⇒ ¬¬p",
      "difficulty": 2,
      "description": "Lab 3, exercise 1.2.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie dvojitej negácie",
+       "description": "3. cvičenie, úloha 1.2."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -143,6 +197,12 @@
      "goal": "(p ⇒ (q ⇒ r)) ⇒ (p ∧ q ⇒ r)",
      "difficulty": 2,
      "description": "Lab 3, exercise 1.5.",
+     "i18n": {
+      "sk": {
+       "title": "Currying",
+       "description": "3. cvičenie, úloha 1.5."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -159,6 +219,12 @@
      "goal": "p ∨ ⊥ ⇒ p ∧ ⊤",
      "difficulty": 2,
      "description": "Lab 3, exercise 1.6. In the ⊥ case of ∨E use ⊥E.",
+     "i18n": {
+      "sk": {
+       "title": "Spor a pravda",
+       "description": "3. cvičenie, úloha 1.6. V prípade ⊥ pri ∨E použite ⊥E."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -175,6 +241,12 @@
      "goal": "p ∨ q ⇒ (¬p ⇒ q)",
      "difficulty": 3,
      "description": "Lab 3, exercise 1.7.",
+     "i18n": {
+      "sk": {
+       "title": "Disjunkcia ako implikácia",
+       "description": "3. cvičenie, úloha 1.7."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -191,6 +263,12 @@
      "goal": "(p ⇒ q) ∧ (q ⇒ r) ⇒ (p ⇒ r)",
      "difficulty": 2,
      "description": "Lab 3, worked example.",
+     "i18n": {
+      "sk": {
+       "title": "Tranzitívnosť",
+       "description": "3. cvičenie, riešený príklad."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -207,6 +285,12 @@
      "goal": "m ⇒ a, m ⊢ a",
      "difficulty": 1,
      "description": "Lab 3, exercise 2.1: \"If it is Monday, I have an assignment. It is Monday.\"",
+     "i18n": {
+      "sk": {
+       "title": "Modus ponens",
+       "description": "3. cvičenie, úloha 2.1: „Ak je pondelok, mám zadanie. Je pondelok.“"
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -223,6 +307,12 @@
      "goal": "w ⇒ i, z ⇒ w, ¬l ⇒ z ⊢ ¬l ⇒ i",
      "difficulty": 2,
      "description": "Lab 3, exercise 2.4 (s renamed to w: s is the successor symbol).",
+     "i18n": {
+      "sk": {
+       "title": "Reťaz implikácií",
+       "description": "3. cvičenie, úloha 2.4 (s premenované na w: s je symbol nasledovníka)."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -239,6 +329,12 @@
      "goal": "c ⇒ n, n ⇒ d, d ⇒ f ⊢ c ⇒ f",
      "difficulty": 2,
      "description": "Lab 3, exercise 2.5 (s renamed to d).",
+     "i18n": {
+      "sk": {
+       "title": "Ďalšia reťaz",
+       "description": "3. cvičenie, úloha 2.5 (s premenované na d)."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -255,6 +351,12 @@
      "goal": "a ⇒ b ∨ c, e ⇒ c ∨ p, ¬c ⊢ ¬b ∧ ¬p ⇒ ¬a ∧ ¬e",
      "difficulty": 4,
      "description": "Lab 3, exercise 2.6.",
+     "i18n": {
+      "sk": {
+       "title": "Dve dilemy",
+       "description": "3. cvičenie, úloha 2.6."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -274,6 +376,12 @@
    "title": "Intuitionistic Logic",
    "icon": "¬",
    "description": "The same proof trees without ⊥E₂ (NJ). Includes lecture 9 of Logic for Computer Science and lecture 11 (Curry–Howard) of Type Theory.",
+   "i18n": {
+    "sk": {
+     "title": "Intuicionistická logika",
+     "description": "Tie isté dôkazové stromy bez ⊥E₂ (NJ). Obsahuje 9. prednášku z Logiky pre informatikov a 11. prednášku (Curry–Howard) z Teórie typov."
+    }
+   },
    "levels": [
     {
      "id": "in-1",
@@ -281,6 +389,12 @@
      "goal": "A ⇒ ¬¬A",
      "difficulty": 2,
      "description": "Constructive: no ⊥E₂ needed.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie dvojitej negácie",
+       "description": "Konštruktívne: ⊥E₂ netreba."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -297,6 +411,12 @@
      "goal": "¬(A ∨ B) ⇒ ¬A ∧ ¬B",
      "difficulty": 3,
      "description": "Both conjuncts follow by ¬I.",
+     "i18n": {
+      "sk": {
+       "title": "De Morganov zákon pre disjunkciu",
+       "description": "Oba členy konjunkcie vyplývajú z ¬I."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -313,6 +433,12 @@
      "goal": "A ∨ B, ¬A ⊢ B",
      "difficulty": 3,
      "description": "In the A case use ⊥E.",
+     "i18n": {
+      "sk": {
+       "title": "Disjunktívny sylogizmus",
+       "description": "V prípade A použite ⊥E."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -329,6 +455,12 @@
      "goal": "p ⇒ (¬p ⇒ q)",
      "difficulty": 2,
      "description": "Exercise 3.2 in NJ.",
+     "i18n": {
+      "sk": {
+       "title": "Ex falso",
+       "description": "Úloha 3.2 v NJ."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -345,6 +477,12 @@
      "goal": "p ⇒ (q ⇒ p ∧ q)",
      "difficulty": 1,
      "description": "Exercise 3.3 in NJ.",
+     "i18n": {
+      "sk": {
+       "title": "Dvojica",
+       "description": "Úloha 3.3 v NJ."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -361,6 +499,12 @@
      "goal": "(p ⇒ (q ⇒ r)) ⇒ (q ⇒ (p ⇒ r))",
      "difficulty": 2,
      "description": "Exercise 3.4 in NJ.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena argumentov",
+       "description": "Úloha 3.4 v NJ."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -377,6 +521,12 @@
      "goal": "p ⇒ p ∨ q",
      "difficulty": 1,
      "description": "Exercise 5.5: the λ-term λx. inl x is this proof.",
+     "i18n": {
+      "sk": {
+       "title": "Ľavá injekcia",
+       "description": "Úloha 5.5: tento dôkaz je λ-term λx. inl x."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -393,6 +543,12 @@
      "goal": "B ∧ A ⇒ A ∧ B",
      "difficulty": 1,
      "description": "Lecture 11: the program λz. ⟨z.2, z.1⟩.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena",
+       "description": "11. prednáška: program λz. ⟨z.2, z.1⟩."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -409,6 +565,12 @@
      "goal": "(A ⇒ B) ∧ (B ⇒ C) ⇒ (A ⇒ C)",
      "difficulty": 2,
      "description": "Lecture 11: function composition.",
+     "i18n": {
+      "sk": {
+       "title": "Skladanie",
+       "description": "11. prednáška: skladanie funkcií."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -425,6 +587,12 @@
      "goal": "A ∨ B ⇒ ((A ⇒ C) ⇒ ((B ⇒ C) ⇒ C))",
      "difficulty": 2,
      "description": "Lecture 11: case x of inl a ⇒ f a | inr b ⇒ g b.",
+     "i18n": {
+      "sk": {
+       "title": "Rozbor prípadov",
+       "description": "11. prednáška: case x of inl a ⇒ f a | inr b ⇒ g b."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -441,6 +609,12 @@
      "goal": "¬¬(A ∨ ¬A)",
      "difficulty": 4,
      "description": "Lecture 11: A ∨ ¬A is not constructive, but its double negation is.",
+     "i18n": {
+      "sk": {
+       "title": "Vylúčenie tretieho sa nedá vyvrátiť",
+       "description": "11. prednáška: A ∨ ¬A nie je konštruktívne, ale jeho dvojitá negácia áno."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "VL",
@@ -460,6 +634,12 @@
    "title": "Predicate Logic",
    "icon": "∀",
    "description": "Quantifiers and equality in proof trees: eigenvariable conditions, Leibniz equality. Includes lab 6 and 7 of Logic for Computer Science.",
+   "i18n": {
+    "sk": {
+     "title": "Predikátová logika",
+     "description": "Kvantifikátory a rovnosť v dôkazových stromoch: podmienky na vlastné premenné, Leibnizova rovnosť. Obsahuje 6. a 7. cvičenie z Logiky pre informatikov."
+    }
+   },
    "levels": [
     {
      "id": "pl-1",
@@ -467,6 +647,12 @@
      "goal": "∀x P(x) ⇒ ∃x P(x)",
      "difficulty": 2,
      "description": "Pick any witness with ∃I, then ∀E.",
+     "i18n": {
+      "sk": {
+       "title": "Od všetkých k niektorému",
+       "description": "Zvoľte ľubovoľného svedka pomocou ∃I, potom ∀E."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -483,6 +669,12 @@
      "goal": "∀x (P(x) ∧ Q(x)) ⇒ ∀x P(x)",
      "difficulty": 2,
      "description": "∀I needs a fresh variable.",
+     "i18n": {
+      "sk": {
+       "title": "Rozdelenie všeobecnej konjunkcie",
+       "description": "∀I potrebuje novú premennú."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -499,6 +691,12 @@
      "goal": "∃x P(x) ⇒ ¬∀x ¬P(x)",
      "difficulty": 3,
      "description": "Use ∃E with a fresh eigenvariable.",
+     "i18n": {
+      "sk": {
+       "title": "Niektorý nie je žiadny",
+       "description": "Použite ∃E s novou vlastnou premennou."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -515,6 +713,12 @@
      "goal": "P(a), a = b ⊢ P(b)",
      "difficulty": 2,
      "description": "Use =E₁.",
+     "i18n": {
+      "sk": {
+       "title": "Dosadenie rovného za rovné",
+       "description": "Použite =E₁."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -531,6 +735,12 @@
      "goal": "∀x P(x) ⇒ P(t)",
      "difficulty": 1,
      "description": "Lab 6, exercise 1.1.",
+     "i18n": {
+      "sk": {
+       "title": "Inštanciácia",
+       "description": "6. cvičenie, úloha 1.1."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -547,6 +757,12 @@
      "goal": "P(t) ⇒ ∃y P(y)",
      "difficulty": 1,
      "description": "Lab 6, exercise 1.2.",
+     "i18n": {
+      "sk": {
+       "title": "Zovšeobecnenie na existenciu",
+       "description": "6. cvičenie, úloha 1.2."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -563,6 +779,12 @@
      "goal": "¬∃x P(x) ⇒ ∀x ¬P(x)",
      "difficulty": 3,
      "description": "Lab 6, exercise 1.5.",
+     "i18n": {
+      "sk": {
+       "title": "De Morganov zákon pre kvantifikátory",
+       "description": "6. cvičenie, úloha 1.5."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -579,6 +801,12 @@
      "goal": "¬∀x P(x) ⇒ ∃x ¬P(x)",
      "difficulty": 4,
      "description": "Lab 6, exercise 1.4. Classical: start with ⊥E₂.",
+     "i18n": {
+      "sk": {
+       "title": "Nie všetky znamená niektorý nie",
+       "description": "6. cvičenie, úloha 1.4. Klasicky: začnite s ⊥E₂."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -595,6 +823,12 @@
      "goal": "∀x R(x) ⇒ (∀x P(x) ⇒ ∀y (R(y) ∧ P(y)))",
      "difficulty": 2,
      "description": "Lab 6, exercise 1.6.",
+     "i18n": {
+      "sk": {
+       "title": "Všeobecná konjunkcia",
+       "description": "6. cvičenie, úloha 1.6."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -611,6 +845,12 @@
      "goal": "∃x ∀y R(x, y) ⇒ ∀y ∃x R(x, y)",
      "difficulty": 3,
      "description": "Lab 6, exercise 1.7.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena kvantifikátorov",
+       "description": "6. cvičenie, úloha 1.7."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -627,6 +867,12 @@
      "goal": "∀x (P(x) ⇒ Q(x)) ⇒ (∀x P(x) ⇒ ∀x Q(x))",
      "difficulty": 3,
      "description": "Lab 6, exercise 1.8.",
+     "i18n": {
+      "sk": {
+       "title": "Distribúcia ∀ cez ⇒",
+       "description": "6. cvičenie, úloha 1.8."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -643,6 +889,12 @@
      "goal": "∀x (H(x) ⇒ S(x)), ¬S(l) ⊢ ¬H(l)",
      "difficulty": 2,
      "description": "Lab 7, exercise 6: whoever plays hockey is an athlete; Levoslav is not an athlete.",
+     "i18n": {
+      "sk": {
+       "title": "Sylogizmus",
+       "description": "7. cvičenie, úloha 6: kto hrá hokej, je športovec; Levoslav nie je športovec."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -659,6 +911,12 @@
      "goal": "a = b ⇒ b = a",
      "difficulty": 3,
      "description": "Lab 6, equality example.",
+     "i18n": {
+      "sk": {
+       "title": "Symetria rovnosti",
+       "description": "6. cvičenie, príklad na rovnosť."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -675,6 +933,12 @@
      "goal": "a = b ∧ b = c ⇒ a = c",
      "difficulty": 3,
      "description": "Lab 6, equality example.",
+     "i18n": {
+      "sk": {
+       "title": "Tranzitívnosť rovnosti",
+       "description": "6. cvičenie, príklad na rovnosť."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -691,6 +955,12 @@
      "goal": "P(a) ∧ ¬P(b) ⇒ a ≠ b",
      "difficulty": 3,
      "description": "Lab 6, equality example.",
+     "i18n": {
+      "sk": {
+       "title": "Rôzne vlastnosti",
+       "description": "6. cvičenie, príklad na rovnosť."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -710,6 +980,12 @@
    "title": "Constructive Predicate Logic",
    "icon": "∃",
    "description": "Intuitionistic predicate logic from Rocq lecture 5 of the course Type Theory.",
+   "i18n": {
+    "sk": {
+     "title": "Konštruktívna predikátová logika",
+     "description": "Intuicionistická predikátová logika z 5. prednášky o Rocq z predmetu Teória typov."
+    }
+   },
    "levels": [
     {
      "id": "tt-8",
@@ -717,6 +993,12 @@
      "goal": "P(0) ⇒ ∃n P(n)",
      "difficulty": 1,
      "description": "Rocq lecture 5: exists 0.",
+     "i18n": {
+      "sk": {
+       "title": "exists_example",
+       "description": "5. prednáška o Rocq: exists 0."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -733,6 +1015,12 @@
      "goal": "∃n (P(n) ∧ n = c) ⇒ P(c)",
      "difficulty": 3,
      "description": "Rocq lecture 5 (with c for 3): destruct the witness and rewrite.",
+     "i18n": {
+      "sk": {
+       "title": "exists_simple_example",
+       "description": "5. prednáška o Rocq (s c namiesto 3): rozložte svedka a prepíšte."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -749,6 +1037,12 @@
      "goal": "a ≠ b ⇒ (a = b ⇒ ⊥)",
      "difficulty": 1,
      "description": "Rocq lecture 5: a ≠ b is ¬(a = b).",
+     "i18n": {
+      "sk": {
+       "title": "neq_unfold_example",
+       "description": "5. prednáška o Rocq: a ≠ b je ¬(a = b)."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -765,6 +1059,12 @@
      "goal": "a ≠ b ⇒ (a = b ⇒ s(s(0)) + s(s(0)) = s(s(s(s(s(0))))))",
      "difficulty": 2,
      "description": "Rocq lecture 5: from contradictory hypotheses anything follows, even 2 + 2 = 5.",
+     "i18n": {
+      "sk": {
+       "title": "neq_contradiction_example",
+       "description": "5. prednáška o Rocq: zo sporných hypotéz vyplýva čokoľvek, dokonca 2 + 2 = 5."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -784,6 +1084,12 @@
    "title": "Robinson Arithmetic",
    "icon": "s",
    "description": "Predicate logic with the axioms of Robinson arithmetic Q (0, s, +, *). Axiom instances close with Ax.",
+   "i18n": {
+    "sk": {
+     "title": "Robinsonova aritmetika",
+     "description": "Predikátová logika s axiómami Robinsonovej aritmetiky Q (0, s, +, *). Inštancie axióm sa uzatvárajú pomocou Ax."
+    }
+   },
    "levels": [
     {
      "id": "rq-1",
@@ -791,6 +1097,12 @@
      "goal": "s(0) + 0 = s(0)",
      "difficulty": 1,
      "description": "An instance of axiom Q4: write Q4 as the rule.",
+     "i18n": {
+      "sk": {
+       "title": "Pripočítanie nuly",
+       "description": "Inštancia axiómy Q4: ako pravidlo napíšte Q4."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -807,6 +1119,12 @@
      "goal": "0 ≠ s(0)",
      "difficulty": 1,
      "description": "An instance of axiom Q2: write Q2 as the rule.",
+     "i18n": {
+      "sk": {
+       "title": "Nula nie je jedna",
+       "description": "Inštancia axiómy Q2: ako pravidlo napíšte Q2."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -823,6 +1141,12 @@
      "goal": "s(0) + s(s(0)) = s(s(s(0)))",
      "difficulty": 5,
      "description": "Lab 6: Q ⊢ 1 + 2 = 3. Use Q5 twice, then Q4, and rewrite with =E.",
+     "i18n": {
+      "sk": {
+       "title": "Jedna plus dva",
+       "description": "6. cvičenie: Q ⊢ 1 + 2 = 3. Dvakrát použite Q5, potom Q4 a prepíšte pomocou =E."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -839,6 +1163,12 @@
      "goal": "s(0) ≠ s(s(0))",
      "difficulty": 4,
      "description": "Lab 6: Q ⊢ 1 ≠ 2. Use Q1 and Q2.",
+     "i18n": {
+      "sk": {
+       "title": "Jedna nie je dva",
+       "description": "6. cvičenie: Q ⊢ 1 ≠ 2. Použite Q1 a Q2."
+      }
+     },
      "settings": {
       "system": "nd",
       "logic": "PL",
@@ -858,6 +1188,12 @@
    "title": "Propositional Logic",
    "icon": "Γ",
    "description": "Natural deduction where every line carries its hypotheses Γ ⊢ φ, as in LogicProof's Gentzen mode. Examples from LogicProof.",
+   "i18n": {
+    "sk": {
+     "title": "Výroková logika",
+     "description": "Prirodzená dedukcia, v ktorej každý riadok nesie svoje hypotézy Γ ⊢ φ, ako v režime Gentzen v LogicProof. Príklady z LogicProof."
+    }
+   },
    "levels": [
     {
      "id": "ng-1",
@@ -865,6 +1201,12 @@
      "goal": "A ⇒ A",
      "difficulty": 1,
      "description": "Write ⊢ A ⇒ A at the bottom; ⇒I gives A ⊢ A, which is closed by Ax.",
+     "i18n": {
+      "sk": {
+       "title": "Identita",
+       "description": "Dole napíšte ⊢ A ⇒ A; ⇒I dá A ⊢ A, čo uzavrie Ax."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -881,6 +1223,12 @@
      "goal": "A, A ⇒ B ⊢ B",
      "difficulty": 1,
      "description": "⇒E needs A and A ⇒ B, both with the same hypotheses.",
+     "i18n": {
+      "sk": {
+       "title": "Modus ponens",
+       "description": "⇒E potrebuje A aj A ⇒ B, obe s tými istými hypotézami."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -897,6 +1245,12 @@
      "goal": "A ⇒ ¬¬A",
      "difficulty": 2,
      "description": "¬I adds ¬A to the hypotheses.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie dvojitej negácie",
+       "description": "¬I pridá ¬A k hypotézam."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -913,6 +1267,12 @@
      "goal": "(A ⇒ B) ∧ (B ⇒ C) ⇒ (A ⇒ C)",
      "difficulty": 2,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Tranzitívnosť",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -929,6 +1289,12 @@
      "goal": "(A ⇒ B) ⇒ (¬B ⇒ ¬A)",
      "difficulty": 3,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Kontrapozícia",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -945,6 +1311,12 @@
      "goal": "¬(A ∨ B) ⇒ ¬A ∧ ¬B",
      "difficulty": 3,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "De Morganov zákon",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -961,6 +1333,12 @@
      "goal": "A ∧ (B ∨ C) ⇒ (A ∧ B) ∨ (A ∧ C)",
      "difficulty": 3,
      "description": "LogicProof example. ∨E adds each case to the hypotheses.",
+     "i18n": {
+      "sk": {
+       "title": "Distributívnosť",
+       "description": "Príklad z LogicProof. ∨E pridá každý prípad k hypotézam."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -977,6 +1355,12 @@
      "goal": "A ∧ ¬A ⇒ B",
      "difficulty": 2,
      "description": "LogicProof example: ¬E gives ⊥, then ⊥E1.",
+     "i18n": {
+      "sk": {
+       "title": "Explózia",
+       "description": "Príklad z LogicProof: ¬E dá ⊥, potom ⊥E1."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -993,6 +1377,12 @@
      "goal": "A ∨ ¬A",
      "difficulty": 4,
      "description": "LogicProof example. Classical: start with ⊥E2.",
+     "i18n": {
+      "sk": {
+       "title": "Vylúčenie tretieho",
+       "description": "Príklad z LogicProof. Klasicky: začnite s ⊥E2."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -1009,6 +1399,12 @@
      "goal": "((A ⇒ B) ⇒ A) ⇒ A",
      "difficulty": 5,
      "description": "LogicProof example. Classical.",
+     "i18n": {
+      "sk": {
+       "title": "Peirceov zákon",
+       "description": "Príklad z LogicProof. Klasicky."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "VL",
@@ -1028,6 +1424,12 @@
    "title": "Predicate Logic",
    "icon": "∀",
    "description": "Quantifiers with hypotheses Γ ⊢ φ. Examples from LogicProof.",
+   "i18n": {
+    "sk": {
+     "title": "Predikátová logika",
+     "description": "Kvantifikátory s hypotézami Γ ⊢ φ. Príklady z LogicProof."
+    }
+   },
    "levels": [
     {
      "id": "ngp-1",
@@ -1035,6 +1437,12 @@
      "goal": "∀x P(x) ⊢ P(a)",
      "difficulty": 1,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Eliminácia všeobecného kvantifikátora",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1051,6 +1459,12 @@
      "goal": "P(a) ⊢ ∃x P(x)",
      "difficulty": 1,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie existenčného kvantifikátora",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1067,6 +1481,12 @@
      "goal": "∀x P(x) ⊢ ∃x P(x)",
      "difficulty": 2,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Od všetkých k niektorému",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1083,6 +1503,12 @@
      "goal": "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)",
      "difficulty": 3,
      "description": "LogicProof example. ∀I needs a fresh variable.",
+     "i18n": {
+      "sk": {
+       "title": "Distribúcia ∀ cez ∧",
+       "description": "Príklad z LogicProof. ∀I potrebuje novú premennú."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1099,6 +1525,12 @@
      "goal": "∀x (P(x) ⇒ Q(x)), ∀x (Q(x) ⇒ R(x)) ⊢ ∀x (P(x) ⇒ R(x))",
      "difficulty": 3,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Sylogizmus Barbara",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1115,6 +1547,12 @@
      "goal": "¬∀x P(x) ⊢ ∃x ¬P(x)",
      "difficulty": 5,
      "description": "LogicProof example. Classical.",
+     "i18n": {
+      "sk": {
+       "title": "Nie všetky znamená niektorý nie",
+       "description": "Príklad z LogicProof. Klasicky."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1134,6 +1572,12 @@
    "title": "Robinson Arithmetic",
    "icon": "s",
    "description": "Hypotheses Γ ⊢ φ with the axioms of Q; an axiom instance closes with its name (Q4).",
+   "i18n": {
+    "sk": {
+     "title": "Robinsonova aritmetika",
+     "description": "Hypotézy Γ ⊢ φ s axiómami Q; inštancia axiómy sa uzatvára jej názvom (Q4)."
+    }
+   },
    "levels": [
     {
      "id": "ngt-1",
@@ -1141,6 +1585,12 @@
      "goal": "x + 0 = x",
      "difficulty": 1,
      "description": "LogicProof example: an instance of Q4.",
+     "i18n": {
+      "sk": {
+       "title": "Pripočítanie nuly",
+       "description": "Príklad z LogicProof: inštancia Q4."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1157,6 +1607,12 @@
      "goal": "s(x) = s(y) ⇒ x = y",
      "difficulty": 1,
      "description": "LogicProof example: an instance of Q1.",
+     "i18n": {
+      "sk": {
+       "title": "Nasledovník je injektívny",
+       "description": "Príklad z LogicProof: inštancia Q1."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1173,6 +1629,12 @@
      "goal": "∀x (x + 0 = x)",
      "difficulty": 2,
      "description": "Ind: the base case and the step are instances of Q4.",
+     "i18n": {
+      "sk": {
+       "title": "Nula je neutrálna, indukciou",
+       "description": "Ind: základný prípad aj krok sú inštancie Q4."
+      }
+     },
      "settings": {
       "system": "ndg",
       "logic": "PL",
@@ -1192,6 +1654,12 @@
    "title": "Propositional Logic",
    "icon": "⊢",
    "description": "Linear natural deduction: lines, boxes for assumptions, citations of earlier lines.",
+   "i18n": {
+    "sk": {
+     "title": "Výroková logika",
+     "description": "Lineárna prirodzená dedukcia: riadky, boxy pre predpoklady, odkazy na predchádzajúce riadky."
+    }
+   },
    "levels": [
     {
      "id": "fi-1",
@@ -1199,6 +1667,12 @@
      "goal": "A ∧ B ⊢ B ∧ A",
      "difficulty": 1,
      "description": "Two lines with ∧E (∧E1 1, ∧E2 1), then ∧I.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena v konjunkcii",
+       "description": "Dva riadky s ∧E (∧E1 1, ∧E2 1), potom ∧I."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1215,6 +1689,12 @@
      "goal": "A ⇒ B, B ⇒ C ⊢ A ⇒ C",
      "difficulty": 2,
      "description": "Open a box with the assumption A, use ⇒E twice, and finish the box with ⇒I.",
+     "i18n": {
+      "sk": {
+       "title": "Hypotetický sylogizmus",
+       "description": "Otvorte box s predpokladom A, dvakrát použite ⇒E a box ukončite pomocou ⇒I."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1231,6 +1711,12 @@
      "goal": "A ∨ B, ¬A ⊢ B",
      "difficulty": 3,
      "description": "Two boxes, one per case, then ∨E.",
+     "i18n": {
+      "sk": {
+       "title": "Disjunktívny sylogizmus",
+       "description": "Dva boxy, jeden pre každý prípad, potom ∨E."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1247,6 +1733,12 @@
      "goal": "(A ⇒ (B ⇒ C)) ⇒ ((A ⇒ B) ⇒ (A ⇒ C))",
      "difficulty": 2,
      "description": "Rocq lecture 5, example6.",
+     "i18n": {
+      "sk": {
+       "title": "Kombinátor S",
+       "description": "5. prednáška o Rocq, example6."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1263,6 +1755,12 @@
      "goal": "¬(P ∧ Q) ⇒ (P ⇒ (Q ⇒ ⊥))",
      "difficulty": 2,
      "description": "Rocq lecture 5.",
+     "i18n": {
+      "sk": {
+       "title": "not_example2",
+       "description": "5. prednáška o Rocq."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1279,6 +1777,12 @@
      "goal": "P ⇒ (¬P ⇒ Q)",
      "difficulty": 2,
      "description": "Rocq lecture 5.",
+     "i18n": {
+      "sk": {
+       "title": "exfalso_example",
+       "description": "5. prednáška o Rocq."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1295,6 +1799,12 @@
      "goal": "A, B ⊢ A ∧ B",
      "difficulty": 1,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Konjunkcia",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1311,6 +1821,12 @@
      "goal": "A ⊢ A ∨ B",
      "difficulty": 1,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Disjunkcia",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1327,6 +1843,12 @@
      "goal": "¬¬A ⊢ A",
      "difficulty": 2,
      "description": "LogicProof example. Classical: ¬¬E.",
+     "i18n": {
+      "sk": {
+       "title": "Eliminácia dvojitej negácie",
+       "description": "Príklad z LogicProof. Klasicky: ¬¬E."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1343,6 +1865,12 @@
      "goal": "A ⇒ B ⊢ ¬B ⇒ ¬A",
      "difficulty": 3,
      "description": "A box with ¬B and a box with A inside it.",
+     "i18n": {
+      "sk": {
+       "title": "Kontrapozícia",
+       "description": "Box s ¬B a v ňom box s A."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1362,6 +1890,12 @@
    "title": "Intuitionistic Logic",
    "icon": "¬",
    "description": "Fitch proofs without C and ¬¬E.",
+   "i18n": {
+    "sk": {
+     "title": "Intuicionistická logika",
+     "description": "Dôkazy podľa Fitcha bez C a ¬¬E."
+    }
+   },
    "levels": [
     {
      "id": "fn-1",
@@ -1369,6 +1903,12 @@
      "goal": "A ⊢ ¬¬A",
      "difficulty": 2,
      "description": "LogicProof example. Assume ¬A and use ¬E.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie dvojitej negácie",
+       "description": "Príklad z LogicProof. Predpokladajte ¬A a použite ¬E."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1385,6 +1925,12 @@
      "goal": "A ⇒ B, ¬B ⊢ ¬A",
      "difficulty": 2,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Modus tollens",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1401,6 +1947,12 @@
      "goal": "¬(A ∨ B) ⊢ ¬A ∧ ¬B",
      "difficulty": 3,
      "description": "Two boxes, one for each conjunct.",
+     "i18n": {
+      "sk": {
+       "title": "De Morganov zákon",
+       "description": "Dva boxy, jeden pre každý člen konjunkcie."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1417,6 +1969,12 @@
      "goal": "A, ¬A ⊢ B",
      "difficulty": 1,
      "description": "LogicProof example: ¬E, then ⊥E.",
+     "i18n": {
+      "sk": {
+       "title": "Explózia",
+       "description": "Príklad z LogicProof: ¬E, potom ⊥E."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "VL",
@@ -1436,6 +1994,12 @@
    "title": "Predicate Logic",
    "icon": "∀",
    "description": "Fitch boxes with a fresh variable [c] for ∀I and [c] A(c) for ∃E.",
+   "i18n": {
+    "sk": {
+     "title": "Predikátová logika",
+     "description": "Boxy podľa Fitcha s novou premennou [c] pre ∀I a [c] A(c) pre ∃E."
+    }
+   },
    "levels": [
     {
      "id": "pl-5",
@@ -1443,6 +2007,12 @@
      "goal": "∀x P(x) ⊢ ∀y P(y)",
      "difficulty": 2,
      "description": "In Fitch: open a box with a fresh variable.",
+     "i18n": {
+      "sk": {
+       "title": "Premenovanie viazanej premennej",
+       "description": "Vo Fitchovom systéme: otvorte box s novou premennou."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1459,6 +2029,12 @@
      "goal": "∀x P(x) ⊢ P(a)",
      "difficulty": 1,
      "description": "LogicProof example. One line: P(a) by ∀E 1.",
+     "i18n": {
+      "sk": {
+       "title": "Eliminácia všeobecného kvantifikátora",
+       "description": "Príklad z LogicProof. Jeden riadok: P(a) pomocou ∀E 1."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1475,6 +2051,12 @@
      "goal": "P(a) ⊢ ∃x P(x)",
      "difficulty": 1,
      "description": "LogicProof example. One line: ∃x P(x) by ∃I 1.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie existenčného kvantifikátora",
+       "description": "Príklad z LogicProof. Jeden riadok: ∃x P(x) pomocou ∃I 1."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1491,6 +2073,12 @@
      "goal": "∃x ∀y R(x, y) ⊢ ∀y ∃x R(x, y)",
      "difficulty": 4,
      "description": "Open a box with a fresh variable for ∀I and, inside it, a box [c] ∀y R(c, y) for ∃E.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena kvantifikátorov",
+       "description": "Otvorte box s novou premennou pre ∀I a v ňom box [c] ∀y R(c, y) pre ∃E."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1507,6 +2095,12 @@
      "goal": "∀x (P(x) ⇒ Q(x)), ∀x P(x) ⊢ ∀x Q(x)",
      "difficulty": 3,
      "description": "A box with a fresh variable [c].",
+     "i18n": {
+      "sk": {
+       "title": "Distribúcia ∀ cez ⇒",
+       "description": "Box s novou premennou [c]."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1523,6 +2117,12 @@
      "goal": "¬∀x P(x) ⊢ ∃x ¬P(x)",
      "difficulty": 5,
      "description": "LogicProof example. Classical: C with a box ¬∃x ¬P(x).",
+     "i18n": {
+      "sk": {
+       "title": "Nie všetky znamená niektorý nie",
+       "description": "Príklad z LogicProof. Klasicky: C s boxom ¬∃x ¬P(x)."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1542,6 +2142,12 @@
    "title": "Robinson Arithmetic",
    "icon": "s",
    "description": "The axioms of Q are premises of the proof; instantiate them with ∀E.",
+   "i18n": {
+    "sk": {
+     "title": "Robinsonova aritmetika",
+     "description": "Axiómy Q sú premisami dôkazu; inštanciujte ich pomocou ∀E."
+    }
+   },
    "levels": [
     {
      "id": "ft-1",
@@ -1549,6 +2155,12 @@
      "goal": "s(0) + 0 = s(0)",
      "difficulty": 1,
      "description": "LogicProof example. The formula is an instance of axiom Q4: justify it with Q4.",
+     "i18n": {
+      "sk": {
+       "title": "Pripočítanie nuly",
+       "description": "Príklad z LogicProof. Formula je inštancia axiómy Q4: zdôvodnite ju pomocou Q4."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1565,6 +2177,12 @@
      "goal": "s(a) = s(b) ⇒ a = b",
      "difficulty": 2,
      "description": "LogicProof example. An instance of axiom Q1: justify it with Q1.",
+     "i18n": {
+      "sk": {
+       "title": "Nasledovník je injektívny",
+       "description": "Príklad z LogicProof. Inštancia axiómy Q1: zdôvodnite ju pomocou Q1."
+      }
+     },
      "settings": {
       "system": "fitch",
       "logic": "PL",
@@ -1584,6 +2202,12 @@
    "title": "Propositional Logic",
    "icon": "⊣",
    "description": "Gentzen's LK with structural rules, and LJ (at most one formula on the right). Includes labs 3 and 4 and lecture 9 of Logic for Computer Science.",
+   "i18n": {
+    "sk": {
+     "title": "Výroková logika",
+     "description": "Gentzenov LK so štrukturálnymi pravidlami a LJ (napravo najviac jedna formula). Obsahuje 3. a 4. cvičenie a 9. prednášku z Logiky pre informatikov."
+    }
+   },
    "levels": [
     {
      "id": "sq-1",
@@ -1591,6 +2215,12 @@
      "goal": "A ⇒ A",
      "difficulty": 1,
      "description": "Use ⇒r to get A ⊢ A, and close it with id.",
+     "i18n": {
+      "sk": {
+       "title": "Identita",
+       "description": "Pomocou ⇒r získajte A ⊢ A a uzavrite to pomocou id."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1607,6 +2237,12 @@
      "goal": "A ∧ B ⊢ B ∧ A",
      "difficulty": 2,
      "description": "Split the right side with ∧r.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena v konjunkcii",
+       "description": "Pravú stranu rozdeľte pomocou ∧r."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1623,6 +2259,12 @@
      "goal": "A ∨ ¬A",
      "difficulty": 3,
      "description": "Contract on the right first (cr). Classical only.",
+     "i18n": {
+      "sk": {
+       "title": "Vylúčenie tretieho",
+       "description": "Najprv kontrakcia vpravo (cr). Len klasicky."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1639,6 +2281,12 @@
      "goal": "p ⇒ ¬¬p",
      "difficulty": 1,
      "description": "Lab 3, exercise 1.2.",
+     "i18n": {
+      "sk": {
+       "title": "Zavedenie dvojitej negácie",
+       "description": "3. cvičenie, úloha 1.2."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1655,6 +2303,12 @@
      "goal": "(p ⇒ (q ⇒ r)) ⇒ (p ∧ q ⇒ r)",
      "difficulty": 2,
      "description": "Lab 3, exercise 1.5.",
+     "i18n": {
+      "sk": {
+       "title": "Currying",
+       "description": "3. cvičenie, úloha 1.5."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1671,6 +2325,12 @@
      "goal": "p ∨ q ⇒ (¬p ⇒ q)",
      "difficulty": 2,
      "description": "Lab 3, exercise 1.7.",
+     "i18n": {
+      "sk": {
+       "title": "Disjunkcia ako implikácia",
+       "description": "3. cvičenie, úloha 1.7."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1687,6 +2347,12 @@
      "goal": "(p ⇒ q) ⇒ ¬p ∨ q",
      "difficulty": 3,
      "description": "Lab 4, exercise 1.7. Classical: needs two formulas on the right.",
+     "i18n": {
+      "sk": {
+       "title": "Materiálna implikácia",
+       "description": "4. cvičenie, úloha 1.7. Klasicky: vpravo treba dve formuly."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1703,6 +2369,12 @@
      "goal": "(p ∨ q) ∧ (¬p ∨ r) ⇒ q ∨ r",
      "difficulty": 3,
      "description": "Lab 4, exercise 1.8.",
+     "i18n": {
+      "sk": {
+       "title": "Rezolučné pravidlo",
+       "description": "4. cvičenie, úloha 1.8."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1719,6 +2391,12 @@
      "goal": "(p ⇒ q) ∧ (p ⇒ r) ⇒ (p ⇒ q ∧ r)",
      "difficulty": 2,
      "description": "Lab 4, exercise 1.10.",
+     "i18n": {
+      "sk": {
+       "title": "Implikácia do konjunkcie",
+       "description": "4. cvičenie, úloha 1.10."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1735,6 +2413,12 @@
      "goal": "((p ⇒ q) ⇒ p) ⇒ p",
      "difficulty": 4,
      "description": "Classical tautology that is not provable intuitionistically.",
+     "i18n": {
+      "sk": {
+       "title": "Peirceov zákon",
+       "description": "Klasická tautológia, ktorá nie je intuicionisticky dokázateľná."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1751,6 +2435,12 @@
      "goal": "a ⇒ b ∨ c, e ⇒ c ∨ p, ¬c ⊢ ¬b ∧ ¬p ⇒ ¬a ∧ ¬e",
      "difficulty": 4,
      "description": "Lab 3, exercise 2.6.",
+     "i18n": {
+      "sk": {
+       "title": "Dve dilemy",
+       "description": "3. cvičenie, úloha 2.6."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1767,6 +2457,12 @@
      "goal": "p ⇒ ¬¬p",
      "difficulty": 2,
      "description": "Exercise 4.1 in LJ: at most one formula on the right, so ¬l keeps only φ on the right.",
+     "i18n": {
+      "sk": {
+       "title": "LJ: zavedenie dvojitej negácie",
+       "description": "Úloha 4.1 v LJ: vpravo najviac jedna formula, preto ¬l ponechá vpravo len φ."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1783,6 +2479,12 @@
      "goal": "(p ⇒ (q ⇒ r)) ⇒ (q ⇒ (p ⇒ r))",
      "difficulty": 2,
      "description": "Exercise 4.4 in LJ.",
+     "i18n": {
+      "sk": {
+       "title": "LJ: výmena argumentov",
+       "description": "Úloha 4.4 v LJ."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1799,6 +2501,12 @@
      "goal": "(p ⇒ q) ∧ (q ⇒ r) ⇒ (p ⇒ r)",
      "difficulty": 2,
      "description": "Exercise 5.2 (a λ-term exercise) as an LJ proof: ⇒l keeps only φ on the right.",
+     "i18n": {
+      "sk": {
+       "title": "LJ: skladanie",
+       "description": "Úloha 5.2 (úloha na λ-termy) ako dôkaz v LJ: ⇒l ponechá vpravo len φ."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1815,6 +2523,12 @@
      "goal": "A ⊢ A",
      "difficulty": 1,
      "description": "LogicProof example: id.",
+     "i18n": {
+      "sk": {
+       "title": "Identita",
+       "description": "Príklad z LogicProof: id."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1831,6 +2545,12 @@
      "goal": "A, A ⇒ B ⊢ B",
      "difficulty": 1,
      "description": "LogicProof example: ⇒l, then id twice.",
+     "i18n": {
+      "sk": {
+       "title": "Modus ponens",
+       "description": "Príklad z LogicProof: ⇒l, potom dvakrát id."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1847,6 +2567,12 @@
      "goal": "¬(A ∧ B) ⊢ ¬A ∨ ¬B",
      "difficulty": 3,
      "description": "LogicProof example (as one formula). Classical.",
+     "i18n": {
+      "sk": {
+       "title": "De Morganov zákon",
+       "description": "Príklad z LogicProof (ako jedna formula). Klasicky."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1863,6 +2589,12 @@
      "goal": "A ∧ (B ∨ C) ⊢ (A ∧ B) ∨ (A ∧ C)",
      "difficulty": 3,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Distributívnosť",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1879,6 +2611,12 @@
      "goal": "A ⇒ B, B ⇒ C ⊢ A ⇒ C",
      "difficulty": 2,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Reťaz",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "VL",
@@ -1898,6 +2636,12 @@
    "title": "Predicate Logic",
    "icon": "∀",
    "description": "LK with ∀l, ∀r, ∃l, ∃r. Includes lab 6 of Logic for Computer Science.",
+   "i18n": {
+    "sk": {
+     "title": "Predikátová logika",
+     "description": "LK s ∀l, ∀r, ∃l, ∃r. Obsahuje 6. cvičenie z Logiky pre informatikov."
+    }
+   },
    "levels": [
     {
      "id": "sp-1",
@@ -1905,6 +2649,12 @@
      "goal": "∀x P(x) ⊢ P(a)",
      "difficulty": 1,
      "description": "LogicProof example. ∀l with the term a gives P(a) ⊢ P(a); close it with id.",
+     "i18n": {
+      "sk": {
+       "title": "Všeobecný kvantifikátor vľavo",
+       "description": "Príklad z LogicProof. ∀l s termom a dá P(a) ⊢ P(a); uzavrite to pomocou id."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -1921,6 +2671,12 @@
      "goal": "P(a) ⊢ ∃x P(x)",
      "difficulty": 1,
      "description": "LogicProof example. ∃r with the term a gives P(a) ⊢ P(a); close it with id.",
+     "i18n": {
+      "sk": {
+       "title": "Existenčný kvantifikátor vpravo",
+       "description": "Príklad z LogicProof. ∃r s termom a dá P(a) ⊢ P(a); uzavrite to pomocou id."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -1937,6 +2693,12 @@
      "goal": "∀x P(x) ⇒ ∀y P(y)",
      "difficulty": 2,
      "description": "Lab 6, exercise 2.1, in the sequent calculus.",
+     "i18n": {
+      "sk": {
+       "title": "LK: premenovanie",
+       "description": "6. cvičenie, úloha 2.1, v sekventovom kalkule."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -1953,6 +2715,12 @@
      "goal": "¬∀x P(x) ⇒ ∃x ¬P(x)",
      "difficulty": 3,
      "description": "Lab 6, exercise 2.3, in the sequent calculus.",
+     "i18n": {
+      "sk": {
+       "title": "LK: nie všetky znamená niektorý nie",
+       "description": "6. cvičenie, úloha 2.3, v sekventovom kalkule."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -1969,6 +2737,12 @@
      "goal": "∀x ∀y (P(x) ∧ Q(y)) ⇒ P(y)",
      "difficulty": 2,
      "description": "Lab 6, exercise 2.6, in the sequent calculus.",
+     "i18n": {
+      "sk": {
+       "title": "LK: dve premenné",
+       "description": "6. cvičenie, úloha 2.6, v sekventovom kalkule."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -1985,6 +2759,12 @@
      "goal": "∀x (P(x) ∧ Q(x)) ⊢ ∀x P(x) ∧ ∀x Q(x)",
      "difficulty": 3,
      "description": "LogicProof example.",
+     "i18n": {
+      "sk": {
+       "title": "Distribúcia ∀ cez ∧",
+       "description": "Príklad z LogicProof."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",
@@ -2001,6 +2781,12 @@
      "goal": "∃x ∀y R(x, y) ⊢ ∀y ∃x R(x, y)",
      "difficulty": 3,
      "description": "Use ∀r and ∃l first: their variables must be fresh.",
+     "i18n": {
+      "sk": {
+       "title": "Výmena kvantifikátorov",
+       "description": "Najprv použite ∀r a ∃l: ich premenné musia byť nové."
+      }
+     },
      "settings": {
       "system": "lk",
       "logic": "PL",

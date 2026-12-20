@@ -5,6 +5,7 @@ import GrammarLexer from './generated/GrammarLexer.js';
 import GrammarParser from './generated/GrammarParser.js';
 import MyGrammarListener from './generated/MyGrammarListener.js';
 import { F, T, numeral } from '../core/formula.js';
+import { t } from '../platform/i18n.js';
 
 export class ParseError extends Error {}
 
@@ -38,8 +39,8 @@ function runParser(text) {
   if (errors.length) {
     const { col } = errors[0];
     const rest = text.slice(col).trim();
-    const why = !rest ? 'the formula ends too early (something is missing)' : `unexpected "${[...rest][0]}"`;
-    throw new ParseError(`Syntax error at position ${col + 1}: ${why}`);
+    const why = !rest ? t('the formula ends too early (something is missing)') : t('unexpected "{ch}"', { ch: [...rest][0] });
+    throw new ParseError(t('Syntax error at position {n}: {why}', { n: col + 1, why }));
   }
   const ast = new MyGrammarListener();
   ParseTreeWalker.DEFAULT.walk(ast, tree);
@@ -85,7 +86,7 @@ function fromLogicProof(n) {
     case 'exists':
       return F.ex(String(n.variable), fromLogicProof(n.operand));
     default:
-      throw new ParseError(`Unsupported construct: ${n.type}`);
+      throw new ParseError(t('Unsupported construct: {type}', { type: n.type }));
   }
 }
 
@@ -102,7 +103,7 @@ function termOf(n) {
     case 'addition': return T.f('+', [termOf(n.left), termOf(n.right)]);
     case 'multiplication': return T.f('*', [termOf(n.left), termOf(n.right)]);
     case 'function': return T.f(n.name, (n.terms || n.value || []).map(termOf));
-    default: throw new ParseError(`Unsupported term: ${n.type}`);
+    default: throw new ParseError(t('Unsupported term: {type}', { type: n.type }));
   }
 }
 
@@ -111,12 +112,12 @@ const cache = new Map();
 /** Parses a single formula. Throws ParseError. */
 export function parseFormula(text) {
   const src = normalizeInput(text ?? '');
-  if (!src) throw new ParseError('Empty formula');
+  if (!src) throw new ParseError(t('Empty formula'));
   if (cache.has(src)) return cache.get(src);
   if (src.includes('⇔')) throw new ParseError('Equivalence (<->) is not supported yet');
   const ast = runParser(src);
   if (!ast || Array.isArray(ast) || ast.type === 'sequent') {
-    throw new ParseError('Expected a single formula');
+    throw new ParseError(t('Expected a single formula'));
   }
   const f = fromLogicProof(ast);
   cache.set(src, f);
@@ -126,21 +127,21 @@ export function parseFormula(text) {
 /** Parses a single term such as x, 0, s(s(0)), x + y, f(a). Throws ParseError. */
 export function parseTerm(text) {
   const src = normalizeInput(text ?? '');
-  if (!src) throw new ParseError('Empty term');
+  if (!src) throw new ParseError(t('Empty term'));
   let f;
   try {
     f = parseFormula(`XTERM(${src})`);
   } catch {
-    throw new ParseError('Not a valid term');
+    throw new ParseError(t('Not a valid term'));
   }
-  if (f.t !== 'atom' || f.args.length !== 1) throw new ParseError('Enter exactly one term');
+  if (f.t !== 'atom' || f.args.length !== 1) throw new ParseError(t('Enter exactly one term'));
   return f.args[0];
 }
 
 /** Parses an eigenvariable name: a lowercase identifier. */
 export function parseName(text) {
   const name = (text ?? '').trim();
-  if (!/^[a-z][a-z0-9]*$/.test(name)) throw new ParseError('Use a lowercase name such as c, y or y1');
+  if (!/^[a-z][a-z0-9]*$/.test(name)) throw new ParseError(t('Use a lowercase name such as c, y or y1'));
   return name;
 }
 

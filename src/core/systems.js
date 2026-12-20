@@ -21,10 +21,13 @@
 //     "logic": "PL",                        only in predicate-logic tasks
 //     "theory": "robinson",                 only when this theory is switched on
 //     "table": false                        a variant that the rule table does not show
-//   }]
+//   }],
+//   "i18n": { "sk": { "name": "...", "description": "...",   the texts in Slovak
+//            "groups": { "Conjunction": "Konjunkcia" }, "notes": { "⇒I": "..." } } }
 // }
 import { compileFormula, compileSequent, compileRef, compileCondition } from './schema.js';
 import { toLogicSymbols } from './symbols.js';
+import { t, LANGS, BASE_LANG } from '../platform/i18n.js';
 
 export const KINDS = ['tree', 'sequent', 'fitch'];
 
@@ -45,15 +48,15 @@ export function compileSystem(json) {
     contextAsSet: !!json?.contextAsSet, maxSuccedent: json?.maxSuccedent ?? null, theories: json?.theories !== false,
     groups: [], rules: [], source: json,
   };
-  if (!json || typeof json !== 'object') return { system: null, errors: ['The system must be a JSON object'] };
-  if (!sys.id || !/^[\w-]+$/.test(sys.id)) errors.push('"id" must be a short name such as "nd"');
-  if (!KINDS.includes(sys.kind)) errors.push(`"kind" must be one of ${KINDS.join(', ')}`);
-  if (!Array.isArray(json.rules) || !json.rules.length) errors.push('"rules" must be a non-empty list');
+  if (!json || typeof json !== 'object') return { system: null, errors: [t('The system must be a JSON object')] };
+  if (!sys.id || !/^[\w-]+$/.test(sys.id)) errors.push(t('"id" must be a short name such as "nd"'));
+  if (!KINDS.includes(sys.kind)) errors.push(t('"kind" must be one of {kinds}', { kinds: KINDS.join(', ') }));
+  if (!Array.isArray(json.rules) || !json.rules.length) errors.push(t('"rules" must be a non-empty list'));
 
   for (const [i, r] of (json.rules || []).entries()) {
-    const where = `Rule ${i + 1}${r?.name ? ` (${r.name})` : ''}`;
+    const where = `${t('Rule {n}', { n: i + 1 })}${r?.name ? ` (${r.name})` : ''}`;
     try {
-      if (!r.name) throw new Error('needs a "name"');
+      if (!r.name) throw new Error(t('needs a "name"'));
       const rule = {
         name: r.name, keys: [r.name, ...(r.ascii || [])].map(ruleKey), group: r.group || 'Rules', note: r.note || '',
         classical: !!r.classical, only: r.only || null, logic: r.logic || null, theory: r.theory || null, table: r.table !== false, axioms: !!r.axioms, source: r,
@@ -78,6 +81,7 @@ export function compileSystem(json) {
       errors.push(`${where}: ${e.message}`);
     }
   }
+  errors.push(...translationErrors(json, sys));
   return { system: errors.length ? null : sys, errors };
 }
 
@@ -105,4 +109,43 @@ export function parseRuleText(text) {
   const labels = [...src.matchAll(/\[([^\]]*)\]/g)].map(m => m[1].trim()).filter(Boolean);
   const name = src.replace(/\[[^\]]*\]/g, '').trim();
   return { name, labels };
+}
+
+/** Checks "i18n": every language is known, and groups and notes name groups and rules of the system. */
+function translationErrors(json, sys) {
+  if (json.i18n == null) return [];
+  const known = LANGS.map(([c]) => c).filter(c => c !== BASE_LANG);
+  if (typeof json.i18n !== 'object' || Array.isArray(json.i18n)) return [t('"i18n" must be an object such as { "sk": { "name": "..." } }')];
+  const errors = [];
+  for (const [code, tr] of Object.entries(json.i18n)) {
+    const where = `i18n.${code}`;
+    if (!known.includes(code)) { errors.push(t('{where}: unknown language, use one of {langs}', { where, langs: known.join(', ') })); continue; }
+    if (!tr || typeof tr !== 'object' || Array.isArray(tr)) { errors.push(t('{where} must be an object', { where })); continue; }
+    for (const key of ['name', 'description']) {
+      if (tr[key] != null && typeof tr[key] !== 'string') errors.push(t('{where} must be a text', { where: `${where}.${key}` }));
+    }
+    for (const [key, names] of [['groups', sys.groups], ['notes', [...new Set(sys.rules.map(r => r.name))]]]) {
+      if (tr[key] == null) continue;
+      if (typeof tr[key] !== 'object' || Array.isArray(tr[key])) { errors.push(t('{where} must be an object', { where: `${where}.${key}` })); continue; }
+      for (const [k, v] of Object.entries(tr[key])) {
+        if (!names.includes(k)) errors.push(t(key === 'groups' ? '{where}: there is no group "{name}"' : '{where}: there is no rule "{name}"', { where: `${where}.${key}`, name: k }));
+        else if (typeof v !== 'string') errors.push(t('{where} must be a text', { where: `${where}.${key}.${k}` }));
+      }
+    }
+  }
+  return errors;
+}
+
+/** A Slovak (or other) part for "i18n" with every group and note of the system, to fill in. */
+export function translationTemplate(json, code, translate = x => x) {
+  const old = json?.i18n?.[code] || {};
+  const rules = Array.isArray(json?.rules) ? json.rules : [];
+  const groups = [...new Set(rules.map(r => r?.group || 'Rules'))];
+  const notes = [...new Map(rules.filter(r => r?.note && r.name).map(r => [r.name, r.note]))];
+  return {
+    name: old.name || '',
+    description: old.description || '',
+    groups: Object.fromEntries(groups.map(g => [g, old.groups?.[g] || translate(g)])),
+    notes: Object.fromEntries(notes.map(([n, note]) => [n, old.notes?.[n] || translate(note)])),
+  };
 }

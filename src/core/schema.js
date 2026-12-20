@@ -14,6 +14,7 @@ import { toLogicSymbols } from './symbols.js';
 import {
   F, equal, member, subst, matchInstance, termEqual, freeVars, allNames, termVars, replacesSome, show,
 } from './formula.js';
+import { t as tr } from '../platform/i18n.js';
 
 const FORMULA_META = /^[A-H]$/;
 const CONTEXT_META = /^[ΓΔΣΠΛΘ]$/;
@@ -30,7 +31,7 @@ export function compileFormula(text) {
   const free = 'IJKLMNOQRSUVWXYZ'.split('').filter(ch => !src.includes(ch));
   const replaced = src.replace(/([A-H])\[([^\]/]+)\/([a-z])\]/g, (_m, meta, term, v) => {
     const ph = free.shift();
-    if (!ph) throw new SchemaError(`Too many substitutions in "${text}"`);
+    if (!ph) throw new SchemaError(tr('Too many substitutions in "{text}"', { text }));
     substs.set(ph, { meta, term: parseTerm(term), v });
     return ph;
   });
@@ -38,7 +39,7 @@ export function compileFormula(text) {
   try {
     f = parseFormula(replaced);
   } catch (e) {
-    throw new SchemaError(`Cannot read the schema "${text}": ${e.message}`);
+    throw new SchemaError(tr('Cannot read the schema "{text}": {error}', { text, error: e.message }));
   }
   return { text: String(text), f, substs };
 }
@@ -215,7 +216,7 @@ function* placeContexts(ctxs, rest, b, placed) {
     if (!remaining.length) yield b;
     return;
   }
-  if (unbound.length > 1) throw new SchemaError('Only one new context (Γ, Δ …) may appear on each side');
+  if (unbound.length > 1) throw new SchemaError(tr('Only one new context (Γ, Δ …) may appear on each side'));
   const nb = clone(b);
   nb.ctx.set(unbound[0].ctx, remaining);
   yield nb;
@@ -270,9 +271,9 @@ export const showSeq = s => `${s.ant.map(f => show(f)).join(', ')}${s.ant.length
 /** Parses "fresh(a)", "replaces(B, t, u, C)" … */
 export function compileCondition(text) {
   const m = String(text).trim().match(/^(\w+)\s*\((.*)\)$/);
-  if (!m) throw new SchemaError(`Cannot read the condition "${text}"`);
+  if (!m) throw new SchemaError(tr('Cannot read the condition "{text}"', { text }));
   const args = m[2].split(',').map(s => s.trim()).filter(Boolean);
-  if (!CONDITIONS[m[1]]) throw new SchemaError(`Unknown condition "${m[1]}". Known: ${Object.keys(CONDITIONS).join(', ')}`);
+  if (!CONDITIONS[m[1]]) throw new SchemaError(tr('Unknown condition "{name}". Known: {known}', { name: m[1], known: Object.keys(CONDITIONS).join(', ') }));
   return { name: m[1], args, text: String(text) };
 }
 
@@ -281,29 +282,29 @@ export function compileCondition(text) {
  * Each returns null when it holds, otherwise a message. The message names the condition
  * that fails, not the formula that breaks it: finding that is the student's job.
  */
-const NOT_FRESH = 'The variable condition of the rule is not met: the variable must be fresh';
+const notFresh = () => tr('The variable condition of the rule is not met: the variable must be fresh');
 export const CONDITIONS = {
   fresh: ([a], { bindings, outside }) => {
     const t = bindings.t.get(a);
     if (!t) return null;
     // As in LogicProof, a new constant (a capital letter) is as good as a new variable.
     const constant = t.t === 'f' && !t.args.length && /^[A-ZΑ-Ω]/.test(t.name);
-    if (t.t !== 'v' && !constant) return NOT_FRESH;
-    return outside.some(f => (constant ? allNames(f) : freeVars(f)).has(t.name)) ? NOT_FRESH : null;
+    if (t.t !== 'v' && !constant) return notFresh();
+    return outside.some(f => (constant ? allNames(f) : freeVars(f)).has(t.name)) ? notFresh() : null;
   },
   replaces: ([from, a, b, to], { bindings }) => {
     const p = bindings.f.get(from), q = bindings.f.get(to), s = bindings.t.get(a), t = bindings.t.get(b);
     if (!p || !q || !s || !t) return null;
-    return replacesSome(p, q, s, t) ? null : 'The formula is not obtained by replacing equal terms';
+    return replacesSome(p, q, s, t) ? null : tr('The formula is not obtained by replacing equal terms');
   },
   freshPredicate: ([name], { outside }) => {
     const uses = f => f.t === 'atom' ? f.name === name : f.t === 'not' ? uses(f.a) : f.a ? uses(f.a) || (f.b ? uses(f.b) : false) : false;
-    return outside.some(uses) ? `The predicate condition of the rule is not met: ${name} must be new` : null;
+    return outside.some(uses) ? tr('The predicate condition of the rule is not met: {name} must be new', { name }) : null;
   },
   notfree: ([a, meta], { bindings }) => {
     const t = bindings.t.get(a), f = bindings.f.get(meta);
     if (!t || !f || t.t !== 'v') return null;
-    return freeVars(f).has(t.name) ? 'The variable condition of the rule is not met' : null;
+    return freeVars(f).has(t.name) ? tr('The variable condition of the rule is not met') : null;
   },
 };
 

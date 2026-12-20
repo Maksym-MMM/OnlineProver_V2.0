@@ -1,6 +1,7 @@
 // Small DOM helpers shared by all views.
 import { show, showTerm } from '../core/formula.js';
 import { systemName } from '../platform/registry.js';
+import { t } from '../platform/i18n.js';
 
 export const $ = sel => document.querySelector(sel);
 
@@ -23,14 +24,15 @@ export const valuation = v => Object.entries(v).map(([k, b]) => `${k} = ${b ? 1 
 export const stars = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
 export const LOGIC_NAMES = { VL: 'Propositional', PL: 'Predicate' };
+export const logicName = l => (LOGIC_NAMES[l] ? t(LOGIC_NAMES[l]) : l);
 
 export function settingsChips(s) {
   return [
     el('span', { class: 'chip' }, systemName(s.system)),
-    el('span', { class: 'chip' }, LOGIC_NAMES[s.logic] || s.logic),
-    el('span', { class: 'chip' }, s.paradigm === 'intuitionistic' ? 'Intuitionistic' : 'Classical'),
-    s.logic === 'PL' && s.theories?.robinson ? el('span', { class: 'chip' }, 'Robinson arithmetic') : null,
-    s.logic === 'PL' && s.theories?.order ? el('span', { class: 'chip' }, 'Order axioms') : null,
+    el('span', { class: 'chip' }, logicName(s.logic)),
+    el('span', { class: 'chip' }, s.paradigm === 'intuitionistic' ? t('Intuitionistic') : t('Classical')),
+    s.logic === 'PL' && s.theories?.robinson ? el('span', { class: 'chip' }, t('Robinson arithmetic')) : null,
+    s.logic === 'PL' && s.theories?.order ? el('span', { class: 'chip' }, t('Order axioms')) : null,
   ];
 }
 
@@ -47,11 +49,11 @@ export function modal(title, build) {
   });
 }
 
-export function confirmDialog(title, text, okLabel = 'Confirm', danger = false) {
+export function confirmDialog(title, text, okLabel = t('Confirm'), danger = false) {
   return modal(title, close => [
     el('p', { class: 'note' }, text),
     el('div', { class: 'modal-actions' },
-      el('button', { class: 'btn', onclick: () => close(false) }, 'Cancel'),
+      el('button', { class: 'btn', onclick: () => close(false) }, t('Cancel')),
       el('button', { class: `btn primary${danger ? ' danger' : ''}`, onclick: () => close(true) }, okLabel)),
   ]);
 }

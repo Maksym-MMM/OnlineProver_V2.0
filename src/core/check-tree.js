@@ -12,12 +12,13 @@ import { toLogicSymbols } from './symbols.js';
 import { matchFormula, matchSequent, instantiate, splitTopLevel, emptyBindings, CONDITIONS } from './schema.js';
 import { rulesNamed, parseRuleText, ruleKey } from './systems.js';
 import { axiomFor, axiomNamed } from './theories.js';
+import { t } from '../platform/i18n.js';
 
 export function readFormula(text) {
   try {
     return { f: parseFormula(toLogicSymbols(text)) };
   } catch (e) {
-    return { error: e instanceof ParseError ? e.message : 'Cannot read this formula' };
+    return { error: e instanceof ParseError ? e.message : t('Cannot read this formula') };
   }
 }
 
@@ -25,7 +26,7 @@ export function readFormula(text) {
 export function readSequent(text) {
   const src = toLogicSymbols(String(text || '')).replace(/\|-/g, '⊢');
   const i = src.indexOf('⊢');
-  if (i < 0) return { error: 'A sequent needs ⊢ (type |-)' };
+  if (i < 0) return { error: t('A sequent needs ⊢ (type |-)') };
   const side = part => splitTopLevel(part).map(s => readFormula(s));
   const ant = side(src.slice(0, i)), suc = side(src.slice(i + 1));
   const bad = [...ant, ...suc].find(x => x.error);
@@ -66,35 +67,35 @@ export function checkTree(root, system, task) {
 
   const visit = (node, env) => {
     res(node.id);
-    const parsed = node.text?.trim() ? read(node) : { error: 'Write a formula here' };
+    const parsed = node.text?.trim() ? read(node) : { error: t('Write a formula here') };
     if (parsed.error) fail(node.id, parsed.error);
     const value = sequent ? parsed.seq : parsed.f;
 
     if (sequent && value && task.settings?.paradigm === 'intuitionistic' && system.maxSuccedentIntuitionistic != null &&
       value.suc.length > system.maxSuccedentIntuitionistic) {
-      fail(node.id, `Intuitionistic logic allows at most ${system.maxSuccedentIntuitionistic} formula on the right of ⊢`);
+      fail(node.id, t('Intuitionistic logic allows at most {n} formula on the right of ⊢', { n: system.maxSuccedentIntuitionistic }));
     }
 
     const ruleText = (node.rule || '').trim();
     if (!ruleText) {
       node.premises.forEach(p => visit(p, env));
-      if (node.premises.length) fail(node.id, 'Write the name of the rule on the line');
-      else if (res(node.id).status !== 'error') open(node.id, 'Not proved yet');
+      if (node.premises.length) fail(node.id, t('Write the name of the rule on the line'));
+      else if (res(node.id).status !== 'error') open(node.id, t('Not proved yet'));
       return;
     }
     const { name, labels } = parseRuleText(ruleText);
 
     if (!sequent && env.has(name) && !labels.length) {
       node.premises.forEach(p => visit(p, env));
-      if (node.premises.length) fail(node.id, `"${name}" is an assumption label: it closes the branch, so nothing may stand above it`);
-      else if (env.get(name) === false || (value && env.get(name) && !equal(env.get(name), value))) fail(node.id, `The label ${name} stands for a different formula`);
+      if (node.premises.length) fail(node.id, t('"{name}" is an assumption label: it closes the branch, so nothing may stand above it', { name }));
+      else if (env.get(name) === false || (value && env.get(name) && !equal(env.get(name), value))) fail(node.id, t('The label {name} stands for a different formula', { name }));
       return;
     }
     if (!sequent && system.hypothesis.includes(ruleKey(name))) {
       node.premises.forEach(p => visit(p, env));
-      if (node.premises.length) fail(node.id, `${name} closes the branch, so nothing may stand above it`);
+      if (node.premises.length) fail(node.id, t('{name} closes the branch, so nothing may stand above it', { name }));
       else if (value && !(task.premises || []).some(p => equal(p, value))) {
-        fail(node.id, (task.premises || []).length ? 'This is not a premise of the task' : 'This task has no premises');
+        fail(node.id, (task.premises || []).length ? t('This is not a premise of the task') : t('This task has no premises'));
       }
       return;
     }
@@ -102,18 +103,18 @@ export function checkTree(root, system, task) {
     if (axiom) {
       node.premises.forEach(p => visit(p, env));
       const f = sequent ? (value?.suc.length === 1 ? value.suc[0] : null) : value;
-      if (node.premises.length) fail(node.id, `Axiom ${axiom.label} closes the branch, so nothing may stand above it`);
-      else if (value && !f) fail(node.id, `Axiom ${axiom.label} proves a single formula right of ⊢`);
-      else if (f && !axiomFor(f, [axiom])) fail(node.id, `This is not an instance of axiom ${axiom.label}`);
+      if (node.premises.length) fail(node.id, t('Axiom {label} closes the branch, so nothing may stand above it', { label: axiom.label }));
+      else if (value && !f) fail(node.id, t('Axiom {label} proves a single formula right of ⊢', { label: axiom.label }));
+      else if (f && !axiomFor(f, [axiom])) fail(node.id, t('This is not an instance of axiom {label}', { label: axiom.label }));
       return;
     }
 
     const { allowed, blocked } = rulesNamed(system, name, task.settings);
     if (!allowed.length) {
       node.premises.forEach(p => visit(p, withLabels(env, labels.map(l => [l, null]))));
-      if (blocked.length) fail(node.id, `${blocked[0].name} is not allowed in this task (${blocked[0].classical || blocked[0].only === 'classical' ? 'classical rule' : blocked[0].logic === 'PL' ? 'predicate logic only' : 'other logic'})`);
-      else if (!sequent && /^[a-z]\w*$/.test(name)) fail(node.id, `"${name}" is not an assumption that can be used here`);
-      else fail(node.id, `Unknown rule "${name}": see the rule table for the names`);
+      if (blocked.length) fail(node.id, t('{name} is not allowed in this task ({why})', { name: blocked[0].name, why: blocked[0].classical || blocked[0].only === 'classical' ? t('classical rule') : blocked[0].logic === 'PL' ? t('predicate logic only') : t('other logic') }));
+      else if (!sequent && /^[a-z]\w*$/.test(name)) fail(node.id, t('"{name}" is not an assumption that can be used here', { name }));
+      else fail(node.id, t('Unknown rule "{name}": see the rule table for the names', { name }));
       return;
     }
 
@@ -146,13 +147,13 @@ export function checkTree(root, system, task) {
 
   function tryRule(rule, value, premiseValues, labels, node, env) {
     if (!value) return { ok: false, score: 0, message: null };
-    const wrong = `This step is not a correct use of ${rule.name}`;
+    const wrong = t('This step is not a correct use of {name}', { name: rule.name });
     // "Γ, Δ ⊢ Λ, Σ" cannot be split without looking at the premises first.
     const split = sequent && [rule.conclusion.ant, rule.conclusion.suc].some(side => side.filter(x => x.ctx).length > 1);
     if (!split && !match(rule.conclusion, value).length) return { ok: false, score: 0, message: wrong };
-    if (node.premises.length !== rule.premises.length) return { ok: false, score: 1, message: `${rule.name} takes a different number of premises` };
+    if (node.premises.length !== rule.premises.length) return { ok: false, score: 1, message: t('{name} takes a different number of premises', { name: rule.name }) };
     if (!sequent && labels.length > rule.labels) {
-      return { ok: false, score: 2, message: rule.labels ? `Too many labels for ${rule.name}` : `${rule.name} does not discharge assumptions, so it takes no label` };
+      return { ok: false, score: 2, message: rule.labels ? t('Too many labels for {name}', { name: rule.name }) : t('{name} does not discharge assumptions, so it takes no label', { name: rule.name }) };
     }
     let best = { ok: false, score: 3, message: wrong };
     const fits = split
@@ -289,7 +290,7 @@ export function checkTree(root, system, task) {
   const rootVal = root.text?.trim() ? valueOf(root) : null;
   if (rootVal && task.goal) {
     const ok = sequent ? sameSequent(rootVal, task.goal) : equal(rootVal, task.goal);
-    if (!ok) fail(root.id, 'The proof must end with the goal of the task');
+    if (!ok) fail(root.id, t('The proof must end with the goal of the task'));
   }
 
   const counts = { ok: 0, error: 0, open: 0 };

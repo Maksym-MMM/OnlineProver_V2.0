@@ -49,6 +49,10 @@ npm run build    # static site in dist/
   In Fitch, `Enter` goes on to the next field or line, `Alt+→` / `Alt+←` open and leave a box, and
   a click on a line number or on the bar of a box adds it to the justification. Line numbers
   follow when lines are added or removed.
+- **Language.** EN / SK in the top bar switches the interface, the tasks and the checker's messages
+  between English and Slovak (slovenčina). Without a choice, a browser set to Slovak or Czech
+  starts in Slovak. The names of the rules (`⇒E`, `∧I`) and the words `Premise` and `Assumption`
+  are the same in both languages.
 - **Theme.** ☀ / ☾ in the top bar switches between the light and the dark theme.
 - **Progress.** Solved levels are kept with their proofs; export, import or delete them on the
   Progress page. The Playground proves any formula in any system.
@@ -61,12 +65,21 @@ students' way but is not real security.
 
 - **Worlds and levels**: create, edit, reorder and delete them; a level has a goal (`φ` or
   `Γ ⊢ φ`) and settings (proof system, logic, paradigm, theories).
+- **Two languages**: the editors of worlds and levels have a field for the title and the
+  description in English and in Slovak. Students see the language they chose and, where a text
+  is missing, the other one; the lecturer page marks worlds and levels without a translation.
+  In `worlds.json` the Slovak texts stand next to the English ones:
+  `{ "title": "Identity", "i18n": { "sk": { "title": "Identita" } } }`. Worlds saved in the
+  browser before the Slovak texts existed get them with "Add the Slovak texts of the built-in
+  worlds" (only missing texts are added).
 - **Proof systems** are data: each is a JSON file of rule schemas. The Proof systems page edits
   them with a live check and shows the rule table students will see. Write rules like
   `{ "name": "⇒E", "premises": ["A ⇒ B", "A"], "conclusion": "B" }`,
   `{ "premises": [{ "formula": "B", "assume": "A" }] }` for a discharged assumption,
   `"A[t/x]"` for substitution, `"Γ, A ⊢ Δ"` for sequents, `"[A … B]"` for Fitch boxes, and
-  conditions such as `"fresh(a)"`. The page lists every option.
+  conditions such as `"fresh(a)"`. The page lists every option. The Slovak name, description,
+  rule-table headings and rule notes of a system are written in the fields "Texts in Slovenčina"
+  under the editor; they are kept in the system's `"i18n": { "sk": { … } }` part.
 - **Publish for everyone**: the site loads these files next to `index.html`:
 
   ```
@@ -112,6 +125,7 @@ src/core/check-fitch.js  checking Fitch proofs
 src/core/goal.js         reading a goal such as Γ ⊢ φ
 src/core/fitch-refs.js   line numbers in Fitch justifications
 src/platform/            loading the data files, localStorage, lecturer login
+src/platform/i18n*.js    languages: t() for the interface, loc() for data, the Slovak texts
 src/ui/write/            the proof editors and the rule table
 src/ui/                  pages, lecturer pages, proof-system editor
 tests/                   tests

@@ -3,6 +3,7 @@
 // check under the sheet and a bar of logic symbols at the bottom.
 import { el } from '../dom.js';
 import { atoms } from '../../core/formula.js';
+import { t } from '../../platform/i18n.js';
 
 const SYMBOLS = ['⇒', '∧', '∨', '¬', '⊥', '⊤', '∀', '∃', '=', '≠', '⊢', '(', ')', '[', ']'];
 const DRAWER_KEY = 'op2.rulesOpen';
@@ -14,16 +15,16 @@ export function writerShell({ title, back, description, chips = [], goalText, pr
   const api = { onSymbol: null, onFinding: null };
   const sheet = el('div', { class: 'sheet-body' });
   const findings = el('section', { class: 'findings', 'aria-live': 'polite' });
-  const drawer = el('aside', { class: 'drawer', 'aria-label': 'Rule table' });
-  const toggle = el('button', { class: 'btn', type: 'button', 'aria-expanded': 'true', onclick: () => setDrawer(!root.classList.contains('rules-open')) }, 'Rules');
+  const drawer = el('aside', { class: 'drawer', 'aria-label': t('Rule table') });
+  const toggle = el('button', { class: 'btn', type: 'button', 'aria-expanded': 'true', onclick: () => setDrawer(!root.classList.contains('rules-open')) }, t('Rules'));
 
-  const symbols = el('div', { class: 'symbar', role: 'toolbar', 'aria-label': 'Insert a symbol' },
+  const symbols = el('div', { class: 'symbar', role: 'toolbar', 'aria-label': t('Insert a symbol') },
     ...[...letters, ...SYMBOLS].map((s, i) => el('button', {
-      class: `sym${i < letters.length ? ' letter' : ''}`, type: 'button', title: `Insert ${s}`,
+      class: `sym${i < letters.length ? ' letter' : ''}`, type: 'button', title: t('Insert {s}', { s }),
       onmousedown: e => e.preventDefault(),
       onclick: () => api.onSymbol?.(s),
     }, s)),
-    el('span', { class: 'symbar-hint' }, 'or type  ->  /\\  \\/  ~  _|_  forall  exists  |-  or  \\to  \\land  \\neg'));
+    el('span', { class: 'symbar-hint' }, `${t('or type')}  ->  /\\  \\/  ~  _|_  forall  exists  |-  ${t('or')}  \\to  \\land  \\neg`));
 
   const root = el('div', { class: 'desk' },
     el('header', { class: 'desk-top' },
@@ -32,15 +33,15 @@ export function writerShell({ title, back, description, chips = [], goalText, pr
         el('div', { class: 'desk-title' }, title),
         el('div', { class: 'desk-goal' },
           premises.length ? el('span', { class: 'goal-prem' }, premises.join(', ')) : null,
-          el('span', { class: 'goal-label' }, premises.length ? '⊢' : 'Prove'),
+          el('span', { class: 'goal-label' }, premises.length ? '⊢' : t('Prove')),
           el('span', { class: 'goal-formula' }, goalText)),
         el('div', { class: 'chips-row' }, ...chips)),
       el('div', { class: 'desk-tools' }, ...tools, toggle,
-        el('button', { class: 'btn primary', type: 'button', title: 'Check the proof (Ctrl+Enter)', onclick: () => check?.() }, 'Check'))),
+        el('button', { class: 'btn primary', type: 'button', title: t('Check the proof (Ctrl+Enter)'), onclick: () => check?.() }, t('Check')))),
     el('div', { class: 'desk-body' },
       el('main', { class: 'desk-main' },
         el('article', { class: 'sheet' },
-          description ? el('details', { class: 'task-hint' }, el('summary', {}, 'Hint for this task'), el('p', {}, description)) : null,
+          description ? el('details', { class: 'task-hint' }, el('summary', {}, t('Hint for this task')), el('p', {}, description)) : null,
           sheet),
         findings),
       drawer),
@@ -56,19 +57,19 @@ export function writerShell({ title, back, description, chips = [], goalText, pr
   /** Shows the result of a check: [{ id, status, where, messages }]. */
   api.showFindings = (result, items) => {
     if (!result) {
-      findings.replaceChildren(el('p', { class: 'findings-hint' }, 'Write the proof on the sheet, then press Check (Ctrl+Enter).'));
+      findings.replaceChildren(el('p', { class: 'findings-hint' }, t('Write the proof on the sheet, then press Check (Ctrl+Enter).')));
       return;
     }
     if (result.solved) {
-      findings.replaceChildren(el('div', { class: 'verdict ok' }, el('strong', {}, 'Correct.'), ' The proof is complete.'));
+      findings.replaceChildren(el('div', { class: 'verdict ok' }, el('strong', {}, t('Correct.')), ' ', t('The proof is complete.')));
       return;
     }
     const errors = items.filter(i => i.status === 'error').length;
     const open = items.filter(i => i.status === 'open').length;
     findings.replaceChildren(
       el('div', { class: 'verdict bad' },
-        el('strong', {}, errors ? `${errors} mistake${errors === 1 ? '' : 's'}` : 'Not finished yet'),
-        open ? ` · ${open} place${open === 1 ? '' : 's'} still to prove` : ''),
+        el('strong', {}, errors ? t('{n} mistakes', { n: errors }) : t('Not finished yet')),
+        open ? ` · ${t('{n} places still to prove', { n: open })}` : ''),
       el('ol', { class: 'finding-list' }, ...items.map((it, i) => el('li', { class: `finding ${it.status}` },
         el('button', { class: 'finding-go', type: 'button', onclick: () => api.onFinding?.(it.id) },
           el('span', { class: 'finding-no' }, String(i + 1)),

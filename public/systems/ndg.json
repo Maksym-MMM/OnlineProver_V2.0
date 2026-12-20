@@ -30,5 +30,26 @@
     { "name": "=I", "group": "Equality", "logic": "PL", "premises": ["Γ, P(u) ⊢ P(t)", "Γ, P(t) ⊢ P(u)"], "conclusion": "Γ ⊢ t = u", "conditions": ["freshPredicate(P)"], "note": "P is a predicate that does not occur in Γ" },
     { "name": "Ind", "group": "Arithmetic", "logic": "PL", "theory": "robinson", "premises": ["Γ ⊢ A[0/x]", "Γ, A[a/x] ⊢ A[s(a)/x]"], "conclusion": "Γ ⊢ ∀x A", "conditions": ["fresh(a)"] },
     { "name": "Ind", "group": "Arithmetic", "logic": "PL", "theory": "robinson", "premises": ["Γ ⊢ A[0/x]", "Γ ⊢ A[s(a)/x]"], "conclusion": "Γ ⊢ ∀x A", "conditions": ["fresh(a)"], "table": false }
-  ]
+  ],
+  "i18n": {
+    "sk": {
+      "name": "Prirodzená dedukcia s kontextmi",
+      "description": "Prirodzená dedukcia zapísaná ako Γ ⊢ φ, ako v režime Gentzen v LogicProof: každý riadok nesie svoje hypotézy Γ.",
+      "groups": {
+        "Hypotheses": "Hypotézy",
+        "True and false": "Pravda a spor",
+        "Negation": "Negácia",
+        "Conjunction": "Konjunkcia",
+        "Disjunction": "Disjunkcia",
+        "Implication": "Implikácia",
+        "Quantifiers": "Kvantifikátory",
+        "Equality": "Rovnosť",
+        "Arithmetic": "Aritmetika"
+      },
+      "notes": {
+        "Ax": "Uzatvára aj axiómu teórie",
+        "=I": "P je predikát, ktorý sa nevyskytuje v Γ"
+      }
+    }
+  }
 }

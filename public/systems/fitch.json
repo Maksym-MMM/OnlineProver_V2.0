@@ -26,5 +26,27 @@
     { "name": "=I", "ascii": ["EqI"], "group": "Equality", "logic": "PL", "refs": [], "conclusion": "t = t" },
     { "name": "=E", "ascii": ["EqE"], "group": "Equality", "logic": "PL", "refs": ["t = u", "B"], "conclusion": "C", "conditions": ["replaces(B, t, u, C)"] },
     { "name": "=E", "group": "Equality", "logic": "PL", "refs": ["t = u", "B"], "conclusion": "C", "conditions": ["replaces(B, u, t, C)"], "table": false }
-  ]
+  ],
+  "i18n": {
+    "sk": {
+      "name": "Prirodzená dedukcia podľa Fitcha",
+      "description": "Dôkaz píšte riadok po riadku. Predpoklad otvára box; [c] otvára box s novou premennou c (pre ∀I), [c] P(c) box s predpokladom o nej (pre ∃E). Každý riadok zdôvodnite pravidlom a riadkami, ktoré používa, napr. ⇒E 1, 3 alebo ⇒I 3-5.",
+      "groups": {
+        "Structure": "Štruktúra",
+        "Conjunction": "Konjunkcia",
+        "Disjunction": "Disjunkcia",
+        "Implication": "Implikácia",
+        "True": "Pravda",
+        "Negation": "Negácia",
+        "Classical rules": "Klasické pravidlá",
+        "Quantifiers": "Kvantifikátory",
+        "Equality": "Rovnosť"
+      },
+      "notes": {
+        "R": "Zopakuje riadok, ktorý je ešte dostupný",
+        "∀I": "Používa box, ktorý začína [a]",
+        "∃E": "Používa box, ktorý začína [a] A(a)"
+      }
+    }
+  }
 }

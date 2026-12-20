@@ -2,6 +2,8 @@
 // "Open box" starts a new line one level deeper (an assumption), "Close box" continues
 // one level out. Picking a rule in the table writes its name into the justification.
 import { el, toast } from '../dom.js';
+import { t } from '../../platform/i18n.js';
+import { systemName } from '../../platform/registry.js';
 import { convertInputInPlace } from '../../core/symbols.js';
 import { checkFitch } from '../../core/check-fitch.js';
 import { rulesNamed } from '../../core/systems.js';
@@ -28,31 +30,31 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
   const shell = writerShell({
     title, back, description, chips, goalText: task.goalText, premises: task.premisesText, letters: taskLetters(task.checkTask), check: () => check(),
     tools: [
-      el('button', { class: 'btn ghost', title: 'Undo', onclick: undo }, 'Undo'),
-      el('button', { class: 'btn ghost', title: 'Redo', onclick: redo }, 'Redo'),
-      el('button', { class: 'btn ghost', title: 'Start again', onclick: restart }, 'Clear'),
+      el('button', { class: 'btn ghost', title: t('Undo'), onclick: undo }, t('Undo')),
+      el('button', { class: 'btn ghost', title: t('Redo'), onclick: redo }, t('Redo')),
+      el('button', { class: 'btn ghost', title: t('Start again'), onclick: restart }, t('Clear')),
     ],
   });
   container.replaceChildren(shell.root);
   shell.drawer.replaceChildren(
-    el('h2', { class: 'drawer-title' }, system.name),
+    el('h2', { class: 'drawer-title' }, systemName(system.id)),
     el('ul', { class: 'drawer-help' },
-      el('li', {}, 'Each line: a formula and its justification, e.g. ', el('code', {}, '⇒E 1, 3'), ' or ', el('code', {}, '⇒I 3-5'), '.'),
-      el('li', {}, el('b', {}, '⊏'), ' opens a box with an assumption, ', el('b', {}, '⊐'), ' continues outside it. Enter adds a line.'),
-      el('li', {}, el('code', {}, '[c]'), ' opens a box with a fresh variable c (∀I), ', el('code', {}, '[c] P(c)'), ' one for ∃E.')),
-    el('details', { class: 'drawer-keys' }, el('summary', {}, 'Keyboard and mouse'), el('table', {},
+      el('li', {}, t('Each line: a formula and its justification, e.g.'), ' ', el('code', {}, '⇒E 1, 3'), ` ${t('or')} `, el('code', {}, '⇒I 3-5'), '.'),
+      el('li', {}, el('b', {}, '⊏'), ` ${t('opens a box with an assumption,')} `, el('b', {}, '⊐'), ` ${t('continues outside it. Enter adds a line.')}`),
+      el('li', {}, el('code', {}, '[c]'), ` ${t('opens a box with a fresh variable c (∀I),')} `, el('code', {}, '[c] P(c)'), ` ${t('one for ∃E.')}`)),
+    el('details', { class: 'drawer-keys' }, el('summary', {}, t('Keyboard and mouse')), el('table', {},
       ...[
         ['Enter', 'from the formula to the justification, then to a new line'],
         ['Alt+→', 'indent the line; an empty line opens a box'],
         ['Alt+←', 'one level out'],
         ['Alt+↑ ↓', 'line above or below'],
         ['Backspace', 'in an empty line: remove it'],
-        ['Click 3', 'a line number: add it to the justification you are writing'],
-        ['Click │', 'the bar of a box: add the whole box, such as 3-5'],
+        [t('Click 3'), 'a line number: add it to the justification you are writing'],
+        [t('Click │'), 'the bar of a box: add the whole box, such as 3-5'],
         ['Ctrl+Enter', 'check'],
-      ].map(([k, t]) => el('tr', {}, el('td', {}, el('kbd', {}, k)), el('td', {}, t))))),
-    el('p', { class: 'drawer-note' }, 'Line numbers in justifications follow when lines are added or removed.'),
-    el('p', { class: 'drawer-note' }, 'Clicking a rule writes its name into the justification of the selected line.'),
+      ].map(([k, what]) => el('tr', {}, el('td', {}, el('kbd', {}, k)), el('td', {}, t(what)))))),
+    el('p', { class: 'drawer-note' }, t('Line numbers in justifications follow when lines are added or removed.')),
+    el('p', { class: 'drawer-note' }, t('Clicking a rule writes its name into the justification of the selected line.')),
     ruleTable(system, task.settings, { onPick: pickRule }),
   );
 
@@ -107,8 +109,8 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
   /** A click on a line number or a box: adds it to the justification that is being written. */
   function cite(ref, last) {
     const l = state.lines.find(x => x.id === state.focus);
-    if (!l || !state.lastInput?.classList.contains('f-just')) { toast('Click the justification first, then the lines it uses'); return; }
-    if (last > indexOf(l.id)) { toast('A justification can only use lines above it'); return; }
+    if (!l || !state.lastInput?.classList.contains('f-just')) { toast(t('Click the justification first, then the lines it uses')); return; }
+    if (last > indexOf(l.id)) { toast(t('A justification can only use lines above it')); return; }
     snapshot();
     l.just = addRef(l.just, ref);
     edited(l);
@@ -116,8 +118,8 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
     focus(l.id, 'just', true);
   }
 
-  const names = [nameItem('Assumption', 'Opens a box'), ...(task.premisesText.length ? [nameItem('Premise')] : []),
-    ...ruleItems(system, task.settings), ...task.checkTask.axioms.map(a => nameItem(a.label, 'Axiom'))];
+  const names = [nameItem('Assumption', t('Opens a box')), ...(task.premisesText.length ? [nameItem('Premise')] : []),
+    ...ruleItems(system, task.settings), ...task.checkTask.axioms.map(a => nameItem(a.label, t('Axiom')))];
 
   function pickRule(rule) {
     const l = state.lines.find(x => x.id === state.focus) || state.lines[state.lines.length - 1];
@@ -126,7 +128,7 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
     l.just = `${rule.name} `;
     render();
     focus(l.id, 'just', true);
-    if (!l.text) toast('Now write the formula of the line and the numbers of the lines the rule uses');
+    if (!l.text) toast(t('Now write the formula of the line and the numbers of the lines the rule uses'));
   }
 
   function focus(id, field, atEnd = false) {
@@ -144,7 +146,7 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
   }
 
   function input(l, field, cls, placeholder) {
-    const inp = el('input', { class: cls, value: l[field], spellcheck: 'false', autocomplete: 'off', placeholder, 'aria-label': field === 'text' ? 'Formula' : 'Justification' });
+    const inp = el('input', { class: cls, value: l[field], spellcheck: 'false', autocomplete: 'off', placeholder, 'aria-label': field === 'text' ? t('Formula') : t('Justification') });
     inp.addEventListener('focus', () => { state.focus = l.id; state.lastInput = inp; });
     inp.addEventListener('beforeinput', () => { if (!inp.dataset.snap) { snapshot(); inp.dataset.snap = '1'; } });
     inp.addEventListener('blur', () => { delete inp.dataset.snap; });
@@ -189,28 +191,28 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
         ? el('span', { class: `marker ${status}`, title: r.messages.join('\n') }, String(state.markers.get(l.id))) : null;
       rows.push(el('div', { class: `f-row ${status}`, 'data-id': String(l.id) },
         el('button', {
-          class: 'f-num', type: 'button', tabindex: '-1', title: 'Add this line to the justification you are writing',
+          class: 'f-num', type: 'button', tabindex: '-1', title: t('Add this line to the justification you are writing'),
           onmousedown: e => e.preventDefault(), onclick: () => cite(String(i + 1), i + 1),
         }, String(i + 1)),
         el('span', { class: 'f-body' },
           ...Array.from({ length: l.depth }, (_, d) => el('span', {
-            class: 'f-bar', title: 'Add this box to the justification you are writing',
+            class: 'f-bar', title: t('Add this box to the justification you are writing'),
             onmousedown: e => e.preventDefault(),
             onclick: () => { const b = boxAt(state.lines, i, d + 1); if (b) cite(`${b.from}-${b.to}`, b.to); },
           })),
-          input(l, 'text', 'f-text', isAssumption(l.just) ? 'assumption, [c] or [c] P(c)' : 'formula'),
+          input(l, 'text', 'f-text', isAssumption(l.just) ? t('assumption, [c] or [c] P(c)') : t('formula')),
           marker),
-        input(l, 'just', 'f-just', l.depth && i > 0 && state.lines[i - 1].depth < l.depth ? 'Assumption' : 'rule and lines'),
+        input(l, 'just', 'f-just', l.depth && i > 0 && state.lines[i - 1].depth < l.depth ? 'Assumption' : t('rule and lines')),
         el('span', { class: 'f-actions' },
-          el('button', { class: 'mini', type: 'button', title: 'New line below', onclick: () => insertAfter(l.id, l.depth) }, '↵'),
-          el('button', { class: 'mini', type: 'button', title: 'Open a box: a new assumption below', onclick: () => insertAfter(l.id, l.depth + 1, 'Assumption') }, '⊏'),
-          l.depth ? el('button', { class: 'mini', type: 'button', title: 'Close the box: the next line is one level out', onclick: () => insertAfter(l.id, l.depth - 1) }, '⊐') : null,
-          l.depth ? el('button', { class: 'mini', type: 'button', title: 'Close this box and start the next box beside it (e.g. the second case of ∨E)', onclick: () => insertAfter(l.id, l.depth, 'Assumption') }, '⊐⊏') : null,
-          el('button', { class: 'mini', type: 'button', title: 'Indent less / more (Alt+← / Alt+→)', onclick: () => indent(l, l.depth ? -1 : 1) }, '⇆'),
-          el('button', { class: 'mini del', type: 'button', title: 'Delete the line', onclick: () => remove(l.id) }, '×'))));
+          el('button', { class: 'mini', type: 'button', title: t('New line below'), onclick: () => insertAfter(l.id, l.depth) }, '↵'),
+          el('button', { class: 'mini', type: 'button', title: t('Open a box: a new assumption below'), onclick: () => insertAfter(l.id, l.depth + 1, 'Assumption') }, '⊏'),
+          l.depth ? el('button', { class: 'mini', type: 'button', title: t('Close the box: the next line is one level out'), onclick: () => insertAfter(l.id, l.depth - 1) }, '⊐') : null,
+          l.depth ? el('button', { class: 'mini', type: 'button', title: t('Close this box and start the next box beside it (e.g. the second case of ∨E)'), onclick: () => insertAfter(l.id, l.depth, 'Assumption') }, '⊐⊏') : null,
+          el('button', { class: 'mini', type: 'button', title: t('Indent less / more (Alt+← / Alt+→)'), onclick: () => indent(l, l.depth ? -1 : 1) }, '⇆'),
+          el('button', { class: 'mini del', type: 'button', title: t('Delete the line'), onclick: () => remove(l.id) }, '×'))));
     });
     shell.sheet.replaceChildren(el('div', { class: 'fitch-sheet' },
-      el('div', { class: 'f-head' }, el('span', {}, ''), el('span', {}, 'Formula'), el('span', {}, 'Justification'), el('span', {})),
+      el('div', { class: 'f-head' }, el('span', {}, ''), el('span', {}, t('Formula')), el('span', {}, t('Justification')), el('span', {})),
       ...rows));
   }
 
@@ -219,7 +221,7 @@ export function mountFitchWriter(container, { system, task, title, back, descrip
     state.edited.clear();
     const items = state.lines.map((l, i) => ({ l, i, r: state.result.byId.get(l.id) }))
       .filter(x => x.r && x.r.status !== 'ok' && x.r.messages.length)
-      .map(x => ({ id: x.l.id, status: x.r.status, where: `Line ${x.i + 1}${x.l.text ? `: ${x.l.text}` : ''}`, messages: x.r.messages }));
+      .map(x => ({ id: x.l.id, status: x.r.status, where: `${t('Line {n}', { n: x.i + 1 })}${x.l.text ? `: ${x.l.text}` : ''}`, messages: x.r.messages }));
     state.markers = new Map(items.map((it, k) => [it.id, k + 1]));
     render();
     shell.showFindings(state.result, items);
